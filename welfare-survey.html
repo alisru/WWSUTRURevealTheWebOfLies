@@ -2594,7 +2594,7 @@ function fmtQ(s, qKey){
     const isAB = !!(qKey && (qKey.endsWith('|A') || qKey.endsWith('|B')));
     const scoreKey = tagKey ? (tagKey + '|score') : null;
     const pipScore = scoreKey ? (STATE[scoreKey] || '') : '';
-    const safetyLink = (slug.indexOf('spare_bed_for_strangers') === 0 || slug.indexOf('spare_bed_strangers') === 0) ? ' <a href="#/safety" style="font-size:11.5px;margin-left:3px;color:var(--focus)">(Safety note)</a>' : '';
+    const safetyLink = (slug.indexOf('spare_bed_for_others') === 0 || slug.indexOf('spare_bed_for_strangers') === 0 || slug.indexOf('spare_bed_strangers') === 0 || slug.indexOf('spare_bed') === 0) ? ' <a href="#/safety" style="font-size:11.5px;margin-left:3px;color:var(--focus)">(Safety note)</a>' : '';
     if (isAB) {
       return `<span role="button" tabindex="0" class="inline-tag-chip ab-pip ${pipScore ? 'has-score' : ''}" data-abpip="${scoreKey || ''}" data-qkey="${qKey || ''}" data-kw="${esc(plain)}" title="${pipScore ? esc(plain + ': ' + pipScore + '/5 (click to change or drag another score)') : 'Drag a 1–5 score here or click to rate ' + esc(plain) + ' separately'}" onclick="openSegPipMenu(event, '${qKey || ''}', '${scoreKey || ''}', '${esc(plain).replace(/'/g, "\\'")}')">${inner}${pipScore ? `<span class="seg-pip-badge">${esc(pipScore)}/5</span><button type="button" class="seg-pip-clr" title="Clear ${esc(plain)}" aria-label="Clear ${esc(plain)}" onclick="clearSegPip(event, '${scoreKey || ''}')">&times;</button>` : ''}</span>${safetyLink}`;
     }
