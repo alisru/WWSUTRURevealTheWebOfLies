@@ -1,0 +1,242 @@
+The following changes were made by the replace_file_content tool to: e:\china russia\git\WWSUTRUTheWebOfLiesRevealed\survey-platform\mockup-answering.html. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -355,14 +355,13 @@
+ 
+   <div class="workspace">
+ 
+-    <!-- SLIM LEFT SHELF (240px) -->
++    <!-- LEFT SHELF (260px) -->
+     <aside class="left-shelf">
+       
+-      <!-- Open Container where items sit freely side-by-side -->
+-      <div class="tray-box">
++      <div class="tray-card">
+         <div class="tray-header">
+           <span>Items to place</span>
+-          <span>3 in tray</span>
++          <span id="trayCount" style="font-size: 11px; font-weight: 600; color: var(--ink-faint);">0 of 3 placed</span>
+         </div>
+ 
+         <div class="tray-basin">
+@@ -372,7 +372,10 @@
+               <img src="assets/tokens/fruit fresh.png" alt="Fresh Fruit">
+               <span class="placed-badge">✓</span>
+             </div>
+-            <span class="tok-label">Fresh Fruit</span>
++            <div class="tok-info">
++              <div class="tok-label">Fresh Fruit</div>
++              <div class="tok-coord" id="coord_fresh_basket">Not placed</div>
++            </div>
+           </div>
+ 
+           <!-- Item 2: Rotten Fruit -->
+@@ -380,7 +380,10 @@
+               <img src="assets/tokens/fruit decayed.png" alt="Rotten Fruit">
+               <span class="placed-badge">✓</span>
+             </div>
+-            <span class="tok-label">Rotten Fruit</span>
++            <div class="tok-info">
++              <div class="tok-label">Rotten Fruit</div>
++              <div class="tok-coord" id="coord_rotten_basket">Not placed</div>
++            </div>
+           </div>
+ 
+           <!-- Item 3: Person in Basket -->
+@@ -388,43 +388,17 @@
+               <img src="assets/tokens/p angry.png" alt="Angry Person">
+               <span class="placed-badge">✓</span>
+             </div>
+-            <span class="tok-label">Angry Person</span>
+-          </div>
+-
+-        </div>
+-      </div>
+-
+-      <!-- Vector Telemetry & Structural Analysis -->
+-      <div class="telemetry-box">
+-        <div>
+-          <!-- Unified Item Coordinate Header: item(xu, yw) -->
+-          <div class="tel-item-header">
+-            <span class="tel-item-coord" id="telItemCoord">Select item</span>
+-            <span class="tel-horizon-tag" id="telHorizon">Individual / Human Horizon (±1)</span>
+-          </div>
+-
+-          <div class="tel-row">
+-            <span class="tel-lbl">Nearest Zone Anchor:</span>
+-            <span class="tel-val" id="telAnchor">&mdash;</span>
+-          </div>
+-
+-          <div class="tel-row">
+-            <span class="tel-lbl">&upsilon; Morality Spectrum:</span>
+-            <span class="tel-val" id="telSpectrumU">&mdash;</span>
+-          </div>
+-
+-          <div class="tel-row">
+-            <span class="tel-lbl">&psi; Will Spectrum:</span>
+-            <span class="tel-val" id="telSpectrumPsi">&mdash;</span>
+-          </div>
+-          
+-          <div class="anchor-callout" id="anchorCallout">
+-            Drag items from the container onto the map. Notice the somatic clash when dropping good fruit into Greater Evil.
+-          </div>
+-        </div>
+-
+-        <div class="action-group">
+-          <button type="button" class="btn-clear" id="clearBtn">Clear All</button>
++            <div class="tok-info">
++              <div class="tok-label">Angry Person</div>
++              <div class="tok-coord" id="coord_person_basket">Not placed</div>
++            </div>
++          </div>
++
++        </div>
++
++        <!-- Shelf Actions -->
++        <div class="tray-footer">
++          <button type="button" class="btn-clear" id="clearBtn">Clear</button>
+           <button type="button" class="btn-submit" id="submitBtn" disabled>Continue &rarr;</button>
+         </div>
+       </div>
+@@ -483,12 +483,7 @@
+   let activeId = 'fresh_basket';
+ 
+   const mapWrap = document.getElementById('mapWrap');
+-  const telItemCoord = document.getElementById('telItemCoord');
+-  const telHorizon = document.getElementById('telHorizon');
+-  const telAnchor = document.getElementById('telAnchor');
+-  const telSpectrumU = document.getElementById('telSpectrumU');
+-  const telSpectrumPsi = document.getElementById('telSpectrumPsi');
+-  const anchorCallout = document.getElementById('anchorCallout');
++  const trayCount = document.getElementById('trayCount');
+   const submitBtn = document.getElementById('submitBtn');
+   const clearBtn = document.getElementById('clearBtn');
+ 
+@@ -497,7 +497,6 @@
+ 
+   function updateTelemetry(id) {
+     activeId = id || activeId;
+-    const item = ITEMS[activeId];
+ 
+     // Highlight active tray item
+     document.querySelectorAll('.free-token').forEach(el => {
+@@ -504,94 +504,28 @@
+     });
+ 
+-    const p = placements[activeId];
+-    if (p) {
+-      const uStr = (p.u >= 0 ? '+' : '') + p.u.toFixed(2);
+-      const psiStr = (p.will >= 0 ? '+' : '') + p.will.toFixed(2);
+-
+-      // Unified format: item(xu, yw)
+-      telItemCoord.textContent = `${item.label} (${uStr}υ, ${psiStr}ψ)`;
+-
+-      // Zone bounds
+-      const isSystemic = Math.abs(p.u) > 1.05 || Math.abs(p.will) > 1.05;
+-      telHorizon.textContent = isSystemic
+-        ? 'Systemic / Strategic Horizon (±2)'
+-        : 'Individual / Human Horizon (±1)';
+-
+-      // Nearest Zone Anchor
+-      const anchor = Hegemony.nearestAnchor(p.u, p.will);
+-      if (anchor) {
+-        const auStr = (anchor.u >= 0 ? '+' : '') + anchor.u;
+-        const awStr = (anchor.will >= 0 ? '+' : '') + anchor.will;
+-        telAnchor.textContent = `${anchor.label} (${auStr}, ${awStr}) · ${anchor.sub || ''}`;
+-        telAnchor.style.color = anchor.color || 'var(--ink)';
+-      } else {
+-        telAnchor.textContent = 'Neutral / Origin Threshold';
+-        telAnchor.style.color = 'var(--ink)';
+-      }
+-
+-      // AXIS υ (Morality) — Who does this benefit?
+-      let specU = '';
+-      if (p.u >= 1.5) specU = 'Systemic Justice (Everyone / All beings)';
+-      else if (p.u > 0.5) specU = 'Greater Good (Other people)';
+-      else if (p.u >= -0.5) specU = 'Neutral (No one)';
+-      else if (p.u > -1.5) specU = 'Lesser Evil (My group only)';
+-      else specU = 'Tyranny / Pure Extraction (Only me)';
+-      telSpectrumU.textContent = `${specU} [${uStr}υ]`;
+-
+-      // AXIS ψ (Will) — What is the energy doing?
+-      let specPsi = '';
+-      if (p.will >= 1.5) specPsi = 'Productive Justice (Actively creating systemic value)';
+-      else if (p.will > 0.5) specPsi = 'Proactive (Creating, building, acting)';
+-      else if (p.will >= -0.5) specPsi = 'Neutral (No force applied)';
+-      else if (p.will > -1.5) specPsi = 'Passive (Allowing, withholding)';
+-      else specPsi = 'Chaos / Collapse (Extracting / Destroying)';
+-      telSpectrumPsi.textContent = `${specPsi} [${psiStr}ψ]`;
+-
+-      // Structural Analysis & Somatic Clashes
+-      const distOrigin = Math.hypot(p.u, p.will);
+-      const inEgoRing = distOrigin >= 0.35 && distOrigin <= 0.85;
+-
+-      let callout = '';
+-      if (activeId === 'fresh_basket' && p.u < -0.4 && p.will < -0.4) {
+-        callout = `<span class="somatic-alert">⚡ SOMATIC DISSONANCE DETECTED</span>
+-          Nourishment (+1.00υ) forced into Systemic Harm (${uStr}υ, ${psiStr}ψ).
+-          Notice the somatic knot in your gut—this physical resistance marks the human boundary of harm.`;
+-      } else if (activeId === 'rotten_basket' && p.u > 0.4 && p.will > 0.4) {
+-        callout = `<span class="somatic-alert">⚡ SOMATIC DISSONANCE DETECTED</span>
+-          Biological rot (-1.00υ) substituted for Public Nourishment (${uStr}υ, ${psiStr}ψ).
+-          Poisoned substitution disguised as common good.`;
+-      } else if (inEgoRing) {
+-        let egoTrap = '';
+-        if (p.u < 0 && p.will > 0) egoTrap = 'Extraction feels like Strength.';
+-        else if (p.u > 0 && p.will > 0) egoTrap = 'Service feels like Burden.';
+-        else if (p.u > 0 && p.will < 0) egoTrap = 'Stability feels like Rot.';
+-        else if (p.u < 0 && p.will < 0) egoTrap = 'Cruelty feels like Protection.';
+-        callout = `<span class="inversion-alert">⚠️ PERCEPTUAL INVERSION WARNING (0.5 Ego Ring)</span>
+-          Near the self-end of the spectrum, ego distorts perception: <em>${egoTrap}</em>`;
+-      } else {
+-        const quad = Hegemony.quadrant(p.u, p.will);
+-        if (p.u > 0.3 && p.will > 0.3) callout = `<strong>Productive Justice:</strong> Systemic nourishment and proactive value created for all.`;
+-        else if (p.u < -0.3 && p.will > 0.3) callout = `<strong>Reductive Extraction:</strong> Proactive value extraction hoarded for private/in-group benefit.`;
+-        else if (p.u > 0.3 && p.will < -0.3) callout = `<strong>Constructive Mercy:</strong> Palliative stability, comforting relief, or passive withholding.`;
+-        else if (p.u < -0.3 && p.will < -0.3) callout = `<strong>Regressive Collapse:</strong> Pure rot, active destruction, and human value extraction.`;
+-        else callout = `<strong>Neutral / Ambiguity:</strong> Transition threshold near coordinate origin.`;
+-      }
+-      anchorCallout.innerHTML = callout;
+-
+-    } else {
+-      telItemCoord.textContent = `${item ? item.label : 'Select item'} (unplaced)`;
+-      telHorizon.textContent = 'Individual / Human Horizon (±1)';
+-      telAnchor.textContent = '—';
+-      telAnchor.style.color = 'var(--ink)';
+-      telSpectrumU.textContent = '—';
+-      telSpectrumPsi.textContent = '—';
+-      anchorCallout.innerHTML = `Drag <strong>${item ? item.label : 'an item'}</strong> from the tray onto the map. Drag placed tokens off the map to unplace them.`;
+-    }
+-
+-    // Update tokens in tray
+-    ['fresh', 'rotten', 'person'].forEach(k => {
+-      const tileId = k === 'fresh' ? 'fresh_basket' : k === 'rotten' ? 'rotten_basket' : 'person_basket';
+-      const el = document.getElementById('tok_' + k);
++    let placedCount = 0;
++    for (const itemId of Object.keys(ITEMS)) {
++      const p = placements[itemId];
++      const coordEl = document.getElementById('coord_' + itemId);
++      const itemEl = document.querySelector(`.free-token[data-id="${itemId}"]`);
++      if (p) {
++        placedCount++;
++        const uStr = (p.u >= 0 ? '+' : '') + p.u.toFixed(2);
++        const psiStr = (p.will >= 0 ? '+' : '') + p.will.toFixed(2);
++        if (coordEl) coordEl.textContent = `(${uStr}υ, ${psiStr}ψ)`;
++        if (itemEl) itemEl.classList.add('placed');
++      } else {
++        if (coordEl) coordEl.textContent = 'Not placed';
++        if (itemEl) itemEl.classList.remove('placed');
++      }
++    }
++
++    if (trayCount) {
++      trayCount.textContent = `${placedCount} of 3 placed`;
++    }
++
++    submitBtn.disabled = placedCount === 0;
++  }
+       el.classList.toggle('placed', !!placements[tileId]);
+     });
+ 
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

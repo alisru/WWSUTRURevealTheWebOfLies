@@ -1,0 +1,246 @@
+{
+  "instrument": "Community Welfare Survey (Quad-Vector 7x7)",
+  "saved_at": "2026-08-12T15:34:37.691Z",
+  "label": {
+    "name": "alisru",
+    "location": null
+  },
+  "planes": {
+    "1": {
+      "name": "Recognition",
+      "answered": 17,
+      "of": 42,
+      "sub_indicators": {
+        "1.1": {
+          "address": "c1→c1",
+          "scales": {
+            "Micro": {
+              "A": 2,
+              "A_last": null,
+              "B": 1,
+              "B_last": null
+            },
+            "Meso": {
+              "A": 5,
+              "A_last": null,
+              "B": 4,
+              "B_last": null
+            },
+            "Macro": {
+              "A": 2,
+              "A_last": null,
+              "B": 3,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        },
+        "1.2": {
+          "address": "c2→c1",
+          "scales": {
+            "Micro": {
+              "A": 2,
+              "A_last": null,
+              "B": 3,
+              "B_last": null
+            },
+            "Meso": {
+              "A": 3,
+              "A_last": null,
+              "B": 3,
+              "B_last": null
+            },
+            "Macro": {
+              "A": 3,
+              "A_last": null,
+              "B": 1,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        },
+        "1.3": {
+          "address": "c3→c1",
+          "scales": {
+            "Micro": {
+              "A": 1,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            },
+            "Macro": {
+              "A": 2,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        },
+        "1.4": {
+          "address": "c4→c1",
+          "scales": {
+            "Micro": {
+              "A": 1,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        },
+        "1.5": {
+          "address": "c5→c1",
+          "scales": {
+            "Micro": {
+              "A": 1,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            },
+            "Macro": {
+              "A": 2,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        }
+      },
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "2": {
+      "name": "Purpose",
+      "answered": 3,
+      "of": 42,
+      "sub_indicators": {
+        "2.1": {
+          "address": "c1→c2",
+          "scales": {
+            "Micro": {
+              "A": 3,
+              "A_last": null,
+              "B": 5,
+              "B_last": null
+            },
+            "Meso": {
+              "A": 3,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        }
+      },
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "3": {
+      "name": "Shelter",
+      "answered": 3,
+      "of": 42,
+      "sub_indicators": {
+        "3.1": {
+          "address": "c1→c3",
+          "scales": {
+            "Micro": {
+              "A": null,
+              "A_last": null,
+              "B": 3,
+              "B_last": null
+            },
+            "Meso": {
+              "A": 3,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            },
+            "Macro": {
+              "A": 2,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        }
+      },
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "4": {
+      "name": "Refreshment",
+      "answered": 1,
+      "of": 42,
+      "sub_indicators": {
+        "4.1": {
+          "address": "c1→c4",
+          "scales": {
+            "Micro": {
+              "A": 4,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        }
+      },
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "5": {
+      "name": "Power",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "6": {
+      "name": "Morale",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "7": {
+      "name": "Sustenance",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    }
+  },
+  "extras": {},
+  "ranking": {
+    "self": {},
+    "community": {}
+  }
+}

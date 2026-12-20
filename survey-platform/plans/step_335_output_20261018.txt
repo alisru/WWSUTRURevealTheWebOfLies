@@ -1,0 +1,251 @@
+The following changes were made by the replace_file_content tool to: e:\china russia\git\WWSUTRUTheWebOfLiesRevealed\survey-platform\mockup-answering.html. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -500,7 +500,7 @@
+ <script src="assets/hegemony-map.js"></script>
+ <script>
+ (function() {
+-  // Matched normalized widths: basket base width is identical across all three
++  // Matched normalized widths: basket base width is 48px across all three
+   const ITEMS = {
+     fresh_basket: {
+       id: "fresh_basket",
+@@ -507,6 +507,6 @@
+       image: "assets/tokens/fruit fresh.png",
+       color: "#0d6b2f",
+-      imageWidth: 62,
++      imageWidth: 48,
+       aspectRatio: 475 / 455
+     },
+     rotten_basket: {
+@@ -513,7 +513,7 @@
+       label: "Rotten Fruit",
+       image: "assets/tokens/fruit decayed.png",
+       color: "#b81f1f",
+-      imageWidth: 62,
++      imageWidth: 48,
+       aspectRatio: 662 / 525
+     },
+     person_basket: {
+@@ -520,7 +520,7 @@
+       label: "Angry Person",
+       image: "assets/tokens/p angry.png",
+       color: "#9c3a20",
+-      imageWidth: 62,
++      imageWidth: 48,
+       aspectRatio: 498 / 429
+     }
+   };
+@@ -528,10 +528,11 @@
+   let activeId = 'fresh_basket';
+ 
+   const mapWrap = document.getElementById('mapWrap');
+-  const telActiveName = document.getElementById('telActiveName');
+-  const telU = document.getElementById('telU');
+-  const telPsi = document.getElementById('telPsi');
++  const telItemCoord = document.getElementById('telItemCoord');
++  const telHorizon = document.getElementById('telHorizon');
+   const telAnchor = document.getElementById('telAnchor');
++  const telSpectrumU = document.getElementById('telSpectrumU');
++  const telSpectrumPsi = document.getElementById('telSpectrumPsi');
+   const anchorCallout = document.getElementById('anchorCallout');
+   const submitBtn = document.getElementById('submitBtn');
+   const clearBtn = document.getElementById('clearBtn');
+@@ -542,39 +542,95 @@
+   function updateTelemetry(id) {
+     activeId = id || activeId;
+     const item = ITEMS[activeId];
+-    telActiveName.textContent = item ? item.label : 'None';
++
++    // Highlight active tray item
++    document.querySelectorAll('.free-token').forEach(el => {
++      el.classList.toggle('active-token', el.dataset.id === activeId);
++    });
+ 
+     const p = placements[activeId];
+     if (p) {
+-      telU.textContent = (p.u >= 0 ? '+' : '') + p.u.toFixed(2);
+-      telPsi.textContent = (p.will >= 0 ? '+' : '') + p.will.toFixed(2);
+-
++      const uStr = (p.u >= 0 ? '+' : '') + p.u.toFixed(2);
++      const psiStr = (p.will >= 0 ? '+' : '') + p.will.toFixed(2);
++
++      // Unified format: item(xu, yw)
++      telItemCoord.textContent = `${item.label} (${uStr}υ, ${psiStr}ψ)`;
++
++      // Zone bounds
++      const isSystemic = Math.abs(p.u) > 1.05 || Math.abs(p.will) > 1.05;
++      telHorizon.textContent = isSystemic
++        ? 'Systemic / Strategic Horizon (±2)'
++        : 'Individual / Human Horizon (±1)';
++
++      // Nearest Zone Anchor
+       const anchor = Hegemony.nearestAnchor(p.u, p.will);
+-      telAnchor.textContent = anchor ? anchor.label : 'Neutral';
+-      telAnchor.style.color = anchor ? (anchor.color || 'var(--ink)') : 'var(--ink)';
+-
+-      const quad = Hegemony.quadrant(p.u, p.will);
+-      let callout = `<strong>${quad}:</strong> `;
+-      if (anchor && anchor.ring) {
+-        callout += `<span style="color:#b81f1f; font-weight:600">Perceptual Inversion Ring!</span> You landed on a perceived ego point.`;
+-      } else if (p.u > 0.3 && p.will > 0.3) {
+-        callout += `Productive Justice & Sustenance for all.`;
+-      } else if (p.u < -0.3 && p.will > 0.3) {
+-        callout += `Reductive Greed & Extraction.`;
+-      } else if (p.u > 0.3 && p.will < -0.3) {
+-        callout += `Constructive Mercy & Passive relief.`;
+-      } else if (p.u < -0.3 && p.will < -0.3) {
+-        callout += `Greater Evil & Systemic harm.`;
+-      } else {
+-        callout += `Neutral / Ambiguity zone.`;
++      if (anchor) {
++        const auStr = (anchor.u >= 0 ? '+' : '') + anchor.u;
++        const awStr = (anchor.will >= 0 ? '+' : '') + anchor.will;
++        telAnchor.textContent = `${anchor.label} (${auStr}, ${awStr}) · ${anchor.sub || ''}`;
++        telAnchor.style.color = anchor.color || 'var(--ink)';
++      } else {
++        telAnchor.textContent = 'Neutral / Origin Threshold';
++        telAnchor.style.color = 'var(--ink)';
++      }
++
++      // AXIS υ (Morality) — Who does this benefit?
++      let specU = '';
++      if (p.u >= 1.5) specU = 'Systemic Justice (Everyone / All beings)';
++      else if (p.u > 0.5) specU = 'Greater Good (Other people)';
++      else if (p.u >= -0.5) specU = 'Neutral (No one)';
++      else if (p.u > -1.5) specU = 'Lesser Evil (My group only)';
++      else specU = 'Tyranny / Pure Extraction (Only me)';
++      telSpectrumU.textContent = `${specU} [${uStr}υ]`;
++
++      // AXIS ψ (Will) — What is the energy doing?
++      let specPsi = '';
++      if (p.will >= 1.5) specPsi = 'Productive Justice (Actively creating systemic value)';
++      else if (p.will > 0.5) specPsi = 'Proactive (Creating, building, acting)';
++      else if (p.will >= -0.5) specPsi = 'Neutral (No force applied)';
++      else if (p.will > -1.5) specPsi = 'Passive (Allowing, withholding)';
++      else specPsi = 'Chaos / Collapse (Extracting / Destroying)';
++      telSpectrumPsi.textContent = `${specPsi} [${psiStr}ψ]`;
++
++      // Structural Analysis & Somatic Clashes
++      const distOrigin = Math.hypot(p.u, p.will);
++      const inEgoRing = distOrigin >= 0.35 && distOrigin <= 0.85;
++
++      let callout = '';
++      if (activeId === 'fresh_basket' && p.u < -0.4 && p.will < -0.4) {
++        callout = `<span class="somatic-alert">⚡ SOMATIC DISSONANCE DETECTED</span>
++          Nourishment (+1.00υ) forced into Systemic Harm (${uStr}υ, ${psiStr}ψ).
++          Notice the somatic knot in your gut—this physical resistance marks the human boundary of harm.`;
++      } else if (activeId === 'rotten_basket' && p.u > 0.4 && p.will > 0.4) {
++        callout = `<span class="somatic-alert">⚡ SOMATIC DISSONANCE DETECTED</span>
++          Biological rot (-1.00υ) substituted for Public Nourishment (${uStr}υ, ${psiStr}ψ).
++          Poisoned substitution disguised as common good.`;
++      } else if (inEgoRing) {
++        let egoTrap = '';
++        if (p.u < 0 && p.will > 0) egoTrap = 'Extraction feels like Strength.';
++        else if (p.u > 0 && p.will > 0) egoTrap = 'Service feels like Burden.';
++        else if (p.u > 0 && p.will < 0) egoTrap = 'Stability feels like Rot.';
++        else if (p.u < 0 && p.will < 0) egoTrap = 'Cruelty feels like Protection.';
++        callout = `<span class="inversion-alert">⚠️ PERCEPTUAL INVERSION WARNING (0.5 Ego Ring)</span>
++          Near the self-end of the spectrum, ego distorts perception: <em>${egoTrap}</em>`;
++      } else {
++        const quad = Hegemony.quadrant(p.u, p.will);
++        if (p.u > 0.3 && p.will > 0.3) callout = `<strong>Productive Justice:</strong> Systemic nourishment and proactive value created for all.`;
++        else if (p.u < -0.3 && p.will > 0.3) callout = `<strong>Reductive Extraction:</strong> Proactive value extraction hoarded for private/in-group benefit.`;
++        else if (p.u > 0.3 && p.will < -0.3) callout = `<strong>Constructive Mercy:</strong> Palliative stability, comforting relief, or passive withholding.`;
++        else if (p.u < -0.3 && p.will < -0.3) callout = `<strong>Regressive Collapse:</strong> Pure rot, active destruction, and human value extraction.`;
++        else callout = `<strong>Neutral / Ambiguity:</strong> Transition threshold near coordinate origin.`;
+       }
+       anchorCallout.innerHTML = callout;
++
+     } else {
+-      telU.textContent = '—';
+-      telPsi.textContent = '—';
++      telItemCoord.textContent = `${item ? item.label : 'Select item'} (unplaced)`;
++      telHorizon.textContent = 'Individual / Human Horizon (±1)';
+       telAnchor.textContent = '—';
+       telAnchor.style.color = 'var(--ink)';
+-      anchorCallout.innerHTML = `Drag <strong>${item ? item.label : 'an item'}</strong> from the tray onto the map.`;
++      telSpectrumU.textContent = '—';
++      telSpectrumPsi.textContent = '—';
++      anchorCallout.innerHTML = `Drag <strong>${item ? item.label : 'an item'}</strong> from the tray onto the map. Drag placed tokens off the map to unplace them.`;
+     }
+ 
+     // Update tokens in tray
+@@ -600,6 +600,7 @@
+           e.stopPropagation();
+           e.preventDefault();
+           activeId = id;
++          updateTelemetry(id);
+           startMapDrag(e, id);
+         });
+       }
+@@ -609,11 +609,17 @@
+   let ghost = null;
+ 
+   document.querySelectorAll('.free-token').forEach(tokEl => {
++    tokEl.addEventListener('click', () => {
++      const id = tokEl.dataset.id;
++      activeId = id;
++      updateTelemetry(id);
++    });
++
+     tokEl.addEventListener('pointerdown', (e) => {
+-      e.preventDefault();
+       const id = tokEl.dataset.id;
+       const item = ITEMS[id];
+       activeId = id;
++      updateTelemetry(id);
+ 
+       tokEl.classList.add('dragging');
+       ghost = document.createElement('div');
+@@ -652,14 +652,28 @@
+   /* ---- Repositioning Directly on Map ---- */
+   function startMapDrag(e, id) {
+     const onMove = (ev) => {
+-      const pt = Hegemony.pointFromEvent(svg, ev);
+-      placements[id] = { u: pt.u, will: pt.will };
+-      renderMapTokens();
+-      updateTelemetry(id);
+-    };
+-    const onUp = () => {
++      const rect = svg.getBoundingClientRect();
++      const inMap = ev.clientX >= rect.left && ev.clientX <= rect.right &&
++                    ev.clientY >= rect.top && ev.clientY <= rect.bottom;
++      if (inMap) {
++        const pt = Hegemony.pointFromEvent(svg, ev);
++        placements[id] = { u: pt.u, will: pt.will };
++        renderMapTokens();
++        updateTelemetry(id);
++      }
++    };
++    const onUp = (ev) => {
+       document.removeEventListener('pointermove', onMove);
+       document.removeEventListener('pointerup', onUp);
++
++      const rect = svg.getBoundingClientRect();
++      // If dropped outside the map (e.g. dragged back to the tray or shelf), unplace it!
++      if (ev.clientX < rect.left || ev.clientX > rect.right ||
++          ev.clientY < rect.top || ev.clientY > rect.bottom) {
++        delete placements[id];
++        renderMapTokens();
++        updateTelemetry(id);
++      }
+     };
+     document.addEventListener('pointermove', onMove);
+     document.addEventListener('pointerup', onUp);
+@@ -666,12 +666,5 @@
+ 
+-  // Click on map places the currently active item
+-  svg.addEventListener('click', (e) => {
+-    const pt = Hegemony.pointFromEvent(svg, e);
+-    placements[activeId] = { u: pt.u, will: pt.will };
+-    renderMapTokens();
+-    updateTelemetry(activeId);
+-  });
+-
++  // Clear all placements
+   clearBtn.addEventListener('click', () => {
+     for (const k of Object.keys(placements)) delete placements[k];
+     renderMapTokens();
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

@@ -1,0 +1,5994 @@
+{
+  "meta": {
+    "version": "v4.1 Master (Daily-Life Complete + Safety Info)",
+    "total_questions": 381,
+    "section_counts": {
+      "Pulse": 28,
+      "Core": 294,
+      "Offer/Need": 49,
+      "Extras": 8,
+      "Rankings": 2
+    },
+    "unique_categories": 38,
+    "category_counts": {
+      "community": 102,
+      "family": 73,
+      "safety": 50,
+      "work": 46,
+      "housing": 40,
+      "legal-civic": 39,
+      "money": 39,
+      "mental-health": 35,
+      "health": 33,
+      "culture-faith": 32,
+      "rest-leisure": 32,
+      "mutual-aid": 31,
+      "identity": 28,
+      "information": 28,
+      "voice": 26,
+      "children-elders": 23,
+      "belonging": 21,
+      "purpose": 21,
+      "skills": 20,
+      "education": 19,
+      "resilience": 19,
+      "environment": 17,
+      "food": 14,
+      "utilities": 13,
+      "transport": 13,
+      "time": 9,
+      "self-differentiation": 8,
+      "privacy": 8,
+      "agency": 7,
+      "boundaries": 4,
+      "pets": 3,
+      "hygiene-reproductive": 3,
+      "grief-eol": 3,
+      "pests-mould": 2,
+      "addiction-gambling": 2,
+      "clothing": 1,
+      "pollution-air": 1,
+      "appliances": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "P1.A",
+      "section": "Pulse",
+      "plane": 1,
+      "sub_id": "P1",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Awareness",
+      "text": "I know I have equal rights and standing in this community and its local services.",
+      "tags": [
+        "identity",
+        "legal-civic",
+        "community"
+      ]
+    },
+    {
+      "id": "P1.B",
+      "section": "Pulse",
+      "plane": 1,
+      "sub_id": "P1",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Reality",
+      "text": "I am treated with dignity and can be open about who I am and what I need without having to hide it.",
+      "tags": [
+        "identity",
+        "belonging",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "P1.C",
+      "section": "Pulse",
+      "plane": 1,
+      "sub_id": "P1",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Offer",
+      "text": "I could [[safely speak up for someone being mistreated]], [[help newcomers feel welcome]], or [[bridge language or cultural gaps]].",
+      "tags": [
+        "identity",
+        "mutual-aid",
+        "culture-faith",
+        "community"
+      ]
+    },
+    {
+      "id": "P1.D",
+      "section": "Pulse",
+      "plane": 1,
+      "sub_id": "P1",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Need",
+      "text": "I could use [[someone in my corner]], [[support dealing with discrimination or stigma]], [[help being taken seriously by services]], or [[help getting or fixing ID documents]].",
+      "tags": [
+        "identity",
+        "legal-civic",
+        "information",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "P2.A",
+      "section": "Pulse",
+      "plane": 2,
+      "sub_id": "P2",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Awareness",
+      "text": "I have clear, reachable ways to learn, work, contribute, or live the daily life I want.",
+      "tags": [
+        "purpose",
+        "work",
+        "education"
+      ]
+    },
+    {
+      "id": "P2.B",
+      "section": "Pulse",
+      "plane": 2,
+      "sub_id": "P2",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Reality",
+      "text": "I am moving forward or holding steady on what matters to me (work, learning, caring, or personal projects).",
+      "tags": [
+        "purpose",
+        "resilience",
+        "children-elders"
+      ]
+    },
+    {
+      "id": "P2.C",
+      "section": "Pulse",
+      "plane": 2,
+      "sub_id": "P2",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Offer",
+      "text": "I could [[teach a practical skill]], [[help with homework or tutoring]], [[give job or study advice]], or [[put in a good word]].",
+      "tags": [
+        "skills",
+        "education",
+        "work",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "P2.D",
+      "section": "Pulse",
+      "plane": 2,
+      "sub_id": "P2",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Need",
+      "text": "I need [[practical job training or tutoring]], [[study, career, or overseas-skill advice]], [[flexible or accessible work options]], or [[someone to open a door]].",
+      "tags": [
+        "skills",
+        "education",
+        "work",
+        "purpose"
+      ]
+    },
+    {
+      "id": "P3.A",
+      "section": "Pulse",
+      "plane": 3,
+      "sub_id": "P3",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Awareness",
+      "text": "I have a safe, accessible place to stay with reliable power, water, heating and cooling, and shelter from weather (rate whichever part is weakest for you).",
+      "tags": [
+        "housing",
+        "utilities",
+        "safety",
+        "environment"
+      ]
+    },
+    {
+      "id": "P3.B",
+      "section": "Pulse",
+      "plane": 3,
+      "sub_id": "P3",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Reality",
+      "text": "I can cover my housing costs (rent, mortgage, rates, or essential home insurance) without skipping essentials and stay where I live without fear of being forced out.",
+      "tags": [
+        "housing",
+        "money",
+        "safety"
+      ]
+    },
+    {
+      "id": "P3.C",
+      "section": "Pulse",
+      "plane": 3,
+      "sub_id": "P3",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Offer",
+      "text": "I could help with [[basic home repairs]], [[yard work]], [[housing forms or moving help]], or offer a [[spare bed (friends/family)]] or [[spare bed (strangers)]].",
+      "tags": [
+        "housing",
+        "mutual-aid",
+        "skills"
+      ]
+    },
+    {
+      "id": "P3.D",
+      "section": "Pulse",
+      "plane": 3,
+      "sub_id": "P3",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Need",
+      "text": "I need help with [[an emergency place to stay (including pets/livestock)]], [[paying rent, bond, rates, or moving costs]], [[high power or water bills]], or [[urgent home repairs, mould, fire-prep, or accessibility mods]].",
+      "tags": [
+        "housing",
+        "money",
+        "utilities",
+        "pets",
+        "pests-mould"
+      ]
+    },
+    {
+      "id": "P4.A",
+      "section": "Pulse",
+      "plane": 4,
+      "sub_id": "P4",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Awareness",
+      "text": "I regularly get enough deep, uninterrupted sleep and physical recovery.",
+      "tags": [
+        "rest-leisure",
+        "health"
+      ]
+    },
+    {
+      "id": "P4.B",
+      "section": "Pulse",
+      "plane": 4,
+      "sub_id": "P4",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Reality",
+      "text": "I regularly have the unhurried time, energy, and means for fun, hobbies, or seeing friends.",
+      "tags": [
+        "rest-leisure",
+        "time",
+        "belonging"
+      ]
+    },
+    {
+      "id": "P4.C",
+      "section": "Pulse",
+      "plane": 4,
+      "sub_id": "P4",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Offer",
+      "text": "I could help with [[errands or shopping]], [[pet sitting]], [[household chores]], or [[vetted babysitting/childcare]].",
+      "tags": [
+        "mutual-aid",
+        "children-elders",
+        "pets",
+        "time"
+      ]
+    },
+    {
+      "id": "P4.D",
+      "section": "Pulse",
+      "plane": 4,
+      "sub_id": "P4",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Need",
+      "text": "I need [[relief from caregiving or chores (including flare-day home help)]], a [[quiet place for catch-up sleep]], or [[affordable, accessible, low-sensory local sport, art, or social activities]].",
+      "tags": [
+        "rest-leisure",
+        "children-elders",
+        "community",
+        "health"
+      ]
+    },
+    {
+      "id": "P5.A",
+      "section": "Pulse",
+      "plane": 5,
+      "sub_id": "P5",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Awareness",
+      "text": "I know my basic rights (as a renter, worker, patient, or resident) and where to get help if they are breached.",
+      "tags": [
+        "legal-civic",
+        "information",
+        "voice"
+      ]
+    },
+    {
+      "id": "P5.B",
+      "section": "Pulse",
+      "plane": 5,
+      "sub_id": "P5",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Reality",
+      "text": "I have a real say in decisions affecting my life and can stand my ground when it counts (rate your toughest area: landlord, employer, school, or government/care agency).",
+      "tags": [
+        "voice",
+        "agency",
+        "boundaries"
+      ]
+    },
+    {
+      "id": "P5.C",
+      "section": "Pulse",
+      "plane": 5,
+      "sub_id": "P5",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Offer",
+      "text": "I could [[help with MyGov, NDIS, or agency calls]], [[help with confusing paperwork]], [[help with translation/interpreting]], or [[lend tools or gear]].",
+      "tags": [
+        "legal-civic",
+        "information",
+        "mutual-aid",
+        "voice"
+      ]
+    },
+    {
+      "id": "P5.D",
+      "section": "Pulse",
+      "plane": 5,
+      "sub_id": "P5",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Need",
+      "text": "I need [[help with confusing paperwork, MyGov, NDIS, or My Aged Care]], [[backup in a tenancy, workplace, or agency dispute]], [[translation or interpreting help]], [[help after a scam or with unfair debt]], or to [[borrow tools or gear]].",
+      "tags": [
+        "legal-civic",
+        "information",
+        "money",
+        "children-elders"
+      ]
+    },
+    {
+      "id": "P6.A",
+      "section": "Pulse",
+      "plane": 6,
+      "sub_id": "P6",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Awareness",
+      "text": "Neighbours and everyday people in this community generally keep their word, act honestly, and can be trusted.",
+      "tags": [
+        "community",
+        "belonging",
+        "resilience"
+      ]
+    },
+    {
+      "id": "P6.B",
+      "section": "Pulse",
+      "plane": 6,
+      "sub_id": "P6",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Reality",
+      "text": "I can make ends meet and go about my day with a clean conscience.",
+      "tags": [
+        "money",
+        "work",
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "P6.C",
+      "section": "Pulse",
+      "plane": 6,
+      "sub_id": "P6",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Offer",
+      "text": "I would [[act as a character reference]], [[verify facts and tell the truth]], or [[bear witness]].",
+      "tags": [
+        "community",
+        "mutual-aid",
+        "voice"
+      ]
+    },
+    {
+      "id": "P6.D",
+      "section": "Pulse",
+      "plane": 6,
+      "sub_id": "P6",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Need",
+      "text": "I need an [[independent witness]], [[someone with backbone to stand by me]], or [[support getting a fair hearing]].",
+      "tags": [
+        "community",
+        "legal-civic",
+        "safety"
+      ]
+    },
+    {
+      "id": "P7.A",
+      "section": "Pulse",
+      "plane": 7,
+      "sub_id": "P7",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Awareness",
+      "text": "I have reliable, affordable access to nutritious food (including any medical or cultural diet needs) where I live.",
+      "tags": [
+        "food",
+        "health",
+        "money"
+      ]
+    },
+    {
+      "id": "P7.B",
+      "section": "Pulse",
+      "plane": 7,
+      "sub_id": "P7",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Reality",
+      "text": "I have trustworthy friends, family, or neighbours nearby I can call on if I get sick or things go wrong.",
+      "tags": [
+        "mutual-aid",
+        "community",
+        "belonging"
+      ]
+    },
+    {
+      "id": "P7.C",
+      "section": "Pulse",
+      "plane": 7,
+      "sub_id": "P7",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Offer",
+      "text": "I could [[cook or share meals]], [[give someone a lift]], or [[check in on someone doing it tough]].",
+      "tags": [
+        "food",
+        "transport",
+        "mutual-aid",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "P7.D",
+      "section": "Pulse",
+      "plane": 7,
+      "sub_id": "P7",
+      "scale": "Pulse",
+      "body": "Individual/Community",
+      "variant": "Need",
+      "text": "I need [[groceries, toiletries, or emergency food]], [[help reaching or affording a GP, dentist, medicine, or sanitary/reproductive care]], [[a lift or transport]], or [[someone to talk to, grief, or addiction/gambling support]].",
+      "tags": [
+        "food",
+        "health",
+        "hygiene-reproductive",
+        "transport",
+        "mental-health",
+        "addiction-gambling",
+        "grief-eol"
+      ]
+    },
+    {
+      "id": "1.1.Micro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.1",
+      "sub_name": "Being Yourself",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have a clear, grounded **sense** of who I am and what I stand for (even when life or health circumstances change)",
+      "tags": [
+        "identity",
+        "self-differentiation"
+      ]
+    },
+    {
+      "id": "1.1.Micro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.1",
+      "sub_name": "Being Yourself",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can **live** my daily life (in person and online) without having to mask my needs or hide who I am",
+      "tags": [
+        "self-differentiation"
+      ]
+    },
+    {
+      "id": "1.1.Meso.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.1",
+      "sub_name": "Being Yourself",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** like the people I live with know the real me (tap N/A if you live alone or only with young children)",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "1.1.Meso.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.1",
+      "sub_name": "Being Yourself",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "I am **accepted and respected** in my own home",
+      "tags": [
+        "boundaries",
+        "environment",
+        "family",
+        "housing"
+      ]
+    },
+    {
+      "id": "1.1.Macro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.1",
+      "sub_name": "Being Yourself",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Regardless of my background or visa/residency status, the law clearly treats me as an equal with basic public protections",
+      "tags": [
+        "community",
+        "identity",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "1.1.Macro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.1",
+      "sub_name": "Being Yourself",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Public and government services I deal with (e.g., Centrelink, Medicare, NDIS, My Aged Care, council, housing) accurately recognise my identity and treat me fairly",
+      "tags": [
+        "community",
+        "identity",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "1.1.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 1,
+      "sub_id": "1.1",
+      "sub_name": "Being Yourself",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could be a steady ally who backs someone up and reminds them of their worth when they are under pressure",
+      "need_text": "I need a steady ally to back me up and remind me of my worth right now",
+      "text": "Offer: I could be a steady ally who backs someone up and reminds them of their worth when they are under pressure | Need: I need a steady ally to back me up and remind me of my worth right now",
+      "tags": [
+        "identity"
+      ]
+    },
+    {
+      "id": "1.2.Micro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.2",
+      "sub_name": "Using Your Skills",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have practical skills, qualifications, or talents that I **know** I can contribute",
+      "tags": [
+        "education",
+        "skills"
+      ]
+    },
+    {
+      "id": "1.2.Micro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.2",
+      "sub_name": "Using Your Skills",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I am regularly able to **actually use** my abilities in ways that feel worthwhile",
+      "tags": [
+        "skills"
+      ]
+    },
+    {
+      "id": "1.2.Meso.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.2",
+      "sub_name": "Using Your Skills",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "The people I live with **recognise** what I am good at (tap N/A if you live alone)",
+      "tags": [
+        "family",
+        "identity"
+      ]
+    },
+    {
+      "id": "1.2.Meso.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.2",
+      "sub_name": "Using Your Skills",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "My household **actively draws on** my skills and strengths in a fair, balanced, and appreciated way",
+      "tags": [
+        "family",
+        "resilience",
+        "skills"
+      ]
+    },
+    {
+      "id": "1.2.Macro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.2",
+      "sub_name": "Using Your Skills",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local employers **fairly recognise** what my skills, overseas qualifications, or lived experience are worth (tap N/A if retired or not seeking paid work)",
+      "tags": [
+        "community",
+        "education",
+        "identity",
+        "skills",
+        "work"
+      ]
+    },
+    {
+      "id": "1.2.Macro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.2",
+      "sub_name": "Using Your Skills",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "There are real, accessible jobs (nearby or remote) where I can **use** my skills (tap N/A if retired or unable to work)",
+      "tags": [
+        "community",
+        "skills",
+        "work"
+      ]
+    },
+    {
+      "id": "1.2.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 1,
+      "sub_id": "1.2",
+      "sub_name": "Using Your Skills",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I have skills, trades, or knowledge I would be willing to teach or lend to others",
+      "need_text": "I need my skills and abilities to be recognised and actually used",
+      "text": "Offer: I have skills, trades, or knowledge I would be willing to teach or lend to others | Need: I need my skills and abilities to be recognised and actually used",
+      "tags": [
+        "education",
+        "identity",
+        "skills"
+      ]
+    },
+    {
+      "id": "1.3.Micro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.3",
+      "sub_name": "Safety of Your Body",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I am believed by health providers and get to decide what happens to my own body and medical choices",
+      "tags": [
+        "health",
+        "self-differentiation"
+      ]
+    },
+    {
+      "id": "1.3.Micro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.3",
+      "sub_name": "Safety of Your Body",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can **go about my day** without fear of being harmed or touched against my will",
+      "tags": [
+        "health",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.3.Meso.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.3",
+      "sub_name": "Safety of Your Body",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** that the people I live with—or regular support workers entering my home—respect my personal physical space and safety",
+      "tags": [
+        "family",
+        "health",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.3.Meso.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.3",
+      "sub_name": "Safety of Your Body",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "My home is a secure place where my physical boundaries and consent are **consistently respected** by everyone who lives or works there",
+      "tags": [
+        "boundaries",
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.3.Macro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.3",
+      "sub_name": "Safety of Your Body",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "The law strictly protects residents from physical harm, assault, and abuse",
+      "tags": [
+        "health",
+        "legal-civic",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.3.Macro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.3",
+      "sub_name": "Safety of Your Body",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Police and justice services reliably protect residents from violence and abuse",
+      "tags": [
+        "community",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.3.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 1,
+      "sub_id": "1.3",
+      "sub_name": "Safety of Your Body",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could accompany someone safely (walking, wheeling, or with a lift) to transport or wait with them at an appointment (within safe community boundaries)",
+      "need_text": "I need help feeling physically safe",
+      "text": "Offer: I could accompany someone safely (walking, wheeling, or with a lift) to transport or wait with them at an appointment (within safe community boundaries) | Need: I need help feeling physically safe",
+      "tags": [
+        "health",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.4.Micro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.4",
+      "sub_name": "Cultural Heritage & Faith",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I feel **grounded and at peace** with my cultural, spiritual, or personal background (including secular views)",
+      "tags": [
+        "belonging",
+        "culture-faith",
+        "identity",
+        "resilience"
+      ]
+    },
+    {
+      "id": "1.4.Micro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.4",
+      "sub_name": "Cultural Heritage & Faith",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I feel free to **openly express** my heritage and background in public without fear",
+      "tags": [
+        "community",
+        "culture-faith",
+        "self-differentiation",
+        "voice"
+      ]
+    },
+    {
+      "id": "1.4.Meso.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.4",
+      "sub_name": "Cultural Heritage & Faith",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "My household **understands and respects** my cultural roots and heritage",
+      "tags": [
+        "culture-faith",
+        "family"
+      ]
+    },
+    {
+      "id": "1.4.Meso.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.4",
+      "sub_name": "Cultural Heritage & Faith",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We can freely **practise and celebrate** our cultural traditions at home",
+      "tags": [
+        "culture-faith",
+        "family"
+      ]
+    },
+    {
+      "id": "1.4.Macro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.4",
+      "sub_name": "Cultural Heritage & Faith",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "There are welcoming, affordable, **physically and sensory accessible** community spaces (including multicultural and First Nations hubs) where different groups can meet",
+      "tags": [
+        "community",
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "1.4.Macro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.4",
+      "sub_name": "Cultural Heritage & Faith",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Public community events **actively celebrate** and respect our background",
+      "tags": [
+        "community",
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "1.4.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 1,
+      "sub_id": "1.4",
+      "sub_name": "Cultural Heritage & Faith",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could share, teach, or host something from my cultural, artistic, or spiritual heritage",
+      "need_text": "I need somewhere I can express my culture, faith, or heritage without hiding it",
+      "text": "Offer: I could share, teach, or host something from my cultural, artistic, or spiritual heritage | Need: I need somewhere I can express my culture, faith, or heritage without hiding it",
+      "tags": [
+        "culture-faith",
+        "education",
+        "resilience",
+        "voice"
+      ]
+    },
+    {
+      "id": "1.5.Micro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.5",
+      "sub_name": "Being Heard",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **feel** confident speaking up when something affects me or my group",
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "1.5.Micro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.5",
+      "sub_name": "Being Heard",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "When I voice my thoughts in a group, people **actually listen** and take me seriously",
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "1.5.Meso.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.5",
+      "sub_name": "Being Heard",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "When I raise a concern or feeling at home, the people I live with **genuinely listen** without brushing me off",
+      "tags": [
+        "family",
+        "voice"
+      ]
+    },
+    {
+      "id": "1.5.Meso.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.5",
+      "sub_name": "Being Heard",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "My everyday needs and boundaries are **taken seriously** in how our home runs day to day",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "1.5.Macro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.5",
+      "sub_name": "Being Heard",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local leaders and public bodies provide **accessible ways**—including phone, paper, Easy Read, translated, screen-reader, and hearing-accessible (loops/captions) options—for residents to raise concerns",
+      "tags": [
+        "community",
+        "voice"
+      ]
+    },
+    {
+      "id": "1.5.Macro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.5",
+      "sub_name": "Being Heard",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "When locals raise concerns, officials **actually take action**",
+      "tags": [
+        "agency",
+        "community",
+        "legal-civic",
+        "voice"
+      ]
+    },
+    {
+      "id": "1.5.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 1,
+      "sub_id": "1.5",
+      "sub_name": "Being Heard",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone else be heard, by listening, advocating, or speaking on their behalf",
+      "need_text": "I need someone to listen to me, or to speak up for me",
+      "text": "Offer: I could help someone else be heard, by listening, advocating, or speaking on their behalf | Need: I need someone to listen to me, or to speak up for me",
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "1.6.Micro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.6",
+      "sub_name": "Freedom from Judgement",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **feel** free from personal shame or feeling like a lesser human being",
+      "tags": [
+        "identity",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.6.Micro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.6",
+      "sub_name": "Freedom from Judgement",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can **live** my daily life—in public and online—without being looked down on, judged, or humiliated",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "1.6.Meso.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.6",
+      "sub_name": "Freedom from Judgement",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "My family or housemates **understand** where I come from and what I have been through",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "1.6.Meso.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.6",
+      "sub_name": "Freedom from Judgement",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "My past and personal history are **respected** at home without people holding them against me",
+      "tags": [
+        "family",
+        "information"
+      ]
+    },
+    {
+      "id": "1.6.Macro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.6",
+      "sub_name": "Freedom from Judgement",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local laws and policies **prohibit** discrimination or stigma based on background, disability, health condition, or past history",
+      "tags": [
+        "identity",
+        "legal-civic",
+        "safety"
+      ]
+    },
+    {
+      "id": "1.6.Macro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.6",
+      "sub_name": "Freedom from Judgement",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local businesses, rental agents, clinics, schools, and community services **treat** people from all backgrounds fairly without stigma or judgement (rate whichever you deal with most or find worst)",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "1.6.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 1,
+      "sub_id": "1.6",
+      "sub_name": "Freedom from Judgement",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could stand up for someone facing stigma or prejudice, publicly or privately",
+      "need_text": "I need backing against stigma, judgement, or prejudice I am facing",
+      "text": "Offer: I could stand up for someone facing stigma or prejudice, publicly or privately | Need: I need backing against stigma, judgement, or prejudice I am facing",
+      "tags": [
+        "identity"
+      ]
+    },
+    {
+      "id": "1.7.Micro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.7",
+      "sub_name": "Respect & Basic Worth",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** that I matter and deserve basic human dignity no matter my circumstances",
+      "tags": [
+        "identity"
+      ]
+    },
+    {
+      "id": "1.7.Micro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.7",
+      "sub_name": "Respect & Basic Worth",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **treat myself with respect** and expect basic human dignity from others",
+      "tags": [
+        "identity"
+      ]
+    },
+    {
+      "id": "1.7.Meso.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.7",
+      "sub_name": "Respect & Basic Worth",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** that everyone in my household is treated as an equally valuable person",
+      "tags": [
+        "family",
+        "identity"
+      ]
+    },
+    {
+      "id": "1.7.Meso.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.7",
+      "sub_name": "Respect & Basic Worth",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "The people I live with **appreciate and respect** what I contribute to the home",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "1.7.Macro.A",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.7",
+      "sub_name": "Respect & Basic Worth",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Public services are clearly **designed** to treat all people with basic dignity and respect",
+      "tags": [
+        "community",
+        "identity"
+      ]
+    },
+    {
+      "id": "1.7.Macro.B",
+      "section": "Core",
+      "plane": 1,
+      "sub_id": "1.7",
+      "sub_name": "Respect & Basic Worth",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Frontline health, community, and government staff **treat** residents politely, patiently, and with genuine, respectful care",
+      "tags": [
+        "legal-civic",
+        "work"
+      ]
+    },
+    {
+      "id": "1.7.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 1,
+      "sub_id": "1.7",
+      "sub_name": "Respect & Basic Worth",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could offer steady respect and validation to someone who is not getting it elsewhere",
+      "need_text": "I need to be treated with basic respect and dignity by the people around me",
+      "text": "Offer: I could offer steady respect and validation to someone who is not getting it elsewhere | Need: I need to be treated with basic respect and dignity by the people around me",
+      "tags": [
+        "identity",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "2.1.Micro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.1",
+      "sub_name": "Life Purpose & Direction",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have a clear **sense** of what I want to do with my life and what gives it purpose",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.1.Micro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.1",
+      "sub_name": "Life Purpose & Direction",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **regularly** dedicate time to working toward my life purpose and goals",
+      "tags": [
+        "purpose",
+        "time",
+        "work"
+      ]
+    },
+    {
+      "id": "2.1.Meso.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.1",
+      "sub_name": "Life Purpose & Direction",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** like the people I live with understand and respect what I want to achieve in life",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "2.1.Meso.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.1",
+      "sub_name": "Life Purpose & Direction",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "My household **actively supports** each person in following their education, career, or life path",
+      "tags": [
+        "education",
+        "family",
+        "work"
+      ]
+    },
+    {
+      "id": "2.1.Macro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.1",
+      "sub_name": "Life Purpose & Direction",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Our community values diverse kinds of work, practical trades, and personal contributions",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "2.1.Macro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.1",
+      "sub_name": "Life Purpose & Direction",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local mentoring, practical retraining, career guidance, and community volunteering pathways help people **find and pursue** their chosen direction",
+      "tags": [
+        "education"
+      ]
+    },
+    {
+      "id": "2.1.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 2,
+      "sub_id": "2.1",
+      "sub_name": "Life Purpose & Direction",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone else find or clarify a sense of direction and purpose",
+      "need_text": "I need help finding a direction or sense of purpose",
+      "text": "Offer: I could help someone else find or clarify a sense of direction and purpose | Need: I need help finding a direction or sense of purpose",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.2.Micro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.2",
+      "sub_name": "Reachable Future Goals",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I can clearly **see** realistic, achievable goals for the stage of life ahead of me",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.2.Micro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.2",
+      "sub_name": "Reachable Future Goals",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I am **moving forward or holding steady** toward the future I want",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.2.Meso.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.2",
+      "sub_name": "Reachable Future Goals",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "My household shares a clear **vision** of where we are heading together (tap N/A if you live alone or with independent sharehouse flatmates)",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "2.2.Meso.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.2",
+      "sub_name": "Reachable Future Goals",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **work together** as a household on shared plans to build a better future (tap N/A if you live alone or with independent sharehouse flatmates)",
+      "tags": [
+        "family",
+        "purpose",
+        "work"
+      ]
+    },
+    {
+      "id": "2.2.Macro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.2",
+      "sub_name": "Reachable Future Goals",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "I **see** real opportunities in the local economy for people to get ahead",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "2.2.Macro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.2",
+      "sub_name": "Reachable Future Goals",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "People who start out struggling here **actually manage to improve their living standards** and build lasting security",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.2.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 2,
+      "sub_id": "2.2",
+      "sub_name": "Reachable Future Goals",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could mentor someone, or open a door, contact, or opportunity for them",
+      "need_text": "I need a mentor, a contact, or a door opened for me",
+      "text": "Offer: I could mentor someone, or open a door, contact, or opportunity for them | Need: I need a mentor, a contact, or a door opened for me",
+      "tags": [
+        "education"
+      ]
+    },
+    {
+      "id": "2.3.Micro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.3",
+      "sub_name": "Health, Tools & Transport",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "On most days, I **have** the physical health, manageable symptoms, and sustainable daily energy needed to pursue my everyday goals",
+      "tags": [
+        "health",
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.3.Micro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.3",
+      "sub_name": "Health, Tools & Transport",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I have **reliable, affordable access** to the transport (including fares, fuel, rego, or repairs), digital devices, and everyday or assistive gear (including timely repairs or backup gear) I need for work, study, and appointments",
+      "tags": [
+        "money",
+        "purpose",
+        "transport"
+      ]
+    },
+    {
+      "id": "2.3.Meso.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.3",
+      "sub_name": "Health, Tools & Transport",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our home has a **usable, quiet space** and basic devices for household members to study, work, or handle life admin",
+      "tags": [
+        "education",
+        "housing",
+        "utilities",
+        "work"
+      ]
+    },
+    {
+      "id": "2.3.Meso.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.3",
+      "sub_name": "Health, Tools & Transport",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **regularly share** our home's space and resources to help each other advance",
+      "tags": [
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "2.3.Macro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.3",
+      "sub_name": "Health, Tools & Transport",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local roads, footpaths (with ramps and tactile/audio crossings), and public or community transport (step-free, wheelchair spaces, priority seating) are **well-maintained and accessible** (rate whichever you rely on most)",
+      "tags": [
+        "community",
+        "transport"
+      ]
+    },
+    {
+      "id": "2.3.Macro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.3",
+      "sub_name": "Health, Tools & Transport",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Affordable public or community transport (including evenings, weekends, and regional medical links) and safe roads make it easy to **reach jobs, schools, health care, and services** (rate whichever you rely on most)",
+      "tags": [
+        "community",
+        "education",
+        "transport",
+        "work"
+      ]
+    },
+    {
+      "id": "2.3.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 2,
+      "sub_id": "2.3",
+      "sub_name": "Health, Tools & Transport",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could lend, share, or provide practical resources (e.g., tools, a laptop, work gear, mobility equipment, or transport) to help someone move forward",
+      "need_text": "I need practical resources (e.g., tools, a laptop, work gear, mobility equipment, or transport) to move forward",
+      "text": "Offer: I could lend, share, or provide practical resources (e.g., tools, a laptop, work gear, mobility equipment, or transport) to help someone move forward | Need: I need practical resources (e.g., tools, a laptop, work gear, mobility equipment, or transport) to move forward",
+      "tags": [
+        "money",
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.4.Micro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.4",
+      "sub_name": "Using Your Best Talents",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **have** a creative craft, talent, or area of personal mastery that genuinely energises me",
+      "tags": [
+        "education",
+        "skills"
+      ]
+    },
+    {
+      "id": "2.4.Micro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.4",
+      "sub_name": "Using Your Best Talents",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I have regular opportunities to **apply my best abilities** to work or projects that truly matter",
+      "tags": [
+        "identity",
+        "skills",
+        "work"
+      ]
+    },
+    {
+      "id": "2.4.Meso.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.4",
+      "sub_name": "Using Your Best Talents",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "At home, we **recognise and value** each person's practical talents, curiosity, and goals",
+      "tags": [
+        "family",
+        "resilience",
+        "skills"
+      ]
+    },
+    {
+      "id": "2.4.Meso.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.4",
+      "sub_name": "Using Your Best Talents",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "People in my home **back each other's** creative, learning, or hands-on projects with encouragement and practical help",
+      "tags": [
+        "family",
+        "resilience",
+        "rest-leisure",
+        "skills"
+      ]
+    },
+    {
+      "id": "2.4.Macro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.4",
+      "sub_name": "Using Your Best Talents",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local tradespeople, makers, artists, and specialists are **visible and active** in our area",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "2.4.Macro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.4",
+      "sub_name": "Using Your Best Talents",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "The local economy actively **creates roles** that put people's highest talents to productive use",
+      "tags": [
+        "community",
+        "skills"
+      ]
+    },
+    {
+      "id": "2.4.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 2,
+      "sub_id": "2.4",
+      "sub_name": "Using Your Best Talents",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone see what their talent is actually for, and where it would matter",
+      "need_text": "I need help finding where my skills and abilities would actually matter",
+      "text": "Offer: I could help someone see what their talent is actually for, and where it would matter | Need: I need help finding where my skills and abilities would actually matter",
+      "tags": [
+        "identity",
+        "skills"
+      ]
+    },
+    {
+      "id": "2.5.Micro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.5",
+      "sub_name": "Money & Job Control",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** how to navigate the steps needed to change my job, claim entitlements/pensions, or improve my finances",
+      "tags": [
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "2.5.Micro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.5",
+      "sub_name": "Money & Job Control",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "When I need to, I am **able to take** concrete steps to protect or improve my income and living standards (without unfair pension/concession-cliff penalties)",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "2.5.Meso.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.5",
+      "sub_name": "Money & Job Control",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household **knows** how to budget and manage our money",
+      "tags": [
+        "family",
+        "money"
+      ]
+    },
+    {
+      "id": "2.5.Meso.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.5",
+      "sub_name": "Money & Job Control",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "When living costs rise, our household **manages** without falling apart",
+      "tags": [
+        "family",
+        "money"
+      ]
+    },
+    {
+      "id": "2.5.Macro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.5",
+      "sub_name": "Money & Job Control",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "There are **accessible programs**, free financial counselling, apprenticeships, and adult education available (in person, via visiting outreach, or reliably online)",
+      "tags": [
+        "community",
+        "education"
+      ]
+    },
+    {
+      "id": "2.5.Macro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.5",
+      "sub_name": "Money & Job Control",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "The local job market offers **secure, predictable hours** (not just insecure casual or gig work) and fair chances to move up (tap N/A if retired or unsure)",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "2.5.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 2,
+      "sub_id": "2.5",
+      "sub_name": "Money & Job Control",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone navigate forms, MyGov, Centrelink, My Aged Care, or bureaucratic paperwork (not formal legal or financial advice)",
+      "need_text": "I need help navigating confusing forms, MyGov, Centrelink, My Aged Care, or bureaucratic paperwork",
+      "text": "Offer: I could help someone navigate forms, MyGov, Centrelink, My Aged Care, or bureaucratic paperwork (not formal legal or financial advice) | Need: I need help navigating confusing forms, MyGov, Centrelink, My Aged Care, or bureaucratic paperwork",
+      "tags": [
+        "legal-civic",
+        "money"
+      ]
+    },
+    {
+      "id": "2.6.Micro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.6",
+      "sub_name": "Building for the Future",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I think carefully about what I am building for my future, loved ones, or community",
+      "tags": [
+        "children-elders"
+      ]
+    },
+    {
+      "id": "2.6.Micro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.6",
+      "sub_name": "Building for the Future",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "My daily efforts **contribute to** long-term stability for myself and the next generation",
+      "tags": [
+        "children-elders",
+        "skills"
+      ]
+    },
+    {
+      "id": "2.6.Meso.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.6",
+      "sub_name": "Building for the Future",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "In my household or family network, practical life skills, stories, and guidance are **actively passed on** to younger or newer members",
+      "tags": [
+        "culture-faith",
+        "education",
+        "family",
+        "information"
+      ]
+    },
+    {
+      "id": "2.6.Meso.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.6",
+      "sub_name": "Building for the Future",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We are **actively building** savings, practical skills, or long-term security that will help our household and the next generation",
+      "tags": [
+        "children-elders",
+        "education",
+        "money"
+      ]
+    },
+    {
+      "id": "2.6.Macro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.6",
+      "sub_name": "Building for the Future",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local government **plans ahead** for future generations—including climate resilience, green space, and lasting infrastructure—rather than short-term gains",
+      "tags": [
+        "children-elders",
+        "community",
+        "legal-civic",
+        "purpose"
+      ]
+    },
+    {
+      "id": "2.6.Macro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.6",
+      "sub_name": "Building for the Future",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Public policies **protect and fund** local health services, schools, green spaces, and community facilities for future generations",
+      "tags": [
+        "children-elders",
+        "community",
+        "environment",
+        "legal-civic",
+        "money",
+        "safety"
+      ]
+    },
+    {
+      "id": "2.6.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 2,
+      "sub_id": "2.6",
+      "sub_name": "Building for the Future",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could pass on knowledge, craft, or history to a younger or newer person",
+      "need_text": "I need someone to pass knowledge, craft, or history on to me",
+      "text": "Offer: I could pass on knowledge, craft, or history to a younger or newer person | Need: I need someone to pass knowledge, craft, or history on to me",
+      "tags": [
+        "children-elders",
+        "education",
+        "information",
+        "skills"
+      ]
+    },
+    {
+      "id": "2.7.Micro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.7",
+      "sub_name": "Worthwhile Work",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **have a clear sense** of what paid work, caring, or community contribution feels genuinely worthwhile to me",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "2.7.Micro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.7",
+      "sub_name": "Worthwhile Work",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "My daily work or main activity brings a **real sense of purpose** and fulfilment",
+      "tags": [
+        "purpose",
+        "work"
+      ]
+    },
+    {
+      "id": "2.7.Meso.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.7",
+      "sub_name": "Worthwhile Work",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "The people I live with **respect** meaningful work and unpaid caregiving equally, not just high-paying careers",
+      "tags": [
+        "family",
+        "work"
+      ]
+    },
+    {
+      "id": "2.7.Meso.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.7",
+      "sub_name": "Worthwhile Work",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "When meaningful work, study, or caring duties become draining, people at home **offer genuine encouragement and practical backing** (tap N/A if you live alone or with independent flatmates)",
+      "tags": [
+        "time",
+        "work"
+      ]
+    },
+    {
+      "id": "2.7.Macro.A",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.7",
+      "sub_name": "Worthwhile Work",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Our region has jobs that **offer a living wage** while doing useful work for society",
+      "tags": [
+        "community",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "2.7.Macro.B",
+      "section": "Core",
+      "plane": 2,
+      "sub_id": "2.7",
+      "sub_name": "Worthwhile Work",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local workplaces **treat staff** with empathy, fairness, reasonable disability/health adjustments, and human decency (tap N/A if retired or unsure)",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "2.7.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 2,
+      "sub_id": "2.7",
+      "sub_name": "Worthwhile Work",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could back someone up (with encouragement, meals, lifts, or practical help) while they retrain or do meaningful unpaid or lower-paid care/community work",
+      "need_text": "I need practical or emotional backup while doing meaningful care or community work",
+      "text": "Offer: I could back someone up (with encouragement, meals, lifts, or practical help) while they retrain or do meaningful unpaid or lower-paid care/community work | Need: I need practical or emotional backup while doing meaningful care or community work",
+      "tags": [
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "3.1.Micro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.1",
+      "sub_name": "Personal Privacy",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have a private room or personal space I **know** I can retreat to",
+      "tags": [
+        "housing",
+        "privacy"
+      ]
+    },
+    {
+      "id": "3.1.Micro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.1",
+      "sub_name": "Personal Privacy",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can shut my door and **enjoy reasonable privacy** and peace without unwanted intrusion when I need it",
+      "tags": [
+        "privacy",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "3.1.Meso.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.1",
+      "sub_name": "Personal Privacy",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our home is **arranged** so that every resident can find moments of personal privacy",
+      "tags": [
+        "housing",
+        "privacy"
+      ]
+    },
+    {
+      "id": "3.1.Meso.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.1",
+      "sub_name": "Personal Privacy",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Everyone in my home **knocks and respects** each other's private space and possessions",
+      "tags": [
+        "family",
+        "privacy"
+      ]
+    },
+    {
+      "id": "3.1.Macro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.1",
+      "sub_name": "Personal Privacy",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Residents (including tenants, homeowners, and people in boarding houses, group homes, or aged care) are protected by law from unlawful entry, intrusive inspections, and unfair surveillance",
+      "tags": [
+        "housing",
+        "legal-civic",
+        "privacy",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.1.Macro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.1",
+      "sub_name": "Personal Privacy",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Landlords, rental agents, strata, and local officials **respect** lawful entry rules and residents' home privacy in practice",
+      "tags": [
+        "community",
+        "privacy",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.1.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 3,
+      "sub_id": "3.1",
+      "sub_name": "Personal Privacy",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could offer someone quiet space, privacy, or a place to be undisturbed",
+      "need_text": "I need privacy, quiet, or somewhere I can be undisturbed",
+      "text": "Offer: I could offer someone quiet space, privacy, or a place to be undisturbed | Need: I need privacy, quiet, or somewhere I can be undisturbed",
+      "tags": [
+        "housing",
+        "privacy",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "3.2.Micro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.2",
+      "sub_name": "Secure Housing",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **understand** my legal rights and lease terms as a tenant or homeowner",
+      "tags": [
+        "housing",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "3.2.Micro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.2",
+      "sub_name": "Secure Housing",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **feel secure** that I will not suddenly lose my home or be forced onto the street",
+      "tags": [
+        "community",
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.2.Meso.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.2",
+      "sub_name": "Secure Housing",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel confident** our household can manage our rent, mortgage, or essential housing costs (rates, home insurance, urgent upkeep) without falling into crisis",
+      "tags": [
+        "family",
+        "housing",
+        "money",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "3.2.Meso.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.2",
+      "sub_name": "Secure Housing",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **live free** from unaffordable rent, mortgage, rates, or insurance shocks and the threat of losing our home",
+      "tags": [
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.2.Macro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.2",
+      "sub_name": "Secure Housing",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local and state housing policies **effectively support** affordable, physically accessible, and pet-friendly rentals and homes in our area",
+      "tags": [
+        "housing",
+        "legal-civic",
+        "pets"
+      ]
+    },
+    {
+      "id": "3.2.Macro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.2",
+      "sub_name": "Secure Housing",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "The law **reliably protects** tenants and homeowners from unfair evictions or retaliatory rent hikes when requesting repairs or accessibility mods",
+      "tags": [
+        "housing",
+        "legal-civic",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.2.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 3,
+      "sub_id": "3.2",
+      "sub_name": "Secure Housing",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could act as a character or rental reference, help with housing applications, or connect someone with tenancy support",
+      "need_text": "I need someone to vouch for me, or help me hold onto a place I am at risk of losing",
+      "text": "Offer: I could act as a character or rental reference, help with housing applications, or connect someone with tenancy support | Need: I need someone to vouch for me, or help me hold onto a place I am at risk of losing",
+      "tags": [
+        "housing"
+      ]
+    },
+    {
+      "id": "3.3.Micro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.3",
+      "sub_name": "Warmth, Cooling & Weather",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have suitable clothing, bedding, basic toiletries/hygiene items, and means to **protect myself** from severe heat and cold",
+      "tags": [
+        "clothing",
+        "hygiene-reproductive",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.3.Micro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.3",
+      "sub_name": "Warmth, Cooling & Weather",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I am able to **stay warm in winter and cool in summer** without endangering my health",
+      "tags": [
+        "health"
+      ]
+    },
+    {
+      "id": "3.3.Meso.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.3",
+      "sub_name": "Warmth, Cooling & Weather",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our home has **working heating and cooling** for bad weather",
+      "tags": [
+        "housing",
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.3.Meso.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.3",
+      "sub_name": "Warmth, Cooling & Weather",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our dwelling **stays dry and comfortable** through extreme weather",
+      "tags": [
+        "environment",
+        "housing"
+      ]
+    },
+    {
+      "id": "3.3.Macro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.3",
+      "sub_name": "Warmth, Cooling & Weather",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Emergency services and local evacuation plans are **prepared** for severe weather, bushfires, and floods (including safe evacuation for non-driving, frail, or disabled residents)",
+      "tags": [
+        "environment",
+        "mutual-aid",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.3.Macro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.3",
+      "sub_name": "Warmth, Cooling & Weather",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local infrastructure, firebreaks/water access, and public cool refuges **reliably protect** communities from bushfires, droughts, floods, heatwaves, and storms",
+      "tags": [
+        "community",
+        "environment",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.3.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 3,
+      "sub_id": "3.3",
+      "sub_name": "Warmth, Cooling & Weather",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help with heating, cooling, repairs, or making a space liveable",
+      "need_text": "I need help with heating, cooling, or repairs to make my space liveable",
+      "text": "Offer: I could help with heating, cooling, repairs, or making a space liveable | Need: I need help with heating, cooling, or repairs to make my space liveable",
+      "tags": [
+        "housing",
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.4.Micro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.4",
+      "sub_name": "Peaceful & Clean Surroundings",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have the **time, physical energy, or support** needed to keep my living space clean and peaceful",
+      "tags": [
+        "housing",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "3.4.Micro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.4",
+      "sub_name": "Peaceful & Clean Surroundings",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "My immediate room or home **feels welcoming and calming** to be in",
+      "tags": [
+        "mental-health"
+      ]
+    },
+    {
+      "id": "3.4.Meso.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.4",
+      "sub_name": "Peaceful & Clean Surroundings",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** that our household works together to keep our shared living spaces clean and orderly",
+      "tags": [
+        "family",
+        "housing",
+        "work"
+      ]
+    },
+    {
+      "id": "3.4.Meso.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.4",
+      "sub_name": "Peaceful & Clean Surroundings",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our home is **safe, physically accessible** (manageable steps, rails, doorway/bathroom access), and **free from serious damp, mould, or pests/vermin**",
+      "tags": [
+        "health",
+        "housing",
+        "pests-mould",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "3.4.Macro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.4",
+      "sub_name": "Peaceful & Clean Surroundings",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Our local area or town has **clean air and low environmental pollution** (e.g., low smoke/fumes), shade trees, and accessible streets or paths to walk or wheel along",
+      "tags": [
+        "community",
+        "environment",
+        "health",
+        "pollution-air"
+      ]
+    },
+    {
+      "id": "3.4.Macro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.4",
+      "sub_name": "Peaceful & Clean Surroundings",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Streets, footpaths, and public spaces around here are **clean, well cared for, and accessible** (smooth paths, ramps, tactile paving, audible crossings, seating, and accessible toilets)",
+      "tags": [
+        "community",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "3.4.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 3,
+      "sub_id": "3.4",
+      "sub_name": "Peaceful & Clean Surroundings",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help make someone's space more comfortable, beautiful, or dignified",
+      "need_text": "I need help making my living space decent and dignified",
+      "text": "Offer: I could help make someone's space more comfortable, beautiful, or dignified | Need: I need help making my living space decent and dignified",
+      "tags": [
+        "housing"
+      ]
+    },
+    {
+      "id": "3.5.Micro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.5",
+      "sub_name": "Power, Water & Essentials",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I know how to manage my utility bills and access energy/water rebates or medical life-support protections if needed",
+      "tags": [
+        "family",
+        "money",
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.5.Micro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.5",
+      "sub_name": "Power, Water & Essentials",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can afford to run essential power, water, phone, and internet each day without risking shut-off or self-rationing",
+      "tags": [
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.5.Meso.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.5",
+      "sub_name": "Power, Water & Essentials",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our home has **reliable plumbing, wiring, essential appliances** (fridge, stove, washing machine), building access (lifts/entry doors), and waste disposal or garbage collection (including tank/septic systems)",
+      "tags": [
+        "appliances",
+        "housing",
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.5.Meso.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.5",
+      "sub_name": "Power, Water & Essentials",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our power, water, heating, and cooling **run dependably** without constant breakdowns or shut-offs",
+      "tags": [
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.5.Macro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.5",
+      "sub_name": "Power, Water & Essentials",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Utility and telecom providers **maintain** resilient local power, water, and mobile/internet networks (including backup connectivity during storms)",
+      "tags": [
+        "community",
+        "resilience",
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.5.Macro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.5",
+      "sub_name": "Power, Water & Essentials",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Utility companies and local crews **fix power blackouts, telecom outages, and water-supply faults quickly**",
+      "tags": [
+        "community",
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.5.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 3,
+      "sub_id": "3.5",
+      "sub_name": "Power, Water & Essentials",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone sort out power, water, internet, or utility bill/rebate issues",
+      "need_text": "I need help sorting out power, water, internet, or utility bill/rebate issues",
+      "text": "Offer: I could help someone sort out power, water, internet, or utility bill/rebate issues | Need: I need help sorting out power, water, internet, or utility bill/rebate issues",
+      "tags": [
+        "transport",
+        "utilities"
+      ]
+    },
+    {
+      "id": "3.6.Micro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.6",
+      "sub_name": "Clean Air, Water & Land",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I am **aware** of physical and chemical health risks in my surroundings",
+      "tags": [
+        "health"
+      ]
+    },
+    {
+      "id": "3.6.Micro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.6",
+      "sub_name": "Clean Air, Water & Land",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "The air I breathe and the water I drink in my daily environment are **both clean and safe** (rate by whichever is worse)",
+      "tags": [
+        "environment",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.6.Meso.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.6",
+      "sub_name": "Clean Air, Water & Land",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household regularly **checks** our home for dampness, pests, and safety hazards",
+      "tags": [
+        "family",
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.6.Meso.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.6",
+      "sub_name": "Clean Air, Water & Land",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our home is **dry, clean, and free** from pests or toxic mould",
+      "tags": [
+        "environment",
+        "housing"
+      ]
+    },
+    {
+      "id": "3.6.Macro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.6",
+      "sub_name": "Clean Air, Water & Land",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Environmental laws strictly **regulate** air pollution, industrial fumes, and toxic waste",
+      "tags": [
+        "environment",
+        "legal-civic",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "3.6.Macro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.6",
+      "sub_name": "Clean Air, Water & Land",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local authorities actively **stop polluters** and prevent toxic dumping near residential areas",
+      "tags": [
+        "community",
+        "environment"
+      ]
+    },
+    {
+      "id": "3.6.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 3,
+      "sub_id": "3.6",
+      "sub_name": "Clean Air, Water & Land",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could contribute to cleaning, greening, or improving our shared environment",
+      "need_text": "I need something done about the physical condition of my surroundings",
+      "text": "Offer: I could contribute to cleaning, greening, or improving our shared environment | Need: I need something done about the physical condition of my surroundings",
+      "tags": [
+        "environment",
+        "health",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "3.7.Micro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.7",
+      "sub_name": "Safety at Home & on Streets",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** how to protect myself and keep my home secure",
+      "tags": [
+        "safety"
+      ]
+    },
+    {
+      "id": "3.7.Micro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.7",
+      "sub_name": "Safety at Home & on Streets",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **feel safe** from violence, break-ins, intimidation, and digital stalking inside my home",
+      "tags": [
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.7.Meso.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.7",
+      "sub_name": "Safety at Home & on Streets",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our house or flat has **sturdy, functioning locks**, secure doors, and safe windows",
+      "tags": [
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.7.Meso.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.7",
+      "sub_name": "Safety at Home & on Streets",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our home life is **peaceful and free** from physical threat, coercive control, domestic violence, or elder abuse",
+      "tags": [
+        "family",
+        "rest-leisure",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.7.Macro.A",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.7",
+      "sub_name": "Safety at Home & on Streets",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Emergency services (police, ambulance, fire) are **readily available** in our area",
+      "tags": [
+        "community",
+        "health",
+        "mutual-aid",
+        "safety"
+      ]
+    },
+    {
+      "id": "3.7.Macro.B",
+      "section": "Core",
+      "plane": 3,
+      "sub_id": "3.7",
+      "sub_name": "Safety at Home & on Streets",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Our local streets, footpaths, and school-zone or pedestrian crossings **feel safe to walk, wheel, or ride in** both during the day and at night, with reliable street lighting (or safe road shoulders outside town)",
+      "tags": [
+        "community",
+        "safety",
+        "transport"
+      ]
+    },
+    {
+      "id": "3.7.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 3,
+      "sub_id": "3.7",
+      "sub_name": "Safety at Home & on Streets",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help connect someone to safe crisis accommodation (1800RESPECT / Link2home), offer temporary pet fostering, or shelter trusted friends/family",
+      "need_text": "I need somewhere safe to go (for myself, family, or pets) when where I am is not safe",
+      "text": "Offer: I could help connect someone to safe crisis accommodation (1800RESPECT / Link2home), offer temporary pet fostering, or shelter trusted friends/family | Need: I need somewhere safe to go (for myself, family, or pets) when where I am is not safe",
+      "tags": [
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "4.1.Micro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.1",
+      "sub_name": "Quiet Time & Stillness",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have quiet moments during the week to **think and reflect**",
+      "tags": [
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.1.Micro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.1",
+      "sub_name": "Quiet Time & Stillness",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I regularly **rest and clear my head** of stress",
+      "tags": [
+        "mental-health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.1.Meso.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.1",
+      "sub_name": "Quiet Time & Stillness",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household **values unhurried quiet time** and does not treat constant busyness as the default",
+      "tags": [
+        "housing",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.1.Meso.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.1",
+      "sub_name": "Quiet Time & Stillness",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "People in my home **protect quiet, undisturbed downtime** so everyone can properly decompress",
+      "tags": [
+        "family",
+        "privacy",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.1.Macro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.1",
+      "sub_name": "Quiet Time & Stillness",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Our area has free, peaceful **libraries, quiet reading rooms, or sensory-calm retreats** open to everyone",
+      "tags": [
+        "community",
+        "environment",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.1.Macro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.1",
+      "sub_name": "Quiet Time & Stillness",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Our community actively **protects free, welcoming, quiet public spaces** where anyone can sit and rest undisturbed without having to buy anything or be moved on",
+      "tags": [
+        "community",
+        "rest-leisure",
+        "safety"
+      ]
+    },
+    {
+      "id": "4.1.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 4,
+      "sub_id": "4.1",
+      "sub_name": "Quiet Time & Stillness",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could sit quietly with someone over a cuppa and keep them company without trying to fix things",
+      "need_text": "I need someone to sit quietly with me without trying to fix me",
+      "text": "Offer: I could sit quietly with someone over a cuppa and keep them company without trying to fix things | Need: I need someone to sit quietly with me without trying to fix me",
+      "tags": [
+        "belonging"
+      ]
+    },
+    {
+      "id": "4.2.Micro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.2",
+      "sub_name": "Control Over Your Time",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have say over how my work and daily schedule are **set**",
+      "tags": [
+        "time"
+      ]
+    },
+    {
+      "id": "4.2.Micro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.2",
+      "sub_name": "Control Over Your Time",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I have enough free time each week to **relax or do things I enjoy**",
+      "tags": [
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.2.Meso.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.2",
+      "sub_name": "Control Over Your Time",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household's weekly work, school, medical, and care schedules leave realistic breathing room for everyone",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "4.2.Meso.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.2",
+      "sub_name": "Control Over Your Time",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We make sure everyone in the house **gets protected downtime** to relax",
+      "tags": [
+        "rest-leisure",
+        "safety"
+      ]
+    },
+    {
+      "id": "4.2.Macro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.2",
+      "sub_name": "Control Over Your Time",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local workplaces provide **predictable rosters** and genuine access to paid annual, sick, and carer's leave (tap N/A if retired or unsure)",
+      "tags": [
+        "legal-civic",
+        "work"
+      ]
+    },
+    {
+      "id": "4.2.Macro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.2",
+      "sub_name": "Control Over Your Time",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Workplace protections stop employers from running staff into exhaustion (tap N/A if retired or unsure)",
+      "tags": [
+        "community",
+        "health",
+        "work"
+      ]
+    },
+    {
+      "id": "4.2.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 4,
+      "sub_id": "4.2",
+      "sub_name": "Control Over Your Time",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could take something off someone's plate so they get time back",
+      "need_text": "I need something taken off my plate so I get some time back",
+      "text": "Offer: I could take something off someone's plate so they get time back | Need: I need something taken off my plate so I get some time back",
+      "tags": [
+        "time"
+      ]
+    },
+    {
+      "id": "4.3.Micro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.3",
+      "sub_name": "Good Sleep & Deep Rest",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** when my body is exhausted and what it needs to physically recover",
+      "tags": [
+        "health"
+      ]
+    },
+    {
+      "id": "4.3.Micro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.3",
+      "sub_name": "Good Sleep & Deep Rest",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I regularly **get enough deep, uninterrupted sleep** and physical rest",
+      "tags": [
+        "health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.3.Meso.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.3",
+      "sub_name": "Good Sleep & Deep Rest",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "My home has a comfortable bed and a **suitable environment** for sleeping",
+      "tags": [
+        "environment",
+        "health"
+      ]
+    },
+    {
+      "id": "4.3.Meso.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.3",
+      "sub_name": "Good Sleep & Deep Rest",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our household **keeps things quiet and dark** during sleeping hours (including daytime for shift workers) so everyone can sleep",
+      "tags": [
+        "family",
+        "health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.3.Macro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.3",
+      "sub_name": "Good Sleep & Deep Rest",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local rules exist to **control night-time noise**, traffic, and disturbances in residential streets",
+      "tags": [
+        "community",
+        "time"
+      ]
+    },
+    {
+      "id": "4.3.Macro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.3",
+      "sub_name": "Good Sleep & Deep Rest",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "My neighbourhood **stays quiet enough during my normal sleeping hours** (night or daytime for shift workers) to allow restorative sleep",
+      "tags": [
+        "community",
+        "health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.3.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 4,
+      "sub_id": "4.3",
+      "sub_name": "Good Sleep & Deep Rest",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could offer a quiet, dark, comfortable place for catch-up sleep (for trusted friends or family)",
+      "need_text": "I need somewhere safe, quiet, and comfortable enough for catch-up sleep or short respite",
+      "text": "Offer: I could offer a quiet, dark, comfortable place for catch-up sleep (for trusted friends or family) | Need: I need somewhere safe, quiet, and comfortable enough for catch-up sleep or short respite",
+      "tags": [
+        "health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.4.Micro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.4",
+      "sub_name": "Fun, Play & Celebration",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** creative outlets, hobbies, or playful activities that genuinely lift my mood and recharge me",
+      "tags": [
+        "rest-leisure",
+        "voice"
+      ]
+    },
+    {
+      "id": "4.4.Micro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.4",
+      "sub_name": "Fun, Play & Celebration",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I regularly **experience art, play, and spontaneous joy** in daily life",
+      "tags": [
+        "culture-faith",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.4.Meso.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.4",
+      "sub_name": "Fun, Play & Celebration",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our household values shared fun, laughter, and recreational downtime",
+      "tags": [
+        "family",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.4.Meso.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.4",
+      "sub_name": "Fun, Play & Celebration",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We regularly **share outings**, games, festive meals, or relaxed fun together at home",
+      "tags": [
+        "family",
+        "food",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.4.Macro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.4",
+      "sub_name": "Fun, Play & Celebration",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Free or affordable, **accessible** (physical, vision, hearing, and sensory) **playgrounds, sport, arts, and recreation facilities** are available in our local area",
+      "tags": [
+        "community",
+        "culture-faith",
+        "environment"
+      ]
+    },
+    {
+      "id": "4.4.Macro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.4",
+      "sub_name": "Fun, Play & Celebration",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Our local area actively **hosts accessible cultural festivals**, sports, and arts events (with ramps, seating, shade, and sensory-quiet options)",
+      "tags": [
+        "community",
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "4.4.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 4,
+      "sub_id": "4.4",
+      "sub_name": "Fun, Play & Celebration",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could bring play, art, music, or joy to others",
+      "need_text": "I need play, art, music, or joy back in my life",
+      "text": "Offer: I could bring play, art, music, or joy to others | Need: I need play, art, music, or joy back in my life",
+      "tags": [
+        "culture-faith",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.5.Micro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.5",
+      "sub_name": "Saying No & Protecting Rest",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **clearly recognise my personal limits** and know when I have the right to say \"no\" to extra demands",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "4.5.Micro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.5",
+      "sub_name": "Saying No & Protecting Rest",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can **turn down extra work** or demands without being unfairly penalised or risking my job or essential support (tap N/A if retired)",
+      "tags": [
+        "safety",
+        "time",
+        "voice",
+        "work"
+      ]
+    },
+    {
+      "id": "4.5.Meso.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.5",
+      "sub_name": "Saying No & Protecting Rest",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Everyone in our home respects each other's right to say \"no\" when tired, unwell, or overloaded",
+      "tags": [
+        "family",
+        "work"
+      ]
+    },
+    {
+      "id": "4.5.Meso.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.5",
+      "sub_name": "Saying No & Protecting Rest",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our household's total domestic and care workload is **manageable without anyone burning out or carrying unfair resentment**",
+      "tags": [
+        "family",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "4.5.Macro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.5",
+      "sub_name": "Saying No & Protecting Rest",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Workers have a **recognised** right to switch off and rest outside paid work hours",
+      "tags": [
+        "legal-civic",
+        "safety",
+        "work"
+      ]
+    },
+    {
+      "id": "4.5.Macro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.5",
+      "sub_name": "Saying No & Protecting Rest",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Employers in my area are **prevented from forcing** unpaid overtime or out-of-hours responses",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "4.5.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 4,
+      "sub_id": "4.5",
+      "sub_name": "Saying No & Protecting Rest",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone hold a boundary they are struggling to hold alone",
+      "need_text": "I need help holding a boundary I cannot hold on my own",
+      "text": "Offer: I could help someone hold a boundary they are struggling to hold alone | Need: I need help holding a boundary I cannot hold on my own",
+      "tags": [
+        "boundaries"
+      ]
+    },
+    {
+      "id": "4.6.Micro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.6",
+      "sub_name": "Shared Traditions & Feasts",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **have** meaningful cultural, seasonal, or family traditions and rituals that mark time and renew my spirit",
+      "tags": [
+        "culture-faith",
+        "resilience"
+      ]
+    },
+    {
+      "id": "4.6.Micro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.6",
+      "sub_name": "Shared Traditions & Feasts",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **participate in** traditional celebrations that recharge my spirit",
+      "tags": [
+        "culture-faith",
+        "resilience"
+      ]
+    },
+    {
+      "id": "4.6.Meso.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.6",
+      "sub_name": "Shared Traditions & Feasts",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household values shared celebrations, seasonal rituals, and marking milestones together",
+      "tags": [
+        "culture-faith",
+        "family"
+      ]
+    },
+    {
+      "id": "4.6.Meso.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.6",
+      "sub_name": "Shared Traditions & Feasts",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We actively **maintain shared rituals**, holiday meals, and meaningful traditions at home",
+      "tags": [
+        "culture-faith",
+        "family",
+        "food"
+      ]
+    },
+    {
+      "id": "4.6.Macro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.6",
+      "sub_name": "Shared Traditions & Feasts",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Important local heritage sites and historic places are maintained and protected",
+      "tags": [
+        "community",
+        "culture-faith",
+        "identity",
+        "information"
+      ]
+    },
+    {
+      "id": "4.6.Macro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.6",
+      "sub_name": "Shared Traditions & Feasts",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local council and community groups help fund and host **resident-led heritage commemorations and shared seasonal festivals**",
+      "tags": [
+        "community",
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "4.6.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 4,
+      "sub_id": "4.6",
+      "sub_name": "Shared Traditions & Feasts",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could organise, host, or carry a ritual, festival, or tradition for others",
+      "need_text": "I need connection to ritual, tradition, or celebration",
+      "text": "Offer: I could organise, host, or carry a ritual, festival, or tradition for others | Need: I need connection to ritual, tradition, or celebration",
+      "tags": [
+        "belonging",
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "4.7.Micro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.7",
+      "sub_name": "Unwinding from Stress",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** healthy ways to handle and release stress when pressure builds up",
+      "tags": [
+        "health",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "4.7.Micro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.7",
+      "sub_name": "Unwinding from Stress",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I regularly **use healthy outlets** to unwind, relieve anxiety, and blow off steam",
+      "tags": [
+        "health",
+        "mental-health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "4.7.Meso.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.7",
+      "sub_name": "Unwinding from Stress",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** people in my home recognise and care about each other's emotional well-being",
+      "tags": [
+        "family",
+        "identity",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "4.7.Meso.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.7",
+      "sub_name": "Unwinding from Stress",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our home is a safe space where we can **talk about difficult feelings** without blowups",
+      "tags": [
+        "housing",
+        "safety"
+      ]
+    },
+    {
+      "id": "4.7.Macro.A",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.7",
+      "sub_name": "Unwinding from Stress",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Our local area provides **free or low-cost, accessible, alcohol- and gambling-free social spaces** (e.g., libraries, community lounges, Men's Sheds, CWA, youth hubs) to unwind",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "4.7.Macro.B",
+      "section": "Core",
+      "plane": 4,
+      "sub_id": "4.7",
+      "sub_name": "Unwinding from Stress",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Our community spaces **feel friendly, relaxed, and safe** for people to unwind, make friends, and build everyday companionship",
+      "tags": [
+        "belonging",
+        "community",
+        "rest-leisure",
+        "safety"
+      ]
+    },
+    {
+      "id": "4.7.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 4,
+      "sub_id": "4.7",
+      "sub_name": "Unwinding from Stress",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could be someone others decompress to without judgement",
+      "need_text": "I need somewhere to offload without being judged for it",
+      "text": "Offer: I could be someone others decompress to without judgement | Need: I need somewhere to offload without being judged for it",
+      "tags": [
+        "mental-health"
+      ]
+    },
+    {
+      "id": "5.1.Micro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.1",
+      "sub_name": "Standing on Your Own Feet",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I know where to turn for advice if someone takes unfair advantage of me",
+      "tags": [
+        "education",
+        "skills"
+      ]
+    },
+    {
+      "id": "5.1.Micro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.1",
+      "sub_name": "Standing on Your Own Feet",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "If I get treated unfairly, I can **stand up for myself** or get help to fix it",
+      "tags": [
+        "children-elders",
+        "safety"
+      ]
+    },
+    {
+      "id": "5.1.Meso.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.1",
+      "sub_name": "Standing on Your Own Feet",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **know** our household has the collective skills and resources needed to cover our basic needs",
+      "tags": [
+        "family",
+        "skills"
+      ]
+    },
+    {
+      "id": "5.1.Meso.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.1",
+      "sub_name": "Standing on Your Own Feet",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **actively coordinate** our resources so every person in our home is well provided for",
+      "tags": [
+        "housing"
+      ]
+    },
+    {
+      "id": "5.1.Macro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.1",
+      "sub_name": "Standing on Your Own Feet",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Public systems (e.g., Centrelink, MyGov, NDIS, My Aged Care, council) are **designed** to build self-reliance and provide **human help (in person, by phone, paper, or accessible chat)** when digital portals fail",
+      "tags": [
+        "community",
+        "safety"
+      ]
+    },
+    {
+      "id": "5.1.Macro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.1",
+      "sub_name": "Standing on Your Own Feet",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local transport, health services, and community or disability supports that I rely on **actively help** me stay independent and participate in daily life",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "5.1.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 5,
+      "sub_id": "5.1",
+      "sub_name": "Standing on Your Own Feet",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could accompany someone, help make calls, or write letters with their consent when they are too unwell or overwhelmed to do it alone",
+      "need_text": "I need someone I trust to accompany me, help make calls, or write letters when I am too unwell or overwhelmed",
+      "text": "Offer: I could accompany someone, help make calls, or write letters with their consent when they are too unwell or overwhelmed to do it alone | Need: I need someone I trust to accompany me, help make calls, or write letters when I am too unwell or overwhelmed",
+      "tags": [
+        "agency"
+      ]
+    },
+    {
+      "id": "5.2.Micro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.2",
+      "sub_name": "Real Choices in Life",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I have enough personal independence and financial backing to **make my own choices** in life",
+      "tags": [
+        "agency",
+        "children-elders",
+        "money",
+        "self-differentiation"
+      ]
+    },
+    {
+      "id": "5.2.Micro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.2",
+      "sub_name": "Real Choices in Life",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I am in a position where I can **say 'no' and leave** unfair or abusive situations",
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "5.2.Meso.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.2",
+      "sub_name": "Real Choices in Life",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **know** our household has emergency savings or backup plans to handle unexpected shocks",
+      "tags": [
+        "family",
+        "money",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "5.2.Meso.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.2",
+      "sub_name": "Real Choices in Life",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We have the freedom and resources to **change course** (like moving or switching jobs) when needed",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "5.2.Macro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.2",
+      "sub_name": "Real Choices in Life",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "The law protects consumers and small businesses from unfair contract terms and price gouging",
+      "tags": [
+        "legal-civic",
+        "money",
+        "safety",
+        "work"
+      ]
+    },
+    {
+      "id": "5.2.Macro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.2",
+      "sub_name": "Real Choices in Life",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Residents have **real, practical backing** to stand up to unfair landlords, employers, or service providers without fear of retaliation (rate whichever is weakest for you)",
+      "tags": [
+        "agency",
+        "community",
+        "money"
+      ]
+    },
+    {
+      "id": "5.2.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 5,
+      "sub_id": "5.2",
+      "sub_name": "Real Choices in Life",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone see and weigh options they cannot currently see",
+      "need_text": "I need help seeing what options I actually have",
+      "text": "Offer: I could help someone see and weigh options they cannot currently see | Need: I need help seeing what options I actually have",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "5.3.Micro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.3",
+      "sub_name": "Financial & Asset Security",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I know what money, tools, vehicle, **assistive equipment**, and key assets I have and what they are worth",
+      "tags": [
+        "belonging",
+        "work"
+      ]
+    },
+    {
+      "id": "5.3.Micro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.3",
+      "sub_name": "Financial & Asset Security",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "My bank accounts, identity, vital tools, vehicle, and **assistive equipment** are **safe from scams, financial abuse, or unfair seizure/repossession** (rate whichever feels most at risk)",
+      "tags": [
+        "money",
+        "safety"
+      ]
+    },
+    {
+      "id": "5.3.Meso.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.3",
+      "sub_name": "Financial & Asset Security",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household has clear control and protection over our essential savings, bills, insurance, and credit terms",
+      "tags": [
+        "family",
+        "housing",
+        "safety",
+        "transport"
+      ]
+    },
+    {
+      "id": "5.3.Meso.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.3",
+      "sub_name": "Financial & Asset Security",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our household manages its finances without getting trapped in expensive high-interest debt",
+      "tags": [
+        "family",
+        "money",
+        "safety"
+      ]
+    },
+    {
+      "id": "5.3.Macro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.3",
+      "sub_name": "Financial & Asset Security",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Council and public bodies clearly explain how local funds are allocated and invite resident input",
+      "tags": [
+        "community",
+        "legal-civic",
+        "money"
+      ]
+    },
+    {
+      "id": "5.3.Macro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.3",
+      "sub_name": "Financial & Asset Security",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Community input **visibly changes** where local public funding and services go",
+      "tags": [
+        "community",
+        "money",
+        "voice"
+      ]
+    },
+    {
+      "id": "5.3.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 5,
+      "sub_id": "5.3",
+      "sub_name": "Financial & Asset Security",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could share access to tools, equipment, or shared workspace I control",
+      "need_text": "I need access to tools, equipment, or workspace I do not own",
+      "text": "Offer: I could share access to tools, equipment, or shared workspace I control | Need: I need access to tools, equipment, or workspace I do not own",
+      "tags": [
+        "money",
+        "transport"
+      ]
+    },
+    {
+      "id": "5.4.Micro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.4",
+      "sub_name": "Speaking Your Mind Freely",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I feel **free to form my own opinions** without pressure to just go along with others",
+      "tags": [
+        "children-elders",
+        "self-differentiation"
+      ]
+    },
+    {
+      "id": "5.4.Micro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.4",
+      "sub_name": "Speaking Your Mind Freely",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I feel free to **express my opinions and ideas publicly** without fear of penalty",
+      "tags": [
+        "self-differentiation",
+        "voice"
+      ]
+    },
+    {
+      "id": "5.4.Meso.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.4",
+      "sub_name": "Speaking Your Mind Freely",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our household atmosphere encourages open discussion",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "5.4.Meso.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.4",
+      "sub_name": "Speaking Your Mind Freely",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Household members **actively express** independent viewpoints at home without fear of blowback",
+      "tags": [
+        "children-elders",
+        "family",
+        "self-differentiation",
+        "voice"
+      ]
+    },
+    {
+      "id": "5.4.Macro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.4",
+      "sub_name": "Speaking Your Mind Freely",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "People here are free to express their views and discuss community issues—in person and online—without fear of penalty, harassment, or having private details exposed",
+      "tags": [
+        "legal-civic",
+        "safety"
+      ]
+    },
+    {
+      "id": "5.4.Macro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.4",
+      "sub_name": "Speaking Your Mind Freely",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local authorities respect public gatherings, protests, and peaceful community expression",
+      "tags": [
+        "community",
+        "culture-faith",
+        "safety",
+        "voice"
+      ]
+    },
+    {
+      "id": "5.4.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 5,
+      "sub_id": "5.4",
+      "sub_name": "Speaking Your Mind Freely",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could give others a platform, audience, or means to express themselves",
+      "need_text": "I need a platform or an outlet to express myself",
+      "text": "Offer: I could give others a platform, audience, or means to express themselves | Need: I need a platform or an outlet to express myself",
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "5.5.Micro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.5",
+      "sub_name": "A Real Democratic Vote",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I know how local, state, and federal voting and formal civic complaints work",
+      "tags": [
+        "community",
+        "legal-civic",
+        "safety"
+      ]
+    },
+    {
+      "id": "5.5.Micro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.5",
+      "sub_name": "A Real Democratic Vote",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I am able to **cast my vote, make formal civic submissions, or speak up** effectively when dealing with local representatives, public agencies, and officials",
+      "tags": [
+        "legal-civic",
+        "voice"
+      ]
+    },
+    {
+      "id": "5.5.Meso.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.5",
+      "sub_name": "A Real Democratic Vote",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household has a fair, clear way of resolving disagreements and making big decisions together",
+      "tags": [
+        "family",
+        "housing"
+      ]
+    },
+    {
+      "id": "5.5.Meso.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.5",
+      "sub_name": "A Real Democratic Vote",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Major household choices are **decided through open discussion** where every adult has an equal say and children/dependents are fairly heard",
+      "tags": [
+        "agency",
+        "family",
+        "voice"
+      ]
+    },
+    {
+      "id": "5.5.Macro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.5",
+      "sub_name": "A Real Democratic Vote",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local and state elections and civic representation are **accessible, straightforward, and well-supported** with translated, Easy Read, and independent secret-voting options (audio/telephone/Braille)",
+      "tags": [
+        "legal-civic",
+        "money"
+      ]
+    },
+    {
+      "id": "5.5.Macro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.5",
+      "sub_name": "A Real Democratic Vote",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local and state elections and community consultations **genuinely reflect** residents' voices and hold decision-makers to account",
+      "tags": [
+        "community",
+        "legal-civic",
+        "safety"
+      ]
+    },
+    {
+      "id": "5.5.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 5,
+      "sub_id": "5.5",
+      "sub_name": "A Real Democratic Vote",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone enrol, vote, attend, or participate in civic processes",
+      "need_text": "I need help participating in civic or democratic processes",
+      "text": "Offer: I could help someone enrol, vote, attend, or participate in civic processes | Need: I need help participating in civic or democratic processes",
+      "tags": [
+        "community",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "5.6.Micro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.6",
+      "sub_name": "Honest Government & Clear Rules",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** how to request public records and access information that government agencies hold",
+      "tags": [
+        "community",
+        "information",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "5.6.Micro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.6",
+      "sub_name": "Honest Government & Clear Rules",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "When I request information from public offices, I **receive clear and truthful answers**",
+      "tags": [
+        "community",
+        "information"
+      ]
+    },
+    {
+      "id": "5.6.Meso.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.6",
+      "sub_name": "Honest Government & Clear Rules",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "The adults in our household agree to be **open and honest** about shared household bills, rent, and joint finances",
+      "tags": [
+        "family",
+        "information",
+        "money"
+      ]
+    },
+    {
+      "id": "5.6.Meso.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.6",
+      "sub_name": "Honest Government & Clear Rules",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Everyone in my home who contributes to bills can see where the household money goes",
+      "tags": [
+        "family",
+        "information",
+        "money"
+      ]
+    },
+    {
+      "id": "5.6.Macro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.6",
+      "sub_name": "Honest Government & Clear Rules",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "The local council openly publishes its budgets, planning decisions, and contracts",
+      "tags": [
+        "community",
+        "information",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "5.6.Macro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.6",
+      "sub_name": "Honest Government & Clear Rules",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Council records, planning notices, and budgets are **easy for ordinary residents**—including screen-reader users and community-language speakers—to inspect and understand",
+      "tags": [
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "5.6.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 5,
+      "sub_id": "5.6",
+      "sub_name": "Honest Government & Clear Rules",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone find the record, what was decided before, by whom, and what precedent already exists",
+      "need_text": "I need to find the record of what was actually decided, and by whom",
+      "text": "Offer: I could help someone find the record, what was decided before, by whom, and what precedent already exists | Need: I need to find the record of what was actually decided, and by whom",
+      "tags": [
+        "information"
+      ]
+    },
+    {
+      "id": "5.7.Micro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.7",
+      "sub_name": "Standing Together for Fairness",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **recognise** the power of collective action and community solidarity",
+      "tags": [
+        "identity"
+      ]
+    },
+    {
+      "id": "5.7.Micro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.7",
+      "sub_name": "Standing Together for Fairness",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **actively participate** in a union, tenant group, disability/peer advocacy network, or local community group (e.g., P&C, sports club, RFS/SES, CWA)",
+      "tags": [
+        "community",
+        "housing"
+      ]
+    },
+    {
+      "id": "5.7.Meso.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.7",
+      "sub_name": "Standing Together for Fairness",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household talks with neighbours about shared building, street, or local community issues",
+      "tags": [
+        "community",
+        "family"
+      ]
+    },
+    {
+      "id": "5.7.Meso.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.7",
+      "sub_name": "Standing Together for Fairness",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **actively coordinate with neighbours** to resolve shared community issues",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "5.7.Macro.A",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.7",
+      "sub_name": "Standing Together for Fairness",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "There are active local groups, clubs, or associations that speak up for people like me",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "5.7.Macro.B",
+      "section": "Core",
+      "plane": 5,
+      "sub_id": "5.7",
+      "sub_name": "Standing Together for Fairness",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Community groups possess formal channels to **directly influence** local policy",
+      "tags": [
+        "community",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "5.7.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 5,
+      "sub_id": "5.7",
+      "sub_name": "Standing Together for Fairness",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could organise, campaign, or advocate alongside others for a shared cause",
+      "need_text": "I need others to organise or advocate alongside me",
+      "text": "Offer: I could organise, campaign, or advocate alongside others for a shared cause | Need: I need others to organise or advocate alongside me",
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "6.1.Micro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.1",
+      "sub_name": "Moral Principles & Fortitude",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **have** clear moral principles and values that guide how I live",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "6.1.Micro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.1",
+      "sub_name": "Moral Principles & Fortitude",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **actively stand up for** and act upon my convictions despite resistance",
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "6.1.Meso.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.1",
+      "sub_name": "Moral Principles & Fortitude",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our household shares strong moral values and inner strength",
+      "tags": [
+        "family",
+        "resilience"
+      ]
+    },
+    {
+      "id": "6.1.Meso.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.1",
+      "sub_name": "Moral Principles & Fortitude",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "People in our household or chosen circle **actively encourage and uplift** one another's spirit during hardship",
+      "tags": [
+        "resilience"
+      ]
+    },
+    {
+      "id": "6.1.Macro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.1",
+      "sub_name": "Moral Principles & Fortitude",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "People in our community **respect** honesty and speaking up for what is right",
+      "tags": [
+        "community",
+        "culture-faith",
+        "information"
+      ]
+    },
+    {
+      "id": "6.1.Macro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.1",
+      "sub_name": "Moral Principles & Fortitude",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "People who speak out against corruption or wrongdoing are **actively protected**",
+      "tags": [
+        "community",
+        "information",
+        "safety"
+      ]
+    },
+    {
+      "id": "6.1.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 6,
+      "sub_id": "6.1",
+      "sub_name": "Moral Principles & Fortitude",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone find their strength and heart to keep going when they feel ready to give up",
+      "need_text": "I need help finding the strength and heart to keep going right now",
+      "text": "Offer: I could help someone find their strength and heart to keep going when they feel ready to give up | Need: I need help finding the strength and heart to keep going right now",
+      "tags": [
+        "purpose",
+        "resilience"
+      ]
+    },
+    {
+      "id": "6.2.Micro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.2",
+      "sub_name": "Conscience at Work",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I am **clear on my ethical standards** and feel proud of the moral integrity of my main work or daily role",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "6.2.Micro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.2",
+      "sub_name": "Conscience at Work",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can **make ends meet** and carry out my daily role or work without having to do things I know are wrong",
+      "tags": [
+        "mental-health",
+        "work"
+      ]
+    },
+    {
+      "id": "6.2.Meso.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.2",
+      "sub_name": "Conscience at Work",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Household members **hold onto mutual hope** and encourage each other about the future",
+      "tags": [
+        "family",
+        "purpose"
+      ]
+    },
+    {
+      "id": "6.2.Meso.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.2",
+      "sub_name": "Conscience at Work",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **actively help each other sustain morale** during economic difficulties",
+      "tags": [
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "6.2.Macro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.2",
+      "sub_name": "Conscience at Work",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Workplace standards clearly **protect workers' right to refuse** unsafe, unlawful, or unethical tasks",
+      "tags": [
+        "identity",
+        "work"
+      ]
+    },
+    {
+      "id": "6.2.Macro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.2",
+      "sub_name": "Conscience at Work",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Workplace laws and unions **actively protect workers** from unethical, unsafe, or coercive demands",
+      "tags": [
+        "legal-civic",
+        "mental-health",
+        "safety",
+        "work"
+      ]
+    },
+    {
+      "id": "6.2.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 6,
+      "sub_id": "6.2",
+      "sub_name": "Conscience at Work",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could stand with someone through a long fight without walking away",
+      "need_text": "I need someone to stand with me through something long and hard",
+      "text": "Offer: I could stand with someone through a long fight without walking away | Need: I need someone to stand with me through something long and hard",
+      "tags": [
+        "resilience",
+        "safety"
+      ]
+    },
+    {
+      "id": "6.3.Micro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.3",
+      "sub_name": "Fair Pay & Remedies",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** what a fair wage and fair treatment look like for the work I do (tap N/A if retired or not in paid work)",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "6.3.Micro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.3",
+      "sub_name": "Fair Pay & Remedies",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I am **paid fairly for my work** and can recover what I am owed if underpaid or wronged (tap N/A if retired or not in paid work)",
+      "tags": [
+        "children-elders",
+        "money",
+        "work"
+      ]
+    },
+    {
+      "id": "6.3.Meso.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.3",
+      "sub_name": "Fair Pay & Remedies",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our home maintains a culture of mutual honour and fairness",
+      "tags": [
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "6.3.Meso.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.3",
+      "sub_name": "Fair Pay & Remedies",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "When someone in our home breaks an agreement, overspends, or causes harm, we own up and make it right fairly",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "6.3.Macro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.3",
+      "sub_name": "Fair Pay & Remedies",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local leaders honestly **acknowledge past wrongs**—including First Nations dispossession and local planning or service failures—and partner genuinely with affected communities",
+      "tags": [
+        "community",
+        "information",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "6.3.Macro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.3",
+      "sub_name": "Fair Pay & Remedies",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local authorities **provide real compensation and repairs** for past community damage",
+      "tags": [
+        "community",
+        "environment",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "6.3.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 6,
+      "sub_id": "6.3",
+      "sub_name": "Fair Pay & Remedies",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help with the practical side of someone's complaint or hearing (a lift, printing/keeping paperwork, or attending with them)",
+      "need_text": "I need practical help pursuing what I am owed (a lift, printing/keeping paperwork, or someone to come along)",
+      "text": "Offer: I could help with the practical side of someone's complaint or hearing (a lift, printing/keeping paperwork, or attending with them) | Need: I need practical help pursuing what I am owed (a lift, printing/keeping paperwork, or someone to come along)",
+      "tags": [
+        "information",
+        "money",
+        "transport"
+      ]
+    },
+    {
+      "id": "6.4.Micro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.4",
+      "sub_name": "Honest Truth & Open Speech",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know and feel at peace with** my own life story and personal history",
+      "tags": [
+        "information"
+      ]
+    },
+    {
+      "id": "6.4.Micro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.4",
+      "sub_name": "Honest Truth & Open Speech",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **express my personal story openly** without fear or shame",
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "6.4.Meso.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.4",
+      "sub_name": "Honest Truth & Open Speech",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our household values truth and open, honest communication",
+      "tags": [
+        "family",
+        "information"
+      ]
+    },
+    {
+      "id": "6.4.Meso.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.4",
+      "sub_name": "Honest Truth & Open Speech",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **address domestic mistakes honestly** and reconcile without deception",
+      "tags": [
+        "family",
+        "information"
+      ]
+    },
+    {
+      "id": "6.4.Macro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.4",
+      "sub_name": "Honest Truth & Open Speech",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local libraries and museums keep our area's history accurate and well-documented",
+      "tags": [
+        "community",
+        "culture-faith",
+        "information"
+      ]
+    },
+    {
+      "id": "6.4.Macro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.4",
+      "sub_name": "Honest Truth & Open Speech",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local schools and museums present history truthfully, including difficult chapters",
+      "tags": [
+        "culture-faith",
+        "education",
+        "information"
+      ]
+    },
+    {
+      "id": "6.4.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 6,
+      "sub_id": "6.4",
+      "sub_name": "Honest Truth & Open Speech",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could tell, record, or preserve truths and stories that others need to hear",
+      "need_text": "I need the truth of what happened acknowledged and recorded",
+      "text": "Offer: I could tell, record, or preserve truths and stories that others need to hear | Need: I need the truth of what happened acknowledged and recorded",
+      "tags": [
+        "information"
+      ]
+    },
+    {
+      "id": "6.5.Micro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.5",
+      "sub_name": "Fair Dealing & Agreements",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I know what fair agreements look like and aim to keep my word in my dealings with others",
+      "tags": [
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "6.5.Micro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.5",
+      "sub_name": "Fair Dealing & Agreements",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "When I treat others fairly, it **leads to good and fair results** in my life",
+      "tags": [
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "6.5.Meso.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.5",
+      "sub_name": "Fair Dealing & Agreements",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **know** household members make sincere commitments to each other",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "6.5.Meso.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.5",
+      "sub_name": "Fair Dealing & Agreements",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Domestic promises are **kept consistently**, building deep trust at home",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "6.5.Macro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.5",
+      "sub_name": "Fair Dealing & Agreements",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local courts and dispute services provide a fair hearing without favouring the wealthy",
+      "tags": [
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "6.5.Macro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.5",
+      "sub_name": "Fair Dealing & Agreements",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Affordable **legal aid, disability/elder advocacy, and community dispute services** are accessible, timely, and include free interpreter or accessibility support",
+      "tags": [
+        "community",
+        "culture-faith",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "6.5.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 6,
+      "sub_id": "6.5",
+      "sub_name": "Fair Dealing & Agreements",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help someone run a complaint or appeal properly, step by step, so it does not collapse on a technicality",
+      "need_text": "I need help running a complaint or appeal properly so it does not fail on a technicality",
+      "text": "Offer: I could help someone run a complaint or appeal properly, step by step, so it does not collapse on a technicality | Need: I need help running a complaint or appeal properly so it does not fail on a technicality",
+      "tags": [
+        "culture-faith"
+      ]
+    },
+    {
+      "id": "6.6.Micro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.6",
+      "sub_name": "Family Roots & Grit",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **draw strength** from my past experiences and character",
+      "tags": [
+        "resilience"
+      ]
+    },
+    {
+      "id": "6.6.Micro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.6",
+      "sub_name": "Family Roots & Grit",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **cope with and adapt through** current hardships using my personal resilience",
+      "tags": [
+        "resilience"
+      ]
+    },
+    {
+      "id": "6.6.Meso.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.6",
+      "sub_name": "Family Roots & Grit",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "In our household or chosen circle, we **know** the hard times we—or people before us—have weathered",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "6.6.Meso.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.6",
+      "sub_name": "Family Roots & Grit",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our household or chosen circle **actively pulls together** as a source of strength during current setbacks",
+      "tags": [
+        "culture-faith",
+        "family",
+        "resilience"
+      ]
+    },
+    {
+      "id": "6.6.Macro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.6",
+      "sub_name": "Family Roots & Grit",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Our community **remembers and honours** stories of shared civic perseverance",
+      "tags": [
+        "community",
+        "information"
+      ]
+    },
+    {
+      "id": "6.6.Macro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.6",
+      "sub_name": "Family Roots & Grit",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "People and services here **stick together through long recoveries** (months after floods, fires, or downturns), not just the first week of a crisis",
+      "tags": [
+        "information"
+      ]
+    },
+    {
+      "id": "6.6.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 6,
+      "sub_id": "6.6",
+      "sub_name": "Family Roots & Grit",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could pass on resilience, history, or hard-won lessons from what I have survived",
+      "need_text": "I need to hear from people who have survived what I am facing",
+      "text": "Offer: I could pass on resilience, history, or hard-won lessons from what I have survived | Need: I need to hear from people who have survived what I am facing",
+      "tags": [
+        "information",
+        "resilience"
+      ]
+    },
+    {
+      "id": "6.7.Micro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.7",
+      "sub_name": "Looking Out for Neighbours",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **actively pay attention and notice** when neighbours, classmates, or local families around me are doing it tough",
+      "tags": [
+        "community",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "6.7.Micro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.7",
+      "sub_name": "Looking Out for Neighbours",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **regularly offer help** or solidarity to neighbours who are struggling",
+      "tags": [
+        "community",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "6.7.Meso.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.7",
+      "sub_name": "Looking Out for Neighbours",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our household is committed to supporting our surrounding neighbourhood",
+      "tags": [
+        "community",
+        "family"
+      ]
+    },
+    {
+      "id": "6.7.Meso.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.7",
+      "sub_name": "Looking Out for Neighbours",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our household **actively shares resources or time** with neighbours in need",
+      "tags": [
+        "community",
+        "family",
+        "work"
+      ]
+    },
+    {
+      "id": "6.7.Macro.A",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.7",
+      "sub_name": "Looking Out for Neighbours",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "A strong spirit of mutual solidarity is **visible across our community**",
+      "tags": [
+        "community",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "6.7.Macro.B",
+      "section": "Core",
+      "plane": 6,
+      "sub_id": "6.7",
+      "sub_name": "Looking Out for Neighbours",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Residents **actively organise everyday mutual aid** when neighbours face illness, grief, eviction, or financial hardship",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "6.7.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 6,
+      "sub_id": "6.7",
+      "sub_name": "Looking Out for Neighbours",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could show up in solidarity for people whose struggle is not my own",
+      "need_text": "I need people to show up in solidarity with me",
+      "text": "Offer: I could show up in solidarity for people whose struggle is not my own | Need: I need people to show up in solidarity with me",
+      "tags": [
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.1.Micro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.1",
+      "sub_name": "Knowing You Belong",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I feel a reassuring sense that I **genuinely belong** in this local community",
+      "tags": [
+        "belonging"
+      ]
+    },
+    {
+      "id": "7.1.Micro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.1",
+      "sub_name": "Knowing You Belong",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **feel wanted and included** in my daily life",
+      "tags": [
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.1.Meso.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.1",
+      "sub_name": "Knowing You Belong",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Everyone in our home **knows they belong** and will not be pushed out or left isolated when times get hard",
+      "tags": [
+        "housing",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.1.Meso.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.1",
+      "sub_name": "Knowing You Belong",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Household members **provide immediate emotional support** during a personal or health crisis",
+      "tags": [
+        "family",
+        "mental-health",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.1.Macro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.1",
+      "sub_name": "Knowing You Belong",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Community groups and programs actively help people who are isolated or lonely",
+      "tags": [
+        "community",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.1.Macro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.1",
+      "sub_name": "Knowing You Belong",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local services make sure vulnerable neighbours are not overlooked or left behind",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "7.1.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 7,
+      "sub_id": "7.1",
+      "sub_name": "Knowing You Belong",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could make sure someone who is isolated is included and not forgotten",
+      "need_text": "I need to be included and not left out or forgotten",
+      "text": "Offer: I could make sure someone who is isolated is included and not forgotten | Need: I need to be included and not left out or forgotten",
+      "tags": [
+        "belonging",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.2.Micro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.2",
+      "sub_name": "Care for Young & Old",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** I have people I can care for and people who care for me",
+      "tags": [
+        "health",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.2.Micro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.2",
+      "sub_name": "Care for Young & Old",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I am able to **sustainably participate in caring** for loved ones, children, elders, or community members (tap N/A if you have no caring role)",
+      "tags": [
+        "children-elders",
+        "health"
+      ]
+    },
+    {
+      "id": "7.2.Meso.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.2",
+      "sub_name": "Care for Young & Old",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our household respects and supports each member's caregiving roles for children, ageing parents, or relatives",
+      "tags": [
+        "children-elders",
+        "family",
+        "identity"
+      ]
+    },
+    {
+      "id": "7.2.Meso.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.2",
+      "sub_name": "Care for Young & Old",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **share caregiving duties** for children, **ageing** parents, or loved ones with disability or chronic illness without one person burning out",
+      "tags": [
+        "children-elders"
+      ]
+    },
+    {
+      "id": "7.2.Macro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.2",
+      "sub_name": "Care for Young & Old",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Affordable **childcare/OOSH, daily in-home disability/NDIS support, short-term illness care, and elder care** are **available** in our area",
+      "tags": [
+        "children-elders"
+      ]
+    },
+    {
+      "id": "7.2.Macro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.2",
+      "sub_name": "Care for Young & Old",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Households in our area can **reliably access quality care and respite** for children, people with disability, and older people without prohibitive waitlists",
+      "tags": [
+        "community",
+        "money"
+      ]
+    },
+    {
+      "id": "7.2.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 7,
+      "sub_id": "7.2",
+      "sub_name": "Care for Young & Old",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help with low-risk errands, companionship, or vetted care (with appropriate WWCC/police checks) for children, elders, or dependents",
+      "need_text": "I need care for myself, or for someone who depends on me",
+      "text": "Offer: I could help with low-risk errands, companionship, or vetted care (with appropriate WWCC/police checks) for children, elders, or dependents | Need: I need care for myself, or for someone who depends on me",
+      "tags": [
+        "children-elders"
+      ]
+    },
+    {
+      "id": "7.3.Micro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.3",
+      "sub_name": "Good, Fresh Food Daily",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **have** the ability, energy, basic equipment, **or support** to plan and prepare nourishing meals for myself (including any medical or dietary needs)",
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "7.3.Micro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.3",
+      "sub_name": "Good, Fresh Food Daily",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I **eat healthy, nourishing meals** every day",
+      "tags": [
+        "culture-faith",
+        "food",
+        "health"
+      ]
+    },
+    {
+      "id": "7.3.Meso.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.3",
+      "sub_name": "Good, Fresh Food Daily",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel confident** our household can afford nutritious groceries each week",
+      "tags": [
+        "family",
+        "food",
+        "money"
+      ]
+    },
+    {
+      "id": "7.3.Meso.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.3",
+      "sub_name": "Good, Fresh Food Daily",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Our household can **buy good groceries** without falling behind on rent, mortgage, power bills, or essential medicines",
+      "tags": [
+        "food",
+        "housing",
+        "money",
+        "utilities"
+      ]
+    },
+    {
+      "id": "7.3.Macro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.3",
+      "sub_name": "Good, Fresh Food Daily",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Affordable **fresh-food outlets, community gardens, food pantries, and Meals on Wheels** (including culturally and medically suitable food) are **accessible** in our area",
+      "tags": [
+        "community",
+        "food"
+      ]
+    },
+    {
+      "id": "7.3.Macro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.3",
+      "sub_name": "Good, Fresh Food Daily",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Community food networks **ensure nobody goes hungry** in our local area",
+      "tags": [
+        "community",
+        "food",
+        "money"
+      ]
+    },
+    {
+      "id": "7.3.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 7,
+      "sub_id": "7.3",
+      "sub_name": "Good, Fresh Food Daily",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could cook, grow, share, or distribute food to people who need it",
+      "need_text": "I need food, or help affording and accessing it",
+      "text": "Offer: I could cook, grow, share, or distribute food to people who need it | Need: I need food, or help affording and accessing it",
+      "tags": [
+        "food",
+        "money"
+      ]
+    },
+    {
+      "id": "7.4.Micro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.4",
+      "sub_name": "Warmth & Close Friendships",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** I have friends who genuinely care about me",
+      "tags": [
+        "belonging"
+      ]
+    },
+    {
+      "id": "7.4.Micro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.4",
+      "sub_name": "Warmth & Close Friendships",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I regularly **spend time with close friends** who bring laughter and warmth into my life",
+      "tags": [
+        "belonging"
+      ]
+    },
+    {
+      "id": "7.4.Meso.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.4",
+      "sub_name": "Warmth & Close Friendships",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** a warm, friendly, and supportive atmosphere in our home",
+      "tags": [
+        "belonging",
+        "family",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.4.Meso.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.4",
+      "sub_name": "Warmth & Close Friendships",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "Household members **regularly express affection**, gratitude, and warmth to each other",
+      "tags": [
+        "belonging",
+        "family"
+      ]
+    },
+    {
+      "id": "7.4.Macro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.4",
+      "sub_name": "Warmth & Close Friendships",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Our neighbourhood has **accessible, affordable clubs, interest groups, and community activities** where newcomers and locals can connect",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "7.4.Macro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.4",
+      "sub_name": "Warmth & Close Friendships",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Local clubs, sports, and social groups make it **easy to form lasting friendships**",
+      "tags": [
+        "belonging",
+        "community"
+      ]
+    },
+    {
+      "id": "7.4.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 7,
+      "sub_id": "7.4",
+      "sub_name": "Warmth & Close Friendships",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could offer genuine warmth and friendship to someone who is short of it",
+      "need_text": "I need genuine warmth and friendship",
+      "text": "Offer: I could offer genuine warmth and friendship to someone who is short of it | Need: I need genuine warmth and friendship",
+      "tags": [
+        "belonging"
+      ]
+    },
+    {
+      "id": "7.5.Micro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.5",
+      "sub_name": "Help in Mental Health Crises",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** who to turn to if I experience an emotional or mental health crisis",
+      "tags": [
+        "identity",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.5.Micro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.5",
+      "sub_name": "Help in Mental Health Crises",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I can **promptly access compassionate support** when I am in deep distress",
+      "tags": [
+        "health",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.5.Meso.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.5",
+      "sub_name": "Help in Mental Health Crises",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "Our household or chosen circle **knows how to support each other** and who to call if someone hits a mental health crisis",
+      "tags": [
+        "family",
+        "mental-health",
+        "skills"
+      ]
+    },
+    {
+      "id": "7.5.Meso.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.5",
+      "sub_name": "Help in Mental Health Crises",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "When someone in our home struggles mentally, we **respond with patient, gentle care**",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "7.5.Macro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.5",
+      "sub_name": "Help in Mental Health Crises",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local **mental health clinics, bulk-billed psychological/psychiatric care, and addiction/gambling or bereavement support** are reachable **in person** (with telehealth as backup) without prohibitive waitlists",
+      "tags": [
+        "addiction-gambling",
+        "community",
+        "grief-eol",
+        "mental-health",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.5.Macro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.5",
+      "sub_name": "Help in Mental Health Crises",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "If someone is in a **mental health crisis**, timely and compassionate clinical care arrives without long ED waits or punitive escalation",
+      "tags": [
+        "health",
+        "mental-health",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.5.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 7,
+      "sub_id": "7.5",
+      "sub_name": "Help in Mental Health Crises",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could be a steady, compassionate companion alongside professional care (not replacing 000/Lifeline) for someone in emotional distress",
+      "need_text": "I need a steady presence during emotional crisis",
+      "text": "Offer: I could be a steady, compassionate companion alongside professional care (not replacing 000/Lifeline) for someone in emotional distress | Need: I need a steady presence during emotional crisis",
+      "tags": [
+        "mental-health",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.6.Micro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.6",
+      "sub_name": "Neighbourly Lifelines",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I **know** reliable neighbours or friends I can call on in a sudden emergency",
+      "tags": [
+        "belonging"
+      ]
+    },
+    {
+      "id": "7.6.Micro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.6",
+      "sub_name": "Neighbourly Lifelines",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "When an emergency strikes, I can **actually count on practical help** from people nearby",
+      "tags": [
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.6.Meso.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.6",
+      "sub_name": "Neighbourly Lifelines",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **know** our household has neighbourly ties we can turn to in a crisis",
+      "tags": [
+        "community",
+        "family"
+      ]
+    },
+    {
+      "id": "7.6.Meso.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.6",
+      "sub_name": "Neighbourly Lifelines",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "We **regularly exchange practical favours** (lifts, tools, meals, minding keys or pets) with neighbours",
+      "tags": [
+        "children-elders",
+        "community",
+        "family",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.6.Macro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.6",
+      "sub_name": "Neighbourly Lifelines",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "Local emergency networks and community groups are **ready to mobilise** in a disaster (including reaching housebound or medically vulnerable residents)",
+      "tags": [
+        "community",
+        "food",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.6.Macro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.6",
+      "sub_name": "Neighbourly Lifelines",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Our community **delivers fast, practical neighbourly relief** (meals, pharmacy pickups, lifts, or check-ins) when local households hit a sudden illness or crisis",
+      "tags": [
+        "family",
+        "food",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.6.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 7,
+      "sub_id": "7.6",
+      "sub_name": "Neighbourly Lifelines",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could be a local emergency contact or welfare check-in neighbour (alongside 000) for someone in trouble",
+      "need_text": "I need a trusted local contact I can call in an emergency",
+      "text": "Offer: I could be a local emergency contact or welfare check-in neighbour (alongside 000) for someone in trouble | Need: I need a trusted local contact I can call in an emergency",
+      "tags": [
+        "community",
+        "mutual-aid"
+      ]
+    },
+    {
+      "id": "7.7.Micro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.7",
+      "sub_name": "Peace of Mind & Calm",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "A",
+      "text": "I recognise early signs when I am **overwhelmed or wound up**, and know what helps me feel calm and safe",
+      "tags": [
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "7.7.Micro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.7",
+      "sub_name": "Peace of Mind & Calm",
+      "scale": "Micro",
+      "body": "Individual (Micro)",
+      "variant": "B",
+      "text": "I generally **feel calm inside** rather than constantly stressed or on edge",
+      "tags": [
+        "health",
+        "mental-health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "7.7.Meso.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.7",
+      "sub_name": "Peace of Mind & Calm",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "A",
+      "text": "I **feel** our home is a calming sanctuary from outside pressure and noise",
+      "tags": [
+        "environment",
+        "family",
+        "mental-health"
+      ]
+    },
+    {
+      "id": "7.7.Meso.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.7",
+      "sub_name": "Peace of Mind & Calm",
+      "scale": "Meso",
+      "body": "Household/Home (Meso)",
+      "variant": "B",
+      "text": "At home, tensions are settled calmly and my stress genuinely drops at the end of the day",
+      "tags": [
+        "family",
+        "mental-health",
+        "rest-leisure"
+      ]
+    },
+    {
+      "id": "7.7.Macro.A",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.7",
+      "sub_name": "Peace of Mind & Calm",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "A",
+      "text": "There are clean, accessible parks, gardens, reserves, or quiet natural areas nearby where people can clear their head",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "id": "7.7.Macro.B",
+      "section": "Core",
+      "plane": 7,
+      "sub_id": "7.7",
+      "sub_name": "Peace of Mind & Calm",
+      "scale": "Macro",
+      "body": "Community/System (Macro)",
+      "variant": "B",
+      "text": "Our community atmosphere **fosters a genuine sense of safety**, peace, and well-being",
+      "tags": [
+        "community",
+        "work"
+      ]
+    },
+    {
+      "id": "7.7.Offer/Need",
+      "section": "Offer/Need",
+      "plane": 7,
+      "sub_id": "7.7",
+      "sub_name": "Peace of Mind & Calm",
+      "scale": "Offer/Need",
+      "body": "Reciprocity",
+      "variant": "Offer/Need",
+      "offer_text": "I could help create calm, de-escalate conflict, or steady a tense situation",
+      "need_text": "I need calm, or help de-escalating something in my life",
+      "text": "Offer: I could help create calm, de-escalate conflict, or steady a tense situation | Need: I need calm, or help de-escalating something in my life",
+      "tags": [
+        "mental-health"
+      ]
+    },
+    {
+      "id": "8.1",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.1",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Single-Select",
+      "text": "How many households could you realistically ask for help in a real emergency — for any of these: a lift, childcare/carer or personal-care cover, a bed for the night, urgent property/vehicle help, or emergency money?",
+      "options": [
+        "0",
+        "1",
+        "2–3",
+        "4–6",
+        "7 or more"
+      ],
+      "tags": [
+        "mutual-aid",
+        "safety",
+        "transport",
+        "children-elders",
+        "money"
+      ]
+    },
+    {
+      "id": "8.2",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.2",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Single-Select",
+      "text": "How many households do you think would ask you for help in a real emergency?",
+      "options": [
+        "0",
+        "1",
+        "2–3",
+        "4–6",
+        "7 or more"
+      ],
+      "tags": [
+        "mutual-aid",
+        "community",
+        "belonging"
+      ]
+    },
+    {
+      "id": "8.3",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.3",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Single-Select",
+      "text": "Outside paid work and paid care/support services, over the past year have you given more help than you received, or received more than you gave?",
+      "options": [
+        "Gave far more",
+        "Gave a bit more",
+        "About even",
+        "Received a bit more",
+        "Received far more"
+      ],
+      "tags": [
+        "mutual-aid",
+        "community",
+        "time"
+      ]
+    },
+    {
+      "id": "8.4",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.4",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Single-Select",
+      "text": "Roughly how many people here would recognise you and stop for a chat?",
+      "options": [
+        "0",
+        "1–5",
+        "6–15",
+        "16–40",
+        "More than 40"
+      ],
+      "tags": [
+        "belonging",
+        "community"
+      ]
+    },
+    {
+      "id": "8.5",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.5",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Single-Select",
+      "text": "Is there someone you could tell something difficult or shameful to, and trust them with it?",
+      "options": [
+        "Yes, several",
+        "Yes, one",
+        "Not sure",
+        "No"
+      ],
+      "tags": [
+        "mental-health",
+        "belonging",
+        "safety"
+      ]
+    },
+    {
+      "id": "8.6",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.6",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Multi-Select",
+      "text": "What, if anything, has stopped you from asking for help in the past? (Select all that apply)",
+      "options": [
+        "Nobody to ask",
+        "Pride or shame",
+        "Didn't want to be a burden",
+        "Asked before, was refused",
+        "Didn't know help existed",
+        "Fear of judgement, mandatory reporting, or losing control",
+        "Cost, long waitlists, or exhausting paperwork",
+        "Too far away / no local service",
+        "Language, cultural, phone, or digital access barriers",
+        "Doesn't apply"
+      ],
+      "tags": [
+        "information",
+        "voice",
+        "mental-health",
+        "transport",
+        "legal-civic"
+      ]
+    },
+    {
+      "id": "8.7",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.7",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Single-Select",
+      "text": "Is a major deadline or shock coming up in the next 3 months that could tip your household into hardship (e.g., lease or contract ending, visa/NDIS/My Aged Care review, surgery, caring change, bereavement/funeral, or major insurance/rates bill)?",
+      "options": [
+        "Yes — urgent / very worried",
+        "Yes — somewhat worried",
+        "Unsure",
+        "No"
+      ],
+      "tags": [
+        "money",
+        "housing",
+        "health",
+        "grief-eol",
+        "children-elders",
+        "resilience"
+      ]
+    },
+    {
+      "id": "8.8",
+      "section": "Extras",
+      "plane": 8,
+      "sub_id": "8.8",
+      "scale": "Extras",
+      "body": "Cross-Plane",
+      "variant": "Single-Select",
+      "text": "Primary Physical Healthcare, Reproductive & Sanitary Care: Affordable local GPs, dental care, PBS medicines, sanitary/reproductive health care, and needed specialists are reachable without prohibitive waitlists or travel.",
+      "options": [
+        "1 · Not at all",
+        "2 · A bit",
+        "3 · Partly",
+        "4 · Mostly",
+        "5 · Completely"
+      ],
+      "tags": [
+        "health",
+        "hygiene-reproductive",
+        "money",
+        "transport"
+      ]
+    },
+    {
+      "id": "Rank-Self",
+      "section": "Rankings",
+      "plane": 8,
+      "sub_id": "Rank-Self",
+      "scale": "Ranking",
+      "body": "Individual (Micro)",
+      "variant": "1-7 Priority",
+      "text": "Number the 7 planes 1 to 7 (1 = most urgent, 7 = least urgent) for your own life right now.",
+      "tags": [
+        "agency",
+        "purpose"
+      ]
+    },
+    {
+      "id": "Rank-Community",
+      "section": "Rankings",
+      "plane": 8,
+      "sub_id": "Rank-Community",
+      "scale": "Ranking",
+      "body": "Community/System (Macro)",
+      "variant": "1-7 Priority",
+      "text": "Number the 7 planes 1 to 7 (1 = most urgent, 7 = least urgent) for this community (suburb, town, or rural district) right now.",
+      "tags": [
+        "community",
+        "voice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,868 @@
+[
+  {
+    "plane": 1,
+    "planeName": "Recognition",
+    "subId": "1.1",
+    "subName": "Being Yourself",
+    "scale": "Micro",
+    "a": "I have a clear, grounded **sense** of who I am and what I stand for",
+    "b": "I can **live** my daily life without having to hide, deny, or pretend to be someone else",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I have a clear, grounded **sense** of who I am and what I stand for"
+      }
+    ]
+  },
+  {
+    "plane": 1,
+    "planeName": "Recognition",
+    "subId": "1.3",
+    "subName": "Safety of Your Body",
+    "scale": "Macro",
+    "a": "The law strictly protects residents from physical harm, assault, and abuse",
+    "b": "Police and emergency services reliably protect residents from violence and abuse",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "The law strictly protects residents from physical harm, assault, and abuse"
+      }
+    ]
+  },
+  {
+    "plane": 1,
+    "planeName": "Recognition",
+    "subId": "1.5",
+    "subName": "Being Heard",
+    "scale": "Micro",
+    "a": "I **feel** confident speaking up when something affects me or my group",
+    "b": "When I voice my thoughts in a group, people **actually listen** and take me seriously",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "When I voice my thoughts in a group, people **actually listen** and take me seriously"
+      }
+    ]
+  },
+  {
+    "plane": 1,
+    "planeName": "Recognition",
+    "subId": "1.6",
+    "subName": "Freedom from Judgement",
+    "scale": "Meso",
+    "a": "My family or housemates **understand** where I come from and what I have been through",
+    "b": "My past and personal history are **respected** at home without people holding them against me",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "My family or housemates **understand** where I come from and what I have been through"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.1",
+    "subName": "Life Purpose & Direction",
+    "scale": "Macro",
+    "a": "Our community values diverse kinds of work, practical trades, and personal contributions",
+    "b": "There are accessible courses, training, and services locally to help people **pursue** their chosen path",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our community values diverse kinds of work, practical trades, and personal contributions"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "There are accessible courses, training, and services locally to help people **pursue** their chosen path"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.3",
+    "subName": "Tools & Transport to Advance",
+    "scale": "Meso",
+    "a": "Our home has **enough space and reliable internet** to study or work",
+    "b": "We **regularly share** our home's space and resources to help each other advance",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our home has **enough space and reliable internet** to study or work"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.3",
+    "subName": "Tools & Transport to Advance",
+    "scale": "Macro",
+    "a": "Public transport, roads, and digital networks are **well-maintained** in my area",
+    "b": "Public transport and roads make it easy to **reach jobs, schools, and services**",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Public transport, roads, and digital networks are **well-maintained** in my area"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Public transport and roads make it easy to **reach jobs, schools, and services**"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.4",
+    "subName": "Using Your Best Talents",
+    "scale": "Macro",
+    "a": "Our area has a **visible pool** of skilled workers, artisans, and professionals",
+    "b": "The local economy actively **creates roles** that put people's highest talents to productive use",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our area has a **visible pool** of skilled workers, artisans, and professionals"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.5",
+    "subName": "Money & Job Control",
+    "scale": "Macro",
+    "a": "There are **accessible programs**, apprenticeships, and adult education nearby",
+    "b": "The local job market offers **fair chances** for hard-working people to move up",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "There are **accessible programs**, apprenticeships, and adult education nearby"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.6",
+    "subName": "Building for the Future",
+    "scale": "Meso",
+    "a": "I **value** the practical life wisdom, traditions, and history passed down in my family",
+    "b": "We are **actively building** savings, property, or knowledge that will help the next generation",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I **value** the practical life wisdom, traditions, and history passed down in my family"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.6",
+    "subName": "Building for the Future",
+    "scale": "Macro",
+    "a": "Local government **plans ahead** for future generations rather than just short-term gains",
+    "b": "Public policies **protect** local infrastructure, the environment, and community assets for our children",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Public policies **protect** local infrastructure, the environment, and community assets for our children"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.7",
+    "subName": "Worthwhile Work",
+    "scale": "Micro",
+    "a": "I **care** about doing work that aligns with my values and feels worthwhile",
+    "b": "My daily work or main activity brings a **real sense of purpose** and fulfillment",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "My daily work or main activity brings a **real sense of purpose** and fulfillment"
+      }
+    ]
+  },
+  {
+    "plane": 2,
+    "planeName": "Purpose",
+    "subId": "2.7",
+    "subName": "Worthwhile Work",
+    "scale": "Macro",
+    "a": "Our region has jobs that **offer a living wage** while doing useful work for society",
+    "b": "Local workplaces **treat staff** with empathy, fairness, and human decency",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Local workplaces **treat staff** with empathy, fairness, and human decency"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.1",
+    "subName": "Personal Privacy",
+    "scale": "Macro",
+    "a": "Tenants and homeowners are protected by law from unlawful entry or intrusion",
+    "b": "Homes in our neighborhood are safe from break-ins and theft",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Tenants and homeowners are protected by law from unlawful entry or intrusion"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.2",
+    "subName": "Secure Housing",
+    "scale": "Micro",
+    "a": "I **understand** my legal rights and lease terms as a tenant or homeowner",
+    "b": "I **feel secure** that I will not suddenly lose my home or be forced onto the street",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I **understand** my legal rights and lease terms as a tenant or homeowner"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.3",
+    "subName": "Warmth, Cooling & Weather",
+    "scale": "Micro",
+    "a": "I have suitable clothing, bedding, and means to **protect myself** from severe heat and cold",
+    "b": "I am able to **stay warm in winter and cool in summer** without endangering my health",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I have suitable clothing, bedding, and means to **protect myself** from severe heat and cold"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.3",
+    "subName": "Warmth, Cooling & Weather",
+    "scale": "Macro",
+    "a": "Emergency services and civil protection systems are **prepared** for severe weather events",
+    "b": "Local infrastructure **reliably protects** neighborhoods from floods, heatwaves, and storms",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Local infrastructure **reliably protects** neighborhoods from floods, heatwaves, and storms"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.4",
+    "subName": "Peaceful & Clean Surroundings",
+    "scale": "Micro",
+    "a": "I **care** about having a clean, peaceful, and pleasant living space",
+    "b": "My immediate room or home **feels welcoming and calming** to be in",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I **care** about having a clean, peaceful, and pleasant living space"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "My immediate room or home **feels welcoming and calming** to be in"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.4",
+    "subName": "Peaceful & Clean Surroundings",
+    "scale": "Meso",
+    "a": "I **feel** that our household works together to keep our shared living spaces clean and orderly",
+    "b": "Our home is **well-kept** and free of chaotic clutter, providing a peaceful environment",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our home is **well-kept** and free of chaotic clutter, providing a peaceful environment"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.4",
+    "subName": "Peaceful & Clean Surroundings",
+    "scale": "Macro",
+    "a": "Our neighborhood is **designed** with parks, green trees, and pleasant public areas",
+    "b": "Streets and public spaces around here are **clean and well cared for**",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our neighborhood is **designed** with parks, green trees, and pleasant public areas"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.5",
+    "subName": "Power, Water & Essentials",
+    "scale": "Meso",
+    "a": "Our home has **reliable plumbing, wiring, and garbage collection**",
+    "b": "Our power, water, and heating **run dependably** without constant breakdowns or shutoffs",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our home has **reliable plumbing, wiring, and garbage collection**"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our power, water, and heating **run dependably** without constant breakdowns or shutoffs"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.5",
+    "subName": "Power, Water & Essentials",
+    "scale": "Macro",
+    "a": "Public utilities **maintain** strong, resilient municipal grids and water networks",
+    "b": "Utility companies and local crews **fix blackouts and pipe bursts quickly**",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Public utilities **maintain** strong, resilient municipal grids and water networks"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.6",
+    "subName": "Clean Air, Water & Land",
+    "scale": "Meso",
+    "a": "Our household regularly **checks** our home for dampness, pests, and safety hazards",
+    "b": "Our home is **dry, clean, and free** from pests or toxic mould",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our household regularly **checks** our home for dampness, pests, and safety hazards"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our home is **dry, clean, and free** from pests or toxic mould"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.6",
+    "subName": "Clean Air, Water & Land",
+    "scale": "Macro",
+    "a": "Environmental laws strictly **regulate** air pollution, industrial fumes, and toxic waste",
+    "b": "Local authorities actively **stop polluters** and prevent toxic dumping near residential areas",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Environmental laws strictly **regulate** air pollution, industrial fumes, and toxic waste"
+      }
+    ]
+  },
+  {
+    "plane": 3,
+    "planeName": "Shelter",
+    "subId": "3.7",
+    "subName": "Safety at Home & on Streets",
+    "scale": "Meso",
+    "a": "Our house or flat has **sturdy, functioning locks**, secure doors, and safe windows",
+    "b": "Our home life is **peaceful and free** from physical threat or domestic violence",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our house or flat has **sturdy, functioning locks**, secure doors, and safe windows"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our home life is **peaceful and free** from physical threat or domestic violence"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.3",
+    "subName": "Good Sleep & Deep Rest",
+    "scale": "Micro",
+    "a": "I **know** when my body is exhausted and what it needs to physically recover",
+    "b": "I regularly **get enough deep, uninterrupted sleep** and physical rest",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I regularly **get enough deep, uninterrupted sleep** and physical rest"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.3",
+    "subName": "Good Sleep & Deep Rest",
+    "scale": "Macro",
+    "a": "Local rules exist to **control night-time noise**, traffic, and disturbances in residential streets",
+    "b": "My neighborhood **stays quiet enough at night** to allow a good night's sleep",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Local rules exist to **control night-time noise**, traffic, and disturbances in residential streets"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.4",
+    "subName": "Fun, Play & Celebration",
+    "scale": "Micro",
+    "a": "I **value** creative expression, humor, and playfulness",
+    "b": "I regularly **experience art, play, and spontaneous joy** in daily life",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I **value** creative expression, humor, and playfulness"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I regularly **experience art, play, and spontaneous joy** in daily life"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.4",
+    "subName": "Fun, Play & Celebration",
+    "scale": "Meso",
+    "a": "I **feel** our family values shared recreational fun",
+    "b": "We regularly **engage in family outings**, games, festive meals, and play",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "We regularly **engage in family outings**, games, festive meals, and play"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.4",
+    "subName": "Fun, Play & Celebration",
+    "scale": "Macro",
+    "a": "Free public parks and cultural facilities are **available** in our town",
+    "b": "The town actively **hosts accessible cultural festivals**, sports, and arts events",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "The town actively **hosts accessible cultural festivals**, sports, and arts events"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.6",
+    "subName": "Shared Traditions & Feasts",
+    "scale": "Meso",
+    "a": "I **feel** our family holds traditional rituals and stories in high regard",
+    "b": "We actively **maintain family rituals**, holiday meals, and shared traditions",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "We actively **maintain family rituals**, holiday meals, and shared traditions"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.7",
+    "subName": "Unwinding from Stress",
+    "scale": "Micro",
+    "a": "I **know** healthy ways to handle and release stress when pressure builds up",
+    "b": "I regularly **use healthy outlets** to unwind, relieve anxiety, and blow off steam",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I regularly **use healthy outlets** to unwind, relieve anxiety, and blow off steam"
+      }
+    ]
+  },
+  {
+    "plane": 4,
+    "planeName": "Refreshment",
+    "subId": "4.7",
+    "subName": "Unwinding from Stress",
+    "scale": "Macro",
+    "a": "Our local area provides **welcoming social spaces**, community halls, or cafes to gather",
+    "b": "Our community spaces **feel friendly, relaxed, and safe** for people to unwind together",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our community spaces **feel friendly, relaxed, and safe** for people to unwind together"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.2",
+    "subName": "Real Choices in Life",
+    "scale": "Micro",
+    "a": "I have enough personal independence and financial backing to **make my own choices** in life",
+    "b": "I am in a position where I can **say 'no' and walk away** from unfair or abusive situations",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I am in a position where I can **say 'no' and walk away** from unfair or abusive situations"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.2",
+    "subName": "Real Choices in Life",
+    "scale": "Meso",
+    "a": "I **know** our household has emergency savings or backup plans to handle unexpected shocks",
+    "b": "We have the freedom and resources to **change course** (like moving or switching jobs) when needed",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "We have the freedom and resources to **change course** (like moving or switching jobs) when needed"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.2",
+    "subName": "Real Choices in Life",
+    "scale": "Macro",
+    "a": "The law protects consumers and small businesses from unfair contract terms and price gouging",
+    "b": "Tenants and workers have real backing to stand up to unfair landlords or employers",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Tenants and workers have real backing to stand up to unfair landlords or employers"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.3",
+    "subName": "Financial & Asset Security",
+    "scale": "Micro",
+    "a": "I know what money, tools, vehicle, and key assets I have and what they are worth",
+    "b": "The vital tools, gear, and vehicle I rely on **cannot be easily taken** from me",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "I know what money, tools, vehicle, and key assets I have and what they are worth"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "The vital tools, gear, and vehicle I rely on **cannot be easily taken** from me"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.4",
+    "subName": "Speaking Your Mind Freely",
+    "scale": "Macro",
+    "a": "People here are free to express their views, write, and discuss community issues without fear",
+    "b": "Local authorities respect public gatherings, protests, and peaceful community expression",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "People here are free to express their views, write, and discuss community issues without fear"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Local authorities respect public gatherings, protests, and peaceful community expression"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.5",
+    "subName": "A Real Democratic Vote",
+    "scale": "Micro",
+    "a": "I know how voting works and where to find legal help if I get into a dispute",
+    "b": "I am able to **advocate for myself effectively** when dealing with officials, courts, or agencies",
+    "issues": [
+      {
+        "q": "A",
+        "type": "COMPOUND_VOTING_AND_LEGAL",
+        "text": "I know how voting works and where to find legal help if I get into a dispute"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.5",
+    "subName": "A Real Democratic Vote",
+    "scale": "Macro",
+    "a": "Voting in local and state elections is accessible and straightforward for everyone",
+    "b": "Affordable legal aid and community dispute resolution are accessible in our area",
+    "issues": [
+      {
+        "q": "A vs B",
+        "type": "TOPIC_DISCONNECT",
+        "text": "A is voting, B is legal aid: [A: Voting in local and state elections is accessible and straightforward for everyone] vs [B: Affordable legal aid and community dispute resolution are accessible in our area]"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.6",
+    "subName": "Honest Government & Clear Rules",
+    "scale": "Micro",
+    "a": "I **know** how to request public records and access information that government agencies hold",
+    "b": "When I request information from public offices, I **receive clear and truthful answers**",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "When I request information from public offices, I **receive clear and truthful answers**"
+      }
+    ]
+  },
+  {
+    "plane": 5,
+    "planeName": "Power",
+    "subId": "5.6",
+    "subName": "Honest Government & Clear Rules",
+    "scale": "Macro",
+    "a": "The local council openly publishes its budgets, planning decisions, and contracts",
+    "b": "It is easy for ordinary residents to **inspect council records and budgets**",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "The local council openly publishes its budgets, planning decisions, and contracts"
+      }
+    ]
+  },
+  {
+    "plane": 6,
+    "planeName": "Morale",
+    "subId": "6.2",
+    "subName": "Conscience at Work",
+    "scale": "Macro",
+    "a": "Workplace standards clearly **promote** human dignity and fair treatment",
+    "b": "Labor laws and unions **actively protect workers** from burnout, abuse, and coercive demands",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Labor laws and unions **actively protect workers** from burnout, abuse, and coercive demands"
+      }
+    ]
+  },
+  {
+    "plane": 6,
+    "planeName": "Morale",
+    "subId": "6.4",
+    "subName": "Honest Truth & Open Speech",
+    "scale": "Macro",
+    "a": "Local libraries and museums keep our area's history accurate and well-documented",
+    "b": "Local schools and museums present history truthfully, including difficult chapters",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Local schools and museums present history truthfully, including difficult chapters"
+      }
+    ]
+  },
+  {
+    "plane": 6,
+    "planeName": "Morale",
+    "subId": "6.5",
+    "subName": "Fair Dealing & Agreements",
+    "scale": "Micro",
+    "a": "In my community, people who work hard and act honestly are **respected**",
+    "b": "When I treat others fairly, it **leads to good and fair results** in my life",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "In my community, people who work hard and act honestly are **respected**"
+      },
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "When I treat others fairly, it **leads to good and fair results** in my life"
+      }
+    ]
+  },
+  {
+    "plane": 7,
+    "planeName": "Sustenance",
+    "subId": "7.1",
+    "subName": "Knowing You Belong",
+    "scale": "Meso",
+    "a": "Our home is a place where we can relax, be ourselves, and support each other",
+    "b": "Family members **provide immediate emotional support** during personal crisis",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our home is a place where we can relax, be ourselves, and support each other"
+      }
+    ]
+  },
+  {
+    "plane": 7,
+    "planeName": "Sustenance",
+    "subId": "7.1",
+    "subName": "Knowing You Belong",
+    "scale": "Macro",
+    "a": "Community groups and programs actively help people who are isolated or lonely",
+    "b": "Local services make sure vulnerable neighbors are not overlooked or left behind",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Community groups and programs actively help people who are isolated or lonely"
+      }
+    ]
+  },
+  {
+    "plane": 7,
+    "planeName": "Sustenance",
+    "subId": "7.3",
+    "subName": "Good, Fresh Food Daily",
+    "scale": "Macro",
+    "a": "Local food pantries, farmers' markets, and community gardens are **present** in our area",
+    "b": "Community food networks **ensure nobody goes hungry** in our town",
+    "issues": [
+      {
+        "q": "A",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Local food pantries, farmers' markets, and community gardens are **present** in our area"
+      }
+    ]
+  },
+  {
+    "plane": 7,
+    "planeName": "Sustenance",
+    "subId": "7.4",
+    "subName": "Warmth & Close Friendships",
+    "scale": "Meso",
+    "a": "I **feel** a warm, loving atmosphere in our home",
+    "b": "Household members **regularly express affection**, gratitude, and warmth to each other",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Household members **regularly express affection**, gratitude, and warmth to each other"
+      }
+    ]
+  },
+  {
+    "plane": 7,
+    "planeName": "Sustenance",
+    "subId": "7.4",
+    "subName": "Warmth & Close Friendships",
+    "scale": "Macro",
+    "a": "Our neighborhood has **welcoming gathering spots** where friends can meet",
+    "b": "Local clubs, sports, and social groups make it **easy to form lasting friendships**",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Local clubs, sports, and social groups make it **easy to form lasting friendships**"
+      }
+    ]
+  },
+  {
+    "plane": 7,
+    "planeName": "Sustenance",
+    "subId": "7.7",
+    "subName": "Peace of Mind & Calm",
+    "scale": "Macro",
+    "a": "There are clean, accessible parks, reserves, or bushland nearby where people can clear their head",
+    "b": "Our community atmosphere **fosters a genuine sense of safety**, peace, and well-being",
+    "issues": [
+      {
+        "q": "B",
+        "type": "POSSIBLE_DOUBLE_BARREL",
+        "text": "Our community atmosphere **fosters a genuine sense of safety**, peace, and well-being"
+      }
+    ]
+  }
+]

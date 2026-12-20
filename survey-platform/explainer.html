@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Psochic Hegemony — Philosophy & Theory Explainer</title>
+<link rel="stylesheet" href="assets/survey.css">
+<style>
+.hero { padding: 40px 0 24px; border-bottom: 1px solid var(--rule); margin-bottom: 36px; }
+.hero h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.12; margin: 0 0 12px; }
+.hero-sub { font-size: 17px; color: var(--ink-soft); max-width: 72ch; line-height: 1.5; }
+.mast-nav { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+.mast-nav a { color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: color .2s ease; }
+.mast-nav a:hover, .mast-nav a.active { color: var(--ink); }
+.grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0; }
+@media(max-width: 800px) { .grid-2col { grid-template-columns: 1fr; } }
+.diagram-wrap { background: #ffffff; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; text-align: center; }
+.diagram-wrap img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto; }
+.diagram-caption { font-family: var(--mono); font-size: 11px; color: #555; margin-top: 8px; text-align: left; }
+.concept-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.concept-card h3 { margin-top: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.badge-anchor { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; font-weight: 700; }
+.axis-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+.axis-table th, .axis-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+.axis-table th { color: var(--ink-soft); font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+.axis-table tr:last-child td { border-bottom: none; }
+.quote-box { border-left: 3px solid var(--focus); padding: 12px 18px; background: var(--panel-2); margin: 20px 0; border-radius: 0 6px 6px 0; font-style: italic; color: var(--ink); }
+.inversion-box { border: 1px solid var(--le); background: rgba(240, 80, 96, 0.06); border-radius: 8px; padding: 18px; margin: 24px 0; }
+.inversion-box h4 { margin: 0 0 10px; color: var(--le); font-size: 15px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.sandbox-section { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--rule); }
+.tok-palette { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.tok-btn { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; background: var(--panel); border: 1px solid var(--rule); color: var(--ink); font-size: 12.5px; cursor: pointer; transition: all .15s ease; }
+.tok-btn:hover { border-color: var(--focus); }
+.tok-btn.active { border-color: var(--focus); background: var(--panel-2); box-shadow: 0 0 0 1px var(--focus); }
+.tok-btn img { width: 22px; height: 22px; object-fit: contain; }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in wide">
+    <div class="brand">The Psochic Hegemony<span>The Scales of Judgement</span></div>
+    <nav class="mast-nav">
+      <a href="index.html">Surveys & Tests</a>
+      <a href="explainer.html" class="active">Philosophy & Theory</a>
+      <a href="#sandbox">Interactive Map</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wide">
+  <section class="hero">
+    <div class="eyebrow">Epistemic Foundation · Geometry of Definitions</div>
+    <h1>The Psochic Hegemony</h1>
+    <p class="hero-sub">The Ruling Principle of the Mind (<em>Phronēsis Hēgemonikon</em>) — an invariant, empirical compass for judging ideas, actions, policies, and human vectors through relative morality and dynamic will.</p>
+  </section>
+
+  <div class="grid-2col">
+    <div>
+      <h2>1. The Two Orthogonal Axes</h2>
+      <p class="prose">Traditional moral and political models collapse human experience into flat one-dimensional binaries (Left vs. Right, Good vs. Bad). The Hegemony maps reality onto two fundamental, physical vectors:</p>
+
+      <div class="concept-card">
+        <h3><span style="color:#30c8e0">Axis &upsilon; (Morality)</span> — Who Does This Benefit?</h3>
+        <p class="prose" style="font-size:13.5px">The spatial radius of benefit. Evaluates the objective beneficiary of an action or concept, spanning from pure systemic justice to absolute extraction.</p>
+        <table class="axis-table">
+          <thead><tr><th>Score</th><th>Beneficiary Horizon</th><th>Systemic Structural Effect</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:var(--gg)">+2</strong></td><td>Everyone / All Beings</td><td>Systemic Justice & Generative Commons</td></tr>
+            <tr><td><strong style="color:#4a8a6e">+1</strong></td><td>Other People</td><td>Greater Good & Altruistic Service</td></tr>
+            <tr><td><strong style="color:var(--ink-soft)">0</strong></td><td>No-one / Neutral</td><td>Confusion, Inertia, or Pure Entropy</td></tr>
+            <tr><td><strong style="color:var(--le)">-1</strong></td><td>My Group Only</td><td>Lesser Evil / In-group Tribality</td></tr>
+            <tr><td><strong style="color:var(--ge)">-2</strong></td><td>Only Me</td><td>Tyranny / Pure Parasitic Extraction</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concept-card">
+        <h3><span style="color:#f4a300">Axis &psi; (Will)</span> — What Is The Energy Doing?</h3>
+        <p class="prose" style="font-size:13.5px">The kinetic force applied to reality. Measures whether willpower is actively building, passivizing, or annihilating value.</p>
+        <table class="axis-table">
+          <thead><tr><th>Score</th><th>Action Vector</th><th>Operational Reality</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:var(--gg)">+2</strong></td><td>Productive Justice</td><td>Actively creating systemic, enduring value</td></tr>
+            <tr><td><strong style="color:#4a8a6e">+1</strong></td><td>Proactive Action</td><td>Creating, building, expressing, defending</td></tr>
+            <tr><td><strong style="color:var(--ink-soft)">0</strong></td><td>Neutral Potential</td><td>No meaningful kinetic force applied</td></tr>
+            <tr><td><strong style="color:var(--le)">-1</strong></td><td>Passive Suppression</td><td>Withholding, allowing, appeasing, tolerating rot</td></tr>
+            <tr><td><strong style="color:var(--ge)">-2</strong></td><td>Destructive Chaos</td><td>Actively destroying, liquidating, extracting</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <h2>2. The Master Diagram</h2>
+      <div class="diagram-wrap">
+        <img src="assets/images/hegemony-fruit-diagram.png" alt="The Psochic Hegemony Master Diagram with Fruit Baskets">
+        <div class="diagram-caption">
+          <strong>Figure 1.0:</strong> The Psochic Hegemony with dual-field wash, the four quadrant anchors, the central confusion origin, the inner perceptual inversion ring, and the calibration fruit baskets.
+        </div>
+      </div>
+      <div class="quote-box">
+        "A thing's objective worth comes from its objective benefit relative to completing a task. Survival is the shared baseline of all Life; sustenance has universal understanding. In periods of abundance the sense of suffering is muted, and with it the understanding of Bad. This in turn mutes the sense of Good."
+      </div>
+    </div>
+  </div>
+
+  <section style="margin-top:40px">
+    <h2>3. The Four Quadrants & Four Canonical Anchors</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:20px;">
+      
+      <div class="concept-card" style="border-top:3px solid var(--gg)">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+          <span class="badge-anchor" style="background:#0d6b2f22; color:var(--gg)">Greater Good</span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-soft)">(+1, +1)</span>
+        </div>
+        <h4 style="margin:0 0 6px">Productive · The Good Truth</h4>
+        <p class="prose" style="font-size:13px">Proactive systemic creation for all. Characterized by transparency, abundance generation, merit without favoritism, and telling uncomfortable truths that empower others.</p>
+      </div>
+
+      <div class="concept-card" style="border-top:3px solid var(--le)">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+          <span class="badge-anchor" style="background:#9c3a2022; color:var(--le)">Lesser Evil</span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-soft)">(-1, +1)</span>
+        </div>
+        <h4 style="margin:0 0 6px">Reductive · The Bad Lie</h4>
+        <p class="prose" style="font-size:13px">The Greed Zone. Active energy expended for exclusive in-group benefit. Characterized by monopolies, marketing deception, hollow flattery, and regulatory capture.</p>
+      </div>
+
+      <div class="concept-card" style="border-top:3px solid var(--lg)">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+          <span class="badge-anchor" style="background:#15708c22; color:var(--lg)">Lesser Good</span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-soft)">(+1, -1)</span>
+        </div>
+        <h4 style="margin:0 0 6px">Constructive · The Good Lie</h4>
+        <p class="prose" style="font-size:13px">Passive mercy and protection. Compassion without systemic reform. Relief baskets, white lies to comfort dying patients, charity that cushions suffering without stopping the cause.</p>
+      </div>
+
+      <div class="concept-card" style="border-top:3px solid var(--ge)">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+          <span class="badge-anchor" style="background:#b81f1f22; color:var(--ge)">Greater Evil</span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-soft)">(-1, -1)</span>
+        </div>
+        <h4 style="margin:0 0 6px">Regressive · The Bad Truth</h4>
+        <p class="prose" style="font-size:13px">Active destruction and weaponized entropy. Destruction of grain to keep prices high, state terror, suppressing known dangers, poisoning wells, and looting common inheritance.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="inversion-box">
+    <h4>Perceptual Inversion Warning: The 0.5 Zone</h4>
+    <p class="prose" style="color:var(--ink); font-size:14px; max-width:100%">
+      Near the self-end of the spectrum, ego acts as an optical prism that systematically inverts perception. Actors inside the inversion mistake extraction for strength, and solidarity for burden:
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:14px">
+      <div style="background:var(--panel); padding:10px 14px; border-radius:6px; border:1px solid var(--rule)">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--le)">EXTRACTION</div>
+        <div style="font-size:13px; font-weight:600; color:var(--ink)">Feels like "Strength" & "Acumen"</div>
+      </div>
+      <div style="background:var(--panel); padding:10px 14px; border-radius:6px; border:1px solid var(--rule)">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--gg)">SERVICE & CARE</div>
+        <div style="font-size:13px; font-weight:600; color:var(--ink)">Feels like "Burden" & "Weakness"</div>
+      </div>
+      <div style="background:var(--panel); padding:10px 14px; border-radius:6px; border:1px solid var(--rule)">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--lg)">STABILITY</div>
+        <div style="font-size:13px; font-weight:600; color:var(--ink)">Feels like "Rot" & "Stagnation"</div>
+      </div>
+      <div style="background:var(--panel); padding:10px 14px; border-radius:6px; border:1px solid var(--rule)">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--ge)">CRUELTY</div>
+        <div style="font-size:13px; font-weight:600; color:var(--ink)">Feels like "Necessary Toughness"</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sandbox-section" id="sandbox">
+    <div class="eyebrow">Interactive Verification</div>
+    <h2>The Hegemony Sandbox & Token Placer</h2>
+    <p class="prose">Drag tokens directly onto the map to inspect their exact coordinate, distance encoding, nearest anchor, and plain-language verdict.</p>
+
+    <div class="tok-palette">
+      <button type="button" class="tok-btn active" data-tok="fruit_fresh" data-label="Fresh Fruit Basket" data-color="#3bde84">
+        <img src="assets/tokens/fruit fresh.png" alt="Fresh Fruit"> Fresh Fruit Basket
+      </button>
+      <button type="button" class="tok-btn" data-tok="fruit_decayed" data-label="Decayed Fruit Basket" data-color="#b81f1f">
+        <img src="assets/tokens/fruit decayed.png" alt="Decayed Fruit"> Rotten Fruit Basket
+      </button>
+      <button type="button" class="tok-btn" data-tok="p_happy" data-label="Happy Person" data-color="#30c8e0">
+        <img src="assets/tokens/p happy.png" alt="Happy Person"> Person (Happy)
+      </button>
+      <button type="button" class="tok-btn" data-tok="p_angry" data-label="Angry Person" data-color="#f05060">
+        <img src="assets/tokens/p angry.png" alt="Angry Person"> Person (Angry)
+      </button>
+      <button type="button" class="tok-btn" data-tok="ppl_mob" data-label="Angry Mob" data-color="#e04080">
+        <img src="assets/tokens/ppl mob.png" alt="Mob"> Crowd / Mob
+      </button>
+      <button type="button" class="tok-btn" data-tok="cop" data-label="Police Officer" data-color="#7c5cff">
+        <img src="assets/tokens/cop.png" alt="Cop"> Police Officer
+      </button>
+      <button type="button" class="tok-btn" data-tok="doc" data-label="Doctor" data-color="#00b3a4">
+        <img src="assets/tokens/doc.png" alt="Doc"> Doctor
+      </button>
+      <button type="button" class="tok-btn" data-tok="refugee" data-label="Refugee" data-color="#f4a300">
+        <img src="assets/tokens/refugee.png" alt="Refugee"> Refugee
+      </button>
+    </div>
+
+    <div class="maprow">
+      <div class="mapbox" id="sandboxMapbox">
+        <!-- SVG injected by hegemony-map.js -->
+      </div>
+      <div class="tray">
+        <h3>Live Vector Telemetry</h3>
+        <div id="sandboxReadout" class="readout" style="border-top:none; padding-top:0">
+          <div style="font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-bottom:10px">
+            Selected: <strong id="activeTokName" style="color:var(--ink)">Fresh Fruit Basket</strong>
+          </div>
+          <table class="rd" id="sandboxTable">
+            <tr><td>&upsilon; (Morality)</td><td id="telU">+1.00</td></tr>
+            <tr><td>&psi; (Will)</td><td id="telPsi">+1.00</td></tr>
+            <tr><td>Quadrant</td><td id="telQuad" style="color:var(--gg)">Productive</td></tr>
+            <tr><td>Nearest Anchor</td><td id="telAnchor">Greater Good</td></tr>
+          </table>
+          <div id="verdictCallout" style="margin-top:14px; padding:10px; border-radius:6px; background:var(--panel-2); border:1px solid var(--rule); font-size:12px; line-height:1.4">
+            <strong>Verdict:</strong> Generative sustenance; utility is maximized for all beings.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="survey-footer wrap wide">
+  <div><strong>The Web Of Lies Revealed</strong> &middot; Civic & Hegemony Research</div>
+  <div><a href="index.html">Surveys Home</a> &middot; <a href="privacy.html">Privacy Policy</a></div>
+</footer>
+
+<script src="assets/hegemony-map.js"></script>
+<script>
+(function() {
+  const mapbox = document.getElementById('sandboxMapbox');
+  const tokensDef = [
+    { id: 'fruit_fresh', label: 'Fresh Fruit Basket', color: '#3bde84' },
+    { id: 'fruit_decayed', label: 'Rotten Fruit Basket', color: '#b81f1f' },
+    { id: 'p_happy', label: 'Person (Happy)', color: '#30c8e0' },
+    { id: 'p_angry', label: 'Person (Angry)', color: '#f05060' },
+    { id: 'ppl_mob', label: 'Crowd / Mob', color: '#e04080' },
+    { id: 'cop', label: 'Police Officer', color: '#7c5cff' },
+    { id: 'doc', label: 'Doctor', color: '#00b3a4' },
+    { id: 'refugee', label: 'Refugee', color: '#f4a300' }
+  ];
+
+  let activeToken = tokensDef[0];
+  const placements = {
+    fruit_fresh: { u: 1.0, will: 1.0 },
+    fruit_decayed: { u: -1.0, will: -1.0 }
+  };
+
+  const { svg, layer, markerId } = Hegemony.draw({ variant: 'outer', inversion: true });
+  mapbox.appendChild(svg);
+
+  function render() {
+    Hegemony.drawTokens(svg, layer, tokensDef, placements, { readonly: false, markerId });
+  }
+
+  svg.addEventListener('click', (e) => {
+    const pt = Hegemony.pointFromEvent(svg, e);
+    placements[activeToken.id] = { u: pt.u, will: pt.will };
+    updateTelemetry(pt.u, pt.will);
+    render();
+  });
+
+  const buttons = document.querySelectorAll('.tok-btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeToken = tokensDef.find(t => t.id === btn.dataset.tok) || tokensDef[0];
+      document.getElementById('activeTokName').textContent = activeToken.label;
+      const current = placements[activeToken.id] || { u: 0, will: 0 };
+      updateTelemetry(current.u, current.will);
+    });
+  });
+
+  function updateTelemetry(u, will) {
+    document.getElementById('telU').textContent = (u >= 0 ? '+' : '') + u.toFixed(2);
+    document.getElementById('telPsi').textContent = (will >= 0 ? '+' : '') + will.toFixed(2);
+    
+    const quad = Hegemony.quadrant(u, will);
+    const quadEl = document.getElementById('telQuad');
+    quadEl.textContent = quad;
+    quadEl.style.color = (quad === 'Productive' ? 'var(--gg)' : quad === 'Reductive' ? 'var(--le)' : quad === 'Constructive' ? 'var(--lg)' : 'var(--ge)');
+
+    const anchor = Hegemony.nearestAnchor(u, will);
+    document.getElementById('telAnchor').textContent = anchor ? anchor.label : 'Neutral';
+
+    let verdict = "";
+    if (u > 0.3 && will > 0.3) verdict = "Productive Justice: Actively creating shared, verifiable value for all.";
+    else if (u < -0.3 && will > 0.3) verdict = "Lesser Evil (Greed Zone): Proactive extraction disguised as merit or market necessity.";
+    else if (u > 0.3 && will < -0.3) verdict = "Constructive Compromise: Passive mercy or protective relief without structural overhaul.";
+    else if (u < -0.3 && will < -0.3) verdict = "Greater Evil: Regressive destruction, systemic harm, or weaponized neglect.";
+    else verdict = "Neutrality / Confusion Zone: Low moral valence or ambiguous kinetic charge.";
+
+    document.getElementById('verdictCallout').innerHTML = `<strong>Verdict:</strong> ${verdict}`;
+  }
+
+  render();
+  updateTelemetry(1.0, 1.0);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "instrument": "Community Welfare Survey (Quad-Vector 7x7)",
+  "saved_at": "2026-08-17T07:15:46.209Z",
+  "label": {
+    "name": "ad",
+    "location": "zxc"
+  },
+  "planes": {
+    "1": {
+      "name": "Recognition",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "2": {
+      "name": "Purpose",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "3": {
+      "name": "Shelter",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "4": {
+      "name": "Refreshment",
+      "answered": 4,
+      "of": 42,
+      "sub_indicators": {
+        "4.1": {
+          "address": "c1→c4",
+          "scales": {
+            "Micro": {
+              "A": null,
+              "A_last": null,
+              "B": 2,
+              "B_last": null
+            },
+            "Meso": {
+              "A": 2,
+              "A_last": null,
+              "B": 2,
+              "B_last": null
+            },
+            "Macro": {
+              "A": 2,
+              "A_last": null,
+              "B": null,
+              "B_last": null
+            }
+          },
+          "flags": {}
+        }
+      },
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "5": {
+      "name": "Power",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "6": {
+      "name": "Morale",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    },
+    "7": {
+      "name": "Sustenance",
+      "answered": 0,
+      "of": 42,
+      "sub_indicators": {},
+      "open_response": null,
+      "consent": {
+        "follow_up": false,
+        "contribute": false
+      }
+    }
+  },
+  "extras": {},
+  "ranking": {
+    "self": {},
+    "community": {}
+  }
+}

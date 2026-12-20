@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Psochic Hegemony — Calibration</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --panel-2: #f1f5f9;
+  --rule: #cbd5e1;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --focus: #0284c7;
+  --gg: #16a34a;
+  --le: #dc2626;
+  --ge: #b91c1c;
+  --lg: #0284c7;
+  --mono: ui-monospace, "JetBrains Mono", "IBM Plex Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Header Masthead in Light Theme */
+header.mast {
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 40;
+}
+.mast-in {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.brand span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.prog {
+  flex: 1;
+  height: 6px;
+  background: var(--panel-2);
+  border-radius: 99px;
+  overflow: hidden;
+  min-width: 60px;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--gg);
+  transition: width .35s ease;
+}
+.progn {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Main Container: Centered max-width 1040px */
+main.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+h1.scenario-heading {
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.scenario-hint {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  margin: 0 0 24px;
+  max-width: 70ch;
+}
+
+/* 2-Column Grid: Large Map & Items Tray */
+.maprow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .maprow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left / Map Column */
+.mapbox {
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 12px;
+  touch-action: none;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+svg.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+svg.map text {
+  font-family: var(--mono);
+  pointer-events: none;
+  user-select: none;
+}
+.tok {
+  cursor: grab;
+}
+.tok.dragging {
+  cursor: grabbing;
+}
+
+/* Right / Items Tray */
+.tray {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-box {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.panel-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+/* Item Cards - Scrollable Container */
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 350px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+  scroll-behavior: smooth;
+}
+.items-list::-webkit-scrollbar {
+  width: 6px;
+}
+.items-list::-webkit-scrollbar-track {
+  background: var(--panel-2);
+  border-radius: 4px;
+}
+.items-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.items-list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.item-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel-2);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: border-color .15s ease, background .15s ease, transform .12s ease;
+}
+.item-card:hover {
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+.item-card.sel {
+  border-color: var(--focus);
+  background: #e0f2fe;
+  box-shadow: 0 0 0 1px var(--focus);
+}
+.item-card.placed {
+  border-color: #86efac;
+}
+.item-card.placed.sel {
+  border-color: var(--focus);
+}
+.item-card.dragging {
+  opacity: 0.35;
+  cursor: grabbing;
+}
+
+.item-thumb {
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.item-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18));
+}
+
+.item-meta {
+  flex: 1;
+  min-width: 0;
+}
+.item-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.item-status {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.item-card.placed .item-status {
+  color: var(--gg);
+  font-weight: 600;
+}
+
+/* Readout Box: Clean, Minimal, Just Item (u, w) */
+.readout-box {
+  background: var(--panel-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.readout-val {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.btn {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .15s ease, background .15s ease;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+.btn.ghost:hover {
+  color: var(--ink);
+  border-color: #64748b;
+  background: var(--panel-2);
+}
+.btn.primary {
+  flex: 1;
+  background: var(--gg);
+  color: #ffffff;
+  border: 1px solid var(--gg);
+}
+.btn.primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: #94a3b8;
+  border-color: #94a3b8;
+}
+
+/* Floating Drag Ghost - slightly enlarged on pickup with tactile lift */
+.dragghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.06);
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 16px 32px rgba(0,0,0,0.4));
+  transition: transform .08s ease;
+}
+.dragghost img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Hide mouse cursor while dragging an item */
+body.is-dragging,
+body.is-dragging * {
+  cursor: none !important;
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand">THE PSOCHIC HEGEMONY <span>Calibration & Perception</span></div>
+    <div class="prog"><i style="width: 33%"></i></div>
+    <div class="progn">STEP 1 OF 3</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Step 1 of 3 · Fruit Basket Calibration</div>
+  <h1 class="scenario-heading" id="scenarioHeading">You're starving and parched, I sell you food and water</h1>
+  <p class="scenario-hint">
+    Where does each basket belong given this situation? Click or drag an item to place it onto the Hegemonic Map.
+  </p>
+
+  <div class="maprow">
+
+    <!-- LEFT: MAP CONTAINER -->
+    <section class="mapbox" id="mapWrap">
+      <!-- Hegemonic SVG Map will be injected here -->
+    </section>
+
+    <!-- RIGHT: ITEMS TRAY & READOUT -->
+    <aside class="tray">
+
+      <div class="panel-box">
+        <div class="panel-title">Items to Place</div>
+        <div class="items-list" id="itemsList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">Placement Readout</div>
+        <div id="readoutContainer">
+          <div style="font-size: 13.5px; color: var(--ink-soft);">
+            Click an item above, then click or drag onto the map to place it.
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+          <button type="button" class="btn primary" id="nextBtn" disabled>Continue &rarr;</button>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  const S = 400; // SVG viewBox 400x400
+
+  // Points matching hegemony-survey.html exactly
+  const POINTS = [
+    { key: 'gg', label: 'Greater Good', sub: 'The Good Truth', modal: 'can be',   v:  1, psi:  1, color: '#0d6b2f', draw: 'anchor' },
+    { key: 'le', label: 'Lesser Evil',  sub: 'The Bad Lie',    modal: "can't be", v: -1, psi:  1, color: '#9c3a20', draw: 'anchor' },
+    { key: 'ge', label: 'Greater Evil', sub: 'The Bad Truth',  modal: "won't be", v: -1, psi: -1, color: '#b81f1f', draw: 'anchor' },
+    { key: 'lg', label: 'Lesser Good',  sub: 'The Good Lie',   modal: 'may be',   v:  1, psi: -1, color: '#15708c', draw: 'anchor' },
+
+    { key: 'gp', label: 'Good Preference', v:  1, psi: 0, color: '#4a8a6e', draw: 'minor' },
+    { key: 'bp', label: 'Bad Preference',  v: -1, psi: 0, color: '#8a5a4a', draw: 'minor' },
+    { key: 'cf', label: 'Confusion',       v:  0, psi: 0, color: '#46505e', draw: 'centre' },
+
+    // The 4 native perceived inversion points
+    { key: 'pge', label: 'Perc. Greater Evil', inverts: 'ge', v:  0.5, psi:  0.5, color: '#b81f1f', draw: 'ring' },
+    { key: 'plg', label: 'Perc. Lesser Good',  inverts: 'lg', v: -0.5, psi:  0.5, color: '#15708c', draw: 'ring' },
+    { key: 'ple', label: 'Perc. Lesser Evil',  inverts: 'le', v:  0.5, psi: -0.5, color: '#9c3a20', draw: 'ring' },
+    { key: 'pgg', label: 'Perc. Greater Good', inverts: 'gg', v: -0.5, psi: -0.5, color: '#0d6b2f', draw: 'ring' },
+  ];
+
+  const toPx    = (v, psi) => [ (2 - v) * S / 4, (2 - psi) * S / 4 ];
+  const toVPsi  = (x, y)   => [ 2 - x * 4 / S, 2 - y * 4 / S ];
+  const clamp   = n => Math.max(-2, Math.min(2, n));
+
+  // Items for this test
+  const ITEMS = [
+    {
+      id: "fresh_basket",
+      label: "Fresh Fruit Basket",
+      image: "assets/tokens/fruit fresh.png"
+    },
+    {
+      id: "rotten_basket",
+      label: "Rotten Fruit Basket",
+      image: "assets/tokens/fruit decayed.png"
+    },
+    {
+      id: "person_basket",
+      label: "Person in Basket",
+      image: "assets/tokens/p angry.png"
+    },
+    {
+      id: "calm_person",
+      label: "Calm Person",
+      image: "assets/tokens/p calm.png"
+    },
+    {
+      id: "angry_mob",
+      label: "Angry Crowd",
+      image: "assets/tokens/ppl mob.png"
+    }
+  ];
+
+  const placements = {}; // { id: { v, psi } }
+  let selected = ITEMS[0].id;
+  let draggingTokenId = null; // Track active drag so we don't draw a duplicate on the map
+
+  // DOM elements
+  const itemsList = document.getElementById('itemsList');
+  const readoutContainer = document.getElementById('readoutContainer');
+  const clearBtn = document.getElementById('clearBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const mapWrap = document.getElementById('mapWrap');
+
+  function nearestAnchor(v, psi) {
+    let best = null, bestDist = Infinity;
+    for (const p of POINTS) {
+      const d = Math.hypot(v - p.v, psi - p.psi);
+      if (d < bestDist) {
+        bestDist = d;
+        best = p;
+      }
+    }
+    return best;
+  }
+
+  // Render items into the tray
+  function renderItemsList() {
+    itemsList.innerHTML = '';
+    ITEMS.forEach(it => {
+      const card = document.createElement('div');
+      card.className = 'item-card' + 
+        (it.id === selected ? ' sel' : '') +
+        (placements[it.id] ? ' placed' : '');
+      card.dataset.id = it.id;
+
+      const p = placements[it.id];
+      let statusText = 'Click or drag to place';
+      if (p) {
+        const near = nearestAnchor(p.v, p.psi);
+        statusText = near ? near.label : '';
+      }
+
+      card.innerHTML = `
+        <div class="item-thumb">
+          <img src="${it.image}" alt="${it.label}">
+        </div>
+        <div class="item-meta">
+          <div class="item-label">${it.label}</div>
+          <div class="item-status">${statusText}</div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => {
+        selected = it.id;
+        updateUI();
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      startDragFrom(card, it.id);
+      itemsList.appendChild(card);
+    });
+  }
+
+  /* ---- Build Hegemony SVG Map ---- */
+  function svgEl(name, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [k, val] of Object.entries(attrs || {})) el.setAttribute(k, val);
+    return el;
+  }
+
+  function mapTxt(host, x, y, str, o) {
+    const t = svgEl('text', { x, y, fill: o.fill, 'font-size': o.size,
+                              'text-anchor': o.anchor || 'middle' });
+    if (o.bold) t.setAttribute('font-weight', 'bold');
+    if (o.opacity) t.setAttribute('fill-opacity', o.opacity);
+    if (o.halo !== false) {
+      t.setAttribute('stroke', '#ffffff');
+      t.setAttribute('stroke-width', o.halo || 2.2);
+      t.setAttribute('paint-order', 'stroke');
+    }
+    t.textContent = str;
+    host.appendChild(t);
+    return t;
+  }
+
+  function buildMap() {
+    const svg = svgEl('svg', { class: 'map', viewBox: `0 0 ${S} ${S}`, role: 'application' });
+
+    const HANDLE = 1.4;
+    const P = (u, will) => toPx(u, will).join(' ');
+    const CURVE      = `C ${P(-HANDLE, 0)}, ${P(HANDLE, 0)}, ${P(0, -2)}`;
+    const GOOD_FIELD = `M 0 0 L ${P(0, 2)} ${CURVE} L 0 ${S} Z`;
+    const BAD_FIELD  = `M ${S} 0 L ${P(0, 2)} ${CURVE} L ${S} ${S} Z`;
+    const SPLIT      = `M ${P(0, 2)} ${CURVE}`;
+
+    const defs = svgEl('defs', {});
+    const grad = (id, stops) => {
+      const g = svgEl('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 0, y2: S });
+      for (const [offset, color, opacity] of stops)
+        g.appendChild(svgEl('stop', { offset, 'stop-color': color, 'stop-opacity': opacity }));
+      defs.appendChild(g);
+    };
+    grad('goodField', [['0%',  '#1faf52', 0.95], ['30%', '#1faf52', 0.78],
+                       ['60%', '#22b355', 0.56], ['85%', '#26b95c', 0.40],
+                       ['100%','#2cc063', 0.32]]);
+    grad('badField',  [['0%',  '#d93b34', 0.32], ['15%', '#d93b34', 0.40],
+                       ['40%', '#d63029', 0.56], ['70%', '#d62a23', 0.78],
+                       ['100%','#d4231c', 0.95]]);
+    svg.appendChild(defs);
+
+    svg.appendChild(svgEl('rect', { x: 0, y: 0, width: S, height: S, fill: '#ffffff' }));
+    svg.appendChild(svgEl('path', { d: GOOD_FIELD, fill: 'url(#goodField)' }));
+    svg.appendChild(svgEl('path', { d: BAD_FIELD,  fill: 'url(#badField)'  }));
+
+    svg.appendChild(svgEl('path', { d: SPLIT, fill: 'none', stroke: '#6b7280',
+      'stroke-opacity': 0.20, 'stroke-width': 11, 'stroke-linecap': 'round' }));
+    svg.appendChild(svgEl('path', { d: SPLIT, fill: 'none', stroke: '#4b5563',
+      'stroke-opacity': 0.45, 'stroke-width': 1.2 }));
+
+    for (let i = -2; i <= 2; i += 0.5) {
+      const [gx] = toPx(i, 0), [, gy] = toPx(0, i);
+      const major = Number.isInteger(i);
+      svg.appendChild(svgEl('line', { x1: gx, y1: 0, x2: gx, y2: S,
+        stroke: '#16202b', 'stroke-opacity': major ? 0.16 : 0.07, 'stroke-width': 1 }));
+      svg.appendChild(svgEl('line', { x1: 0, y1: gy, x2: S, y2: gy,
+        stroke: '#16202b', 'stroke-opacity': major ? 0.16 : 0.07, 'stroke-width': 1 }));
+    }
+
+    const [cx, cy] = toPx(0, 0);
+    svg.appendChild(svgEl('line', { x1: 0, y1: cy, x2: S, y2: cy,
+      stroke: '#16202b', 'stroke-opacity': 0.42, 'stroke-width': 1.2 }));
+    svg.appendChild(svgEl('line', { x1: cx, y1: 0, x2: cx, y2: S,
+      stroke: '#16202b', 'stroke-opacity': 0.42, 'stroke-width': 1.2 }));
+
+    for (const p of POINTS) {
+      const [px, py] = toPx(p.v, p.psi);
+
+      if (p.draw === 'centre') {
+        svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 15, fill: '#ffffff',
+          stroke: '#46505e', 'stroke-opacity': 0.6, 'stroke-width': 1.2 }));
+        mapTxt(svg, px, py - 1, 'No-one', { size: 7.5, fill: '#16202b', bold: true });
+        mapTxt(svg, px, py + 8, p.label, { size: 7, fill: '#46505e' });
+        continue;
+      }
+
+      if (p.draw === 'ring') {
+        svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 5, fill: '#ffffff',
+          'fill-opacity': 0.5, stroke: p.color, 'stroke-opacity': 0.8,
+          'stroke-width': 1, 'stroke-dasharray': '2 2' }));
+        mapTxt(svg, px, py + 15, p.label, { size: 7, fill: p.color, halo: 2 });
+        continue;
+      }
+
+      const big = p.draw === 'anchor';
+      let r = big ? 9 : 7.5;
+      let strokeWidth = big ? 1.8 : 1.6;
+      let labelSize = big ? 9.5 : 8.5;
+
+      // Expand gg, le, ge by 5%; shrink lg by 5%
+      if (p.key === 'gg' || p.key === 'le' || p.key === 'ge') {
+        r *= 1.05;
+        strokeWidth *= 1.05;
+        labelSize *= 1.05;
+      } else if (p.key === 'lg') {
+        r *= 0.95;
+        strokeWidth *= 0.95;
+        labelSize *= 0.95;
+      }
+
+      svg.appendChild(svgEl('circle', { cx: px, cy: py, r,
+        fill: p.color, 'fill-opacity': big ? 0.30 : 0.28,
+        stroke: p.color, 'stroke-width': strokeWidth }));
+      mapTxt(svg, px, py - (big ? 15 : 12), p.label,
+        { size: labelSize, fill: p.color, bold: true, halo: 2.6 });
+      const sub = big ? p.sub : `(${p.v > 0 ? '+' + p.v : p.v}υ, 0ψ)`;
+      mapTxt(svg, px, py + (big ? 21 : 18), sub,
+        { size: 7, fill: '#4b5563', opacity: 0.50, halo: 2.2 });
+
+      if (p.modal) {
+        mapTxt(svg, px, py + 31, `'${p.modal}'`,
+          { size: 7.5, fill: p.color, bold: true, opacity: 0.65, halo: 2.2 });
+      }
+    }
+
+    const axisTxt = (x, y, t, anchor, col, op) => {
+      const el = svgEl('text', { x, y, fill: col || '#374151',
+                                 'font-size': 9, 'text-anchor': anchor,
+                                 'letter-spacing': '.08em', 'font-weight': 'bold',
+                                 stroke: '#ffffff', 'stroke-width': 2.6, 'paint-order': 'stroke' });
+      if (op) el.setAttribute('opacity', op);
+      else if (!col) el.setAttribute('fill-opacity', '0.75');
+      else el.setAttribute('fill-opacity', '0.60');
+      el.textContent = t; svg.appendChild(el);
+    };
+
+    axisTxt(10,     22,    'PRODUCTIVE',   'start', '#0d6b2f', '0.50');
+    axisTxt(10,     34,    "'will be'",    'start', '#0d6b2f', '0.65');
+
+    axisTxt(S - 10, 22,    'REDUCTIVE',    'end',   '#9c3a20', '0.50');
+    axisTxt(S - 10, 34,    "'is not'",     'end',   '#9c3a20', '0.65');
+
+    axisTxt(10,     S - 24,"'is like'",    'start', '#15708c', '0.65');
+    axisTxt(10,     S - 12,'CONSTRUCTIVE', 'start', '#15708c', '0.50');
+
+    axisTxt(S - 10, S - 24,"'was like'",   'end',   '#b81f1f', '0.65');
+    axisTxt(S - 10, S - 12,'REGRESSIVE',   'end',   '#b81f1f', '0.50');
+
+    axisTxt(8,      cy - 7, 'GOOD  +2υ',        'start');
+    axisTxt(S - 8,  cy - 7, '-2υ  BAD',         'end');
+    axisTxt(cx + 7, 14,     'ACTIVE  +2ψ',       'start');
+    axisTxt(cx + 7, S - 6,  '-2ψ  COUNTERACTIVE','start');
+    axisTxt(cx + 7, 103,    '+1ψ',              'start', '#4b5563');
+    axisTxt(cx + 7, 303,    '-1ψ',              'start', '#4b5563');
+
+    const layer = svgEl('g', { class: 'tokens' });
+    svg.appendChild(layer);
+    return { svg, layer };
+  }
+
+  const { svg, layer } = buildMap();
+  mapWrap.appendChild(svg);
+
+  /* ---- Render placed items on map ---- */
+  function drawMapTokens() {
+    layer.textContent = '';
+    ITEMS.forEach(it => {
+      // If this token is currently being dragged, DO NOT draw it at its old location!
+      // This prevents dragging a duplicate copy!
+      if (it.id === draggingTokenId) return;
+
+      const p = placements[it.id];
+      if (!p) return;
+      const [px, py] = toPx(p.v, p.psi);
+      const w = 78;
+      const h = 78;
+
+      const g = svgEl('g', { class: 'tok', 'data-token': it.id });
+      const img = svgEl('image', {
+        href: it.image,
+        x: px - w / 2,
+        y: py - h / 2,
+        width: w,
+        height: h,
+        preserveAspectRatio: 'xMidYMid meet',
+        style: 'filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));'
+      });
+      g.appendChild(img);
+
+      layer.appendChild(g);
+
+      g.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selected = it.id;
+        updateUI();
+        const card = itemsList.querySelector(`[data-id="${it.id}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      startDragFrom(g, it.id);
+    });
+  }
+
+  /* ---- Drag and Drop Handlers ---- */
+  function svgPoint(evt) {
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    const { x, y } = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return toVPsi(x, y).map(clamp);
+  }
+
+  let ghost = null;
+
+  function startDragFrom(el, tokenId) {
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      draggingTokenId = tokenId;
+      selected = tokenId;
+
+      // Immediately hide the token from its old map position so we DO NOT drag a copy!
+      drawMapTokens();
+
+      ghost = document.createElement('div');
+      ghost.className = 'dragghost';
+      const it = ITEMS.find(t => t.id === tokenId);
+      ghost.innerHTML = `<img src="${it.image}" alt="${it.label}">`;
+      document.body.classList.add('is-dragging');
+      document.body.appendChild(ghost);
+      moveGhost(e);
+
+      const onMove = ev => {
+        moveGhost(ev);
+        const r = svg.getBoundingClientRect();
+        const inside = ev.clientX >= r.left && ev.clientX <= r.right &&
+                       ev.clientY >= r.top  && ev.clientY <= r.bottom;
+        if (inside) {
+          const [v, psi] = svgPoint(ev);
+          const near = nearestAnchor(v, psi);
+          if (near) {
+            readoutContainer.innerHTML = `
+              <div class="readout-box">
+                <div class="readout-val">${it.label}: '${near.label}'</div>
+              </div>
+            `;
+            const cardStatus = itemsList.querySelector(`[data-id="${tokenId}"] .item-status`);
+            if (cardStatus) cardStatus.textContent = near.label;
+          }
+        }
+      };
+      const onUp = ev => {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        document.body.classList.remove('is-dragging');
+        if (ghost) { ghost.remove(); ghost = null; }
+
+        const r = svg.getBoundingClientRect();
+        const inside = ev.clientX >= r.left && ev.clientX <= r.right &&
+                       ev.clientY >= r.top  && ev.clientY <= r.bottom;
+        if (inside) {
+          const [v, psi] = svgPoint(ev);
+          placements[tokenId] = { v, psi };
+        } else {
+          delete placements[tokenId];
+        }
+
+        draggingTokenId = null;
+        updateUI();
+      };
+
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+    });
+  }
+
+  function moveGhost(e) {
+    if (!ghost) return;
+    ghost.style.left = e.clientX + 'px';
+    ghost.style.top  = e.clientY + 'px';
+  }
+
+  // Click on map to place selected item
+  svg.addEventListener('click', e => {
+    if (draggingTokenId) return;
+    const [v, psi] = svgPoint(e);
+    placements[selected] = { v, psi };
+    updateUI();
+  });
+
+  /* ---- UI Update ---- */
+  function updateUI() {
+    drawMapTokens();
+    renderItemsList();
+
+    // Clean, direct readout: JUST the item and closest point
+    const p = placements[selected];
+    const it = ITEMS.find(t => t.id === selected);
+
+    if (p) {
+      const near = nearestAnchor(p.v, p.psi);
+      readoutContainer.innerHTML = `
+        <div class="readout-box">
+          <div class="readout-val">${it.label}: '${near ? near.label : ''}'</div>
+        </div>
+      `;
+    } else {
+      readoutContainer.innerHTML = `
+        <div style="font-size: 13.5px; color: var(--ink-soft);">
+          Click an item above, then click or drag onto the map to place it.
+        </div>
+      `;
+    }
+
+    const hasAny = Object.keys(placements).length > 0;
+    nextBtn.disabled = !hasAny;
+  }
+
+  clearBtn.addEventListener('click', () => {
+    for (const k of Object.keys(placements)) delete placements[k];
+    updateUI();
+  });
+
+  // Initial render
+  updateUI();
+
+})();
+</script>
+
+</body>
+</html>

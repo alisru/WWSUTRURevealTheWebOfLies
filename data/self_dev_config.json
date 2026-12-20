@@ -1,0 +1,10 @@
+{
+  "allow_local_write": false,
+  "allow_mcp_restart": false,
+  "auto_git_checkpoint": true,
+  "auto_popup_on_edit": false,
+  "writable_folders": [],
+  "last_checkpoint_hash": "9c88ca8",
+  "last_checkpoint_at": "2026-12-20 02:18:53Z",
+  "last_checkpoint_ref": "refs/chat-context/checkpoints/20261220T021853Z_e96b7455"
+}

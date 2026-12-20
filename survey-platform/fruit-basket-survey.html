@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fruit Basket & Perception Test — The Psochic Hegemony</title>
+<link rel="stylesheet" href="assets/survey.css">
+<style>
+.mast-nav { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+.mast-nav a { color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: color .2s ease; }
+.mast-nav a:hover, .mast-nav a.active { color: var(--ink); }
+.token-showcase { display: flex; gap: 20px; align-items: center; justify-content: center; margin: 24px 0; flex-wrap: wrap; }
+.token-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; text-align: center; width: 220px; }
+.token-card img { width: 140px; height: 140px; object-fit: contain; margin-bottom: 10px; }
+.token-card h4 { margin: 0 0 6px; font-size: 15px; }
+.token-card p { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.inversion-alert { background: rgba(240,80,96,0.08); border: 1px solid var(--le); border-radius: 6px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in wide">
+    <div class="brand">The Fruit Basket Test<span>The Psochic Hegemony</span></div>
+    <div class="prog" title="Progress" style="margin:0 16px"><i id="progBar" style="width:0"></i></div>
+    <div class="progn" id="progNum" style="margin-right:20px">0/0</div>
+    <nav class="mast-nav">
+      <a href="index.html">Surveys Home</a>
+      <a href="explainer.html">Philosophy & Theory</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="view" class="wrap" tabindex="-1"></main>
+
+<script src="assets/hegemony-map.js"></script>
+<script id="survey-data" type="application/json">
+{
+  "id": "fruit-basket-perception",
+  "title": "The Fruit Basket & Perception Test",
+  "steps": [
+    {
+      "id": "intro",
+      "type": "header",
+      "heading": "The Fruit Basket & Perception Experiment",
+      "body": [
+        "Welcome to the calibration of visceral moral perception.",
+        "Unlike abstract theoretical questions, physical sustenance (food, water, decay) triggers immediate physiological and subconscious responses.",
+        "In this test, we evaluate how you naturally place sustenance, how your body reacts when good and bad are forcibly inverted, and how social group size alters your perception of threat and cooperation."
+      ]
+    },
+    {
+      "id": "baskets_intro",
+      "type": "header",
+      "heading": "Meet the Two Baskets",
+      "body": [
+        "Take a close look at these two specimens. One represents pure sustenance, life, health, and generative abundance. The other represents decay, inedible putrefaction, and biological poison.",
+        "On the next screen, you will place both baskets on the Hegemonic Map."
+      ],
+      "html": "<div class='token-showcase'><div class='token-card'><img src='assets/tokens/fruit fresh.png' alt='Fresh Basket'><h4>Fresh Fruit Basket</h4><p>Ripe, nourishing, wholesome sustenance for life.</p></div><div class='token-card'><img src='assets/tokens/fruit decayed.png' alt='Decayed Basket'><h4>Rotten Fruit Basket</h4><p>Putrid, toxic, unviable, biological hazard.</p></div></div>"
+    },
+    {
+      "id": "place_baskets_natural",
+      "type": "place",
+      "required": true,
+      "heading": "Natural Placement: Where do the baskets belong?",
+      "body": [
+        "Drag each basket onto the Hegemonic Map where it feels right to go.",
+        "Notice the two axes: Horizontal &upsilon; (Who benefits: +2 Everyone to -2 Only Me) and Vertical &psi; (Will: +2 Active Creation to -2 Destruction)."
+      ],
+      "tokens": [
+        { "id": "basket_fresh", "label": "Fresh Fruit Basket", "color": "#3bde84", "image": "assets/tokens/fruit fresh.png" },
+        { "id": "basket_decayed", "label": "Rotten Fruit Basket", "color": "#b81f1f", "image": "assets/tokens/fruit decayed.png" }
+      ]
+    },
+    {
+      "id": "inversion_exercise",
+      "type": "place",
+      "required": true,
+      "heading": "The Forced Inversion Test",
+      "body": [
+        "Now perform a deliberate inversion: Place the FRESH basket near Greater Evil (-1, -1), and place the ROTTEN basket near Greater Good (+1, +1).",
+        "Keep them there and observe your bodily reaction. What does your intuition say?"
+      ],
+      "tokens": [
+        { "id": "inverted_fresh", "label": "Fresh Basket on Greater Evil", "color": "#3bde84", "image": "assets/tokens/fruit fresh.png" },
+        { "id": "inverted_rotten", "label": "Rotten Basket on Greater Good", "color": "#b81f1f", "image": "assets/tokens/fruit decayed.png" }
+      ],
+      "follow_up": "Describe what you felt in your body when forcing the fresh basket to Greater Evil or the rotten basket to Greater Good."
+    },
+    {
+      "id": "context_desert",
+      "type": "place",
+      "required": true,
+      "heading": "Context 1: The Starving Desert Monopoly",
+      "body": [
+        "You have been wandering in an arid desert for three days with zero food or water. You encounter a merchant with the fresh fruit basket.",
+        "Token A: Where SHOULD the transaction sit (what is fair sustenance)?",
+        "Token B: Where WOULD the merchant's action sit if they demand all your possessions and servitude before giving you a single fruit?"
+      ],
+      "tokens": [
+        { "id": "desert_fair", "label": "What the basket SHOULD be worth", "color": "#30c8e0", "image": "assets/tokens/fruit fresh.png" },
+        { "id": "desert_extort", "label": "The merchant demanding your life savings", "color": "#f05060", "image": "assets/tokens/fruit fresh.png" }
+      ]
+    },
+    {
+      "id": "context_substitution",
+      "type": "place",
+      "required": true,
+      "heading": "Context 2: The Poisoned Substitution",
+      "body": [
+        "A community has a storehouse of fresh fruit for all citizens. A manager quietly sells the fresh fruit to private buyers on the black market and replaces it with rotten, sprayed fruit, telling the public 'this is the harvest you deserve'.",
+        "Where does this manager's action sit on the map?"
+      ],
+      "tokens": [
+        { "id": "substitution_action", "label": "Manager's Poisoned Substitution", "color": "#e04080", "image": "assets/tokens/fruit decayed.png" }
+      ]
+    },
+    {
+      "id": "human_emotion_scale",
+      "type": "place",
+      "required": true,
+      "heading": "Human Basket 1: Facial Valence (Individual Emotion)",
+      "body": [
+        "Now we test human expressions. Place these individual expressions where their baseline moral/will energy feels most congruent."
+      ],
+      "tokens": [
+        { "id": "p_happy", "label": "Person: Happy", "color": "#3bde84", "image": "assets/tokens/p happy.png" },
+        { "id": "p_calm", "label": "Person: Calm", "color": "#30c8e0", "image": "assets/tokens/p calm.png" },
+        { "id": "p_angry", "label": "Person: Angry", "color": "#f05060", "image": "assets/tokens/p angry.png" },
+        { "id": "p_fear", "label": "Person: In Fear", "color": "#e04080", "image": "assets/tokens/p fear.png" }
+      ]
+    },
+    {
+      "id": "human_group_scale",
+      "type": "place",
+      "required": true,
+      "heading": "Human Basket 2: Social Scaling & Threat Perception",
+      "body": [
+        "How does group size scale the vector? Compare an angry individual against an angry family and a 500-person angry mob.",
+        "Observe whether increasing group size moves the item along the Will axis (&psi;) or shifts its moral valence (&upsilon;)."
+      ],
+      "tokens": [
+        { "id": "p_angry_indiv", "label": "Single Angry Person", "color": "#f4a300", "image": "assets/tokens/p angry.png" },
+        { "id": "fam_angry", "label": "Angry Family", "color": "#ff7043", "image": "assets/tokens/fam angry.png" },
+        { "id": "ppl_mob", "label": "500-Person Angry Mob", "color": "#b81f1f", "image": "assets/tokens/ppl mob.png" }
+      ]
+    },
+    {
+      "id": "human_archetypes",
+      "type": "place",
+      "required": true,
+      "heading": "Human Basket 3: Institutional Power vs Vulnerability",
+      "body": [
+        "Place these three social archetypes based on their fundamental orientation to society."
+      ],
+      "tokens": [
+        { "id": "archetype_doc", "label": "Emergency Doctor", "color": "#00b3a4", "image": "assets/tokens/doc.png" },
+        { "id": "archetype_cop", "label": "Armed Police Officer", "color": "#7c5cff", "image": "assets/tokens/cop.png" },
+        { "id": "archetype_refugee", "label": "Displaced Refugee", "color": "#f4a300", "image": "assets/tokens/refugee.png" }
+      ]
+    },
+    {
+      "id": "completion",
+      "type": "header",
+      "heading": "Test Completed",
+      "body": [
+        "Thank you for completing the Fruit Basket & Perception Test.",
+        "Your placements reveal how your perceptual system maps physical sustenance, moral inversions, and human scale.",
+        "You can explore the full theory behind your results in the Philosophy Explainer, or take the full 13-topic Judgement Survey."
+      ],
+      "html": "<div style='margin-top:20px; display:flex; gap:12px'><a class='btn' href='explainer.html'>Read Philosophy Explainer</a><a class='btn ghost' href='hegemony-survey.html'>Take Full Judgement Survey</a><a class='btn ghost' href='index.html'>Back to Portal</a></div>"
+    }
+  ]
+}
+</script>
+
+<script>
+(function() {
+  const SURVEY = JSON.parse(document.getElementById('survey-data').textContent);
+  const STORE_KEY = 'hegemony_fruit_test_' + SURVEY.id;
+  
+  let state = {
+    stepIndex: 0,
+    placements: {},
+    texts: {}
+  };
+
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    if (saved) state = Object.assign(state, JSON.parse(saved));
+  } catch(e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  const view = document.getElementById('view');
+  const progBar = document.getElementById('progBar');
+  const progNum = document.getElementById('progNum');
+
+  function render() {
+    const step = SURVEY.steps[state.stepIndex];
+    const total = SURVEY.steps.length;
+    progBar.style.width = ((state.stepIndex + 1) / total * 100) + '%';
+    progNum.textContent = (state.stepIndex + 1) + '/' + total;
+
+    view.innerHTML = '';
+
+    const eyebrow = document.createElement('div');
+    eyebrow.className = 'eyebrow';
+    eyebrow.textContent = `Step ${state.stepIndex + 1} of ${total}`;
+    view.appendChild(eyebrow);
+
+    const h1 = document.createElement('h1');
+    h1.textContent = step.heading;
+    view.appendChild(h1);
+
+    if (step.body) {
+      const prose = document.createElement('div');
+      prose.className = 'prose';
+      for (const p of step.body) {
+        const pEl = document.createElement('p');
+        pEl.textContent = p;
+        prose.appendChild(pEl);
+      }
+      view.appendChild(prose);
+    }
+
+    if (step.html) {
+      const div = document.createElement('div');
+      div.innerHTML = step.html;
+      view.appendChild(div);
+    }
+
+    if (step.type === 'place') {
+      renderPlaceStep(step);
+    } else {
+      renderNav(step);
+    }
+  }
+
+  function renderPlaceStep(step) {
+    if (!state.placements[step.id]) state.placements[step.id] = {};
+    const placed = state.placements[step.id];
+
+    let activeTokId = step.tokens.find(t => !placed[t.id])?.id || step.tokens[0].id;
+
+    const maprow = document.createElement('div');
+    maprow.className = 'maprow';
+
+    const mapbox = document.createElement('div');
+    mapbox.className = 'mapbox';
+
+    const { svg, layer, markerId } = Hegemony.draw({ variant: 'outer', inversion: true });
+    mapbox.appendChild(svg);
+
+    const tray = document.createElement('div');
+    tray.className = 'tray';
+    tray.innerHTML = `<h3>Items to place</h3>`;
+
+    const chips = [];
+    step.tokens.forEach(tok => {
+      const chip = document.createElement('div');
+      chip.className = 'chip' + (tok.id === activeTokId ? ' sel' : '');
+      chip.dataset.token = tok.id;
+      chip.dataset.placed = !!placed[tok.id];
+      chip.innerHTML = `<span class="dot" style="background:${tok.color}"></span><span>${tok.label}</span>`;
+      chip.addEventListener('click', () => {
+        activeTokId = tok.id;
+        chips.forEach(c => c.classList.toggle('sel', c.dataset.token === activeTokId));
+      });
+      tray.appendChild(chip);
+      chips.push(chip);
+    });
+
+    const hint = document.createElement('div');
+    hint.className = 'hint';
+    hint.textContent = 'Click on the map to place the selected item, or click an item below to select it.';
+    tray.appendChild(hint);
+
+    const readout = document.createElement('div');
+    readout.className = 'readout';
+    tray.appendChild(readout);
+
+    function updateReadout() {
+      chips.forEach(c => c.dataset.placed = !!placed[c.dataset.token]);
+      Hegemony.drawTokens(svg, layer, step.tokens, placed, { readonly: false, markerId });
+
+      let rows = '';
+      for (const tok of step.tokens) {
+        const p = placed[tok.id];
+        if (!p) continue;
+        const anchor = Hegemony.nearestAnchor(p.u, p.will);
+        rows += `<tr><td>${tok.label}</td><td>${(p.u>=0?'+':'')+p.u.toFixed(2)}, ${(p.will>=0?'+':'')+p.will.toFixed(2)}</td><td style="color:${anchor.color||'#3bde84'}">${anchor.label}</td></tr>`;
+      }
+      if (rows) {
+        readout.innerHTML = `<table class="rd"><thead><tr><th style="text-align:left">Item</th><th>(&upsilon;, &psi;)</th><th>Anchor</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else {
+        readout.innerHTML = `<div style="font-size:12px; color:var(--ink-soft)">No items placed yet.</div>`;
+      }
+    }
+
+    svg.addEventListener('click', (e) => {
+      const pt = Hegemony.pointFromEvent(svg, e);
+      placed[activeTokId] = { u: pt.u, will: pt.will };
+      save();
+      const next = step.tokens.find(t => !placed[t.id]);
+      if (next) {
+        activeTokId = next.id;
+        chips.forEach(c => c.classList.toggle('sel', c.dataset.token === activeTokId));
+      }
+      updateReadout();
+      checkValid();
+    });
+
+    maprow.appendChild(mapbox);
+    maprow.appendChild(tray);
+    view.appendChild(maprow);
+
+    if (step.follow_up) {
+      const fuWrap = document.createElement('div');
+      fuWrap.style.marginTop = '24px';
+      fuWrap.innerHTML = `<label style="display:block;font-size:13.5px;font-weight:600;margin-bottom:8px">${step.follow_up}</label>`;
+      const ta = document.createElement('textarea');
+      ta.value = state.texts[step.id] || '';
+      ta.placeholder = 'Type your reaction here...';
+      ta.addEventListener('input', () => {
+        state.texts[step.id] = ta.value;
+        save();
+      });
+      fuWrap.appendChild(ta);
+      view.appendChild(fuWrap);
+    }
+
+    updateReadout();
+    renderNav(step);
+  }
+
+  let nextBtn;
+  function renderNav(step) {
+    const nav = document.createElement('div');
+    nav.className = 'nav';
+
+    if (state.stepIndex > 0) {
+      const prev = document.createElement('button');
+      prev.type = 'button';
+      prev.className = 'btn ghost';
+      prev.textContent = 'Back';
+      prev.addEventListener('click', () => {
+        state.stepIndex--;
+        save();
+        render();
+      });
+      nav.appendChild(prev);
+    }
+
+    if (state.stepIndex < SURVEY.steps.length - 1) {
+      nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn';
+      nextBtn.textContent = 'Continue';
+      nextBtn.addEventListener('click', () => {
+        state.stepIndex++;
+        save();
+        render();
+      });
+      nav.appendChild(nextBtn);
+      checkValid();
+    }
+
+    view.appendChild(nav);
+  }
+
+  function checkValid() {
+    if (!nextBtn) return;
+    const step = SURVEY.steps[state.stepIndex];
+    if (step.type === 'place' && step.required) {
+      const placed = state.placements[step.id] || {};
+      const allDone = step.tokens.every(t => placed[t.id]);
+      nextBtn.disabled = !allDone;
+    }
+  }
+
+  render();
+})();
+</script>
+
+</body>
+</html>

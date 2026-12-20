@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Psochic Hegemony — Emotional Spectrum & Path Dynamics</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --panel-2: #f1f5f9;
+  --rule: #cbd5e1;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --focus: #0284c7;
+  --gg: #16a34a;
+  --le: #dc2626;
+  --ge: #b91c1c;
+  --lg: #0284c7;
+  --mono: ui-monospace, "JetBrains Mono", "IBM Plex Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Header Masthead in Light Theme (from mockup-answering.html) */
+header.mast {
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 40;
+}
+.mast-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.brand span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.mast-hint {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* Main Container */
+main.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+}
+
+h1.scenario-heading {
+  font-size: clamp(22px, 3.4vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.scenario-hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+  max-width: 85ch;
+}
+
+/* 2-Column Grid: Large Map & Right Panel */
+.maprow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .maprow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left / Map Column (Exact mockup-answering.html styling) */
+.mapbox {
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 12px;
+  touch-action: none;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+svg.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+svg.map text {
+  font-family: var(--mono);
+  pointer-events: none;
+  user-select: none;
+}
+.vec-handle {
+  cursor: grab;
+}
+.vec-handle:active {
+  cursor: grabbing;
+}
+
+.map-QuickBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--panel-2);
+  font-size: 12px;
+  color: var(--ink-soft);
+  flex-wrap: wrap;
+}
+.map-QuickBar .coords {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Path Scrubber Bar under Map */
+.scrubber-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.scrubber-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.scrubber-slider {
+  width: 100%;
+  accent-color: var(--focus);
+  cursor: pointer;
+  margin: 0;
+}
+.scrubber-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+/* Z-Axis & Perceptual Magnitudes Box under Map */
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  .controls-grid { grid-template-columns: 1fr; }
+}
+.ctrl-card {
+  background: var(--panel-2);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+.ctrl-card.full {
+  grid-column: 1 / -1;
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.ctrl-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.ctrl-slider {
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Right / Tray & Readout */
+.tray {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-box {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.panel-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 3-Stage Path Dynamics Strip */
+.path-stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.stage-pill {
+  border: 1px solid var(--rule);
+  background: var(--panel-2);
+  border-radius: 7px;
+  padding: 7px 8px;
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.stage-pill:hover {
+  border-color: #94a3b8;
+}
+.stage-pill.active {
+  background: #e0f2fe;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus);
+}
+.stage-step {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.stage-em {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.stage-sub {
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+/* Experienced Emotion Readout */
+.primary-emotion-box {
+  background: var(--panel-2);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--focus);
+  border-radius: 6px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+.primary-emotion-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.primary-emotion-name {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.primary-emotion-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+}
+.primary-emotion-def {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.primary-emotion-notes {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* Secondary / Co-existing Emotions */
+.secondary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.sec-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  cursor: pointer;
+}
+.sec-chip:hover {
+  border-color: var(--focus);
+  background: #e0f2fe;
+}
+
+/* Dual-Axis Goal / Anti-Goal Distance Table */
+table.axis-rd {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+table.axis-rd th {
+  text-align: left;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  padding: 4px 5px;
+  border-bottom: 1px solid var(--rule);
+}
+table.axis-rd th:not(:first-child),
+table.axis-rd td:not(:first-child) {
+  text-align: right;
+}
+table.axis-rd td {
+  padding: 4px 5px;
+  border-bottom: 1px solid #f1f5f9;
+  font-variant-numeric: tabular-nums;
+}
+.delta-toward {
+  color: #15803d;
+  font-weight: 700;
+}
+.delta-toward-bad {
+  color: #b91c1c;
+  font-weight: 700;
+}
+.delta-away {
+  color: #64748b;
+}
+
+/* Spectrum Browser List */
+.search-input {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: var(--sans);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.search-input:focus {
+  outline: 2px solid var(--focus);
+  background: #ffffff;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+}
+.items-list::-webkit-scrollbar { width: 6px; }
+.items-list::-webkit-scrollbar-track { background: var(--panel-2); border-radius: 4px; }
+.items-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--panel-2);
+  cursor: pointer;
+  user-select: none;
+}
+.item-card:hover {
+  border-color: #94a3b8;
+}
+.item-card.sel {
+  border-color: var(--focus);
+  background: #e0f2fe;
+  box-shadow: 0 0 0 1px var(--focus);
+}
+.item-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.item-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.item-vec-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+.item-status {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.btn {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  background: var(--panel-2);
+  color: var(--ink);
+}
+.btn:hover {
+  border-color: #64748b;
+  background: #e2e8f0;
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand">THE PSOCHIC HEGEMONY <span>Emotional Spectrum, Hard Boundaries &amp; Nested Goal-AntiGoals</span></div>
+    <div class="mast-hint">Left (+&upsilon;) = Goals / Solutions &middot; Right (&minus;&upsilon;) = Anti-Goals / Problems &middot; Corners (&plusmn;2, &plusmn;2) = Hard Boundaries</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Alisru Emotional Spectrum &amp; Ideal-State Philosophy</div>
+  <h1 class="scenario-heading">Trajectory Path Dynamics Across Hard Boundaries &amp; Nested Goal-AntiGoals</h1>
+  <p class="scenario-hint">
+    Every point on the map is a <strong>Goal</strong> or <strong>Anti-Goal</strong>: the &plusmn;2 corners are the <strong>Hard Goals and Hard Anti-Goals</strong> (infinite systemic value vs infinite extraction/harm), the &plusmn;1 points are the Context Goals and Anti-Goals, and the inner &plusmn;0.5 Perceptual points are <strong>smaller Goals and Anti-Goals nested within the opposite context</strong>.
+  </p>
+
+  <div class="maprow">
+
+    <!-- LEFT: CLEAN HEGEMONY MAP + PATH SCRUBBER + PERCEPTUAL MAGNITUDE CONTROLS -->
+    <section class="mapbox" id="mapWrap">
+      <!-- Hegemonic SVG Map injected here -->
+
+      <div class="map-QuickBar">
+        <div class="coords" id="vectorCoordSummary">Start: (+0.00&upsilon;, +0.00&psi;) &rarr; Tip: (+1.00&upsilon;, +1.00&psi;)</div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" id="makeStationaryBtn">Set Velocity = 0</button>
+          <button type="button" class="btn" id="flipVectorBtn">Reverse &harr;</button>
+          <button type="button" class="btn" id="resetPercBtn">Reset Weights</button>
+        </div>
+      </div>
+
+      <!-- PATH POSITION SCRUBBER (t in 0..1) -->
+      <div class="scrubber-box">
+        <div class="scrubber-head">
+          <span>Position Along Trajectory Path (t)</span>
+          <span id="scrubberLabel" style="color:var(--focus)">t = 100%</span>
+        </div>
+        <input type="range" id="pathScrubber" class="scrubber-slider" min="0" max="100" step="1" value="100">
+        <div class="scrubber-ticks">
+          <span>0% Start</span>
+          <span>50% Mid-Path (0.5 Nested Ring)</span>
+          <span>100% Tip (Destination)</span>
+        </div>
+      </div>
+
+      <!-- TEMPORAL Z-AXIS & 4 PERCEPTUAL GOAL-ANTIGOAL MAGNITUDE SLIDERS -->
+      <div class="controls-grid">
+        <div class="ctrl-card full">
+          <div class="ctrl-head">
+            <span>Temporal Z-Axis Scale (0.5 Nested Points vs. 1.0 Context Anchors)</span>
+            <span id="zAxisVal" style="color:var(--focus)">Balanced (0.50)</span>
+          </div>
+          <div class="ctrl-sub">
+            Left = Short-Term 0.5 Nested Goals/Anti-Goals dominate &middot; Right = Long-Term 1.0 Anchors dominate
+          </div>
+          <input type="range" id="zAxisSlider" class="ctrl-slider" min="0" max="100" step="1" value="50">
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-head" style="color:#b81f1f">
+            <span>Perc. Greater Evil (+0.5, +0.5) [Anti-Goal]</span>
+            <span id="magVal_pge">1.00x</span>
+          </div>
+          <div class="ctrl-sub">Smaller Greater Anti-Goal nested inside the Greater Good solution context</div>
+          <input type="range" id="magSlider_pge" class="ctrl-slider" min="0" max="200" step="5" value="100" style="accent-color:#b81f1f">
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-head" style="color:#15708c">
+            <span>Perc. Lesser Good (&minus;0.5, +0.5) [Goal]</span>
+            <span id="magVal_plg">1.00x</span>
+          </div>
+          <div class="ctrl-sub">Smaller Lesser Goal nested inside the Lesser Evil problem context</div>
+          <input type="range" id="magSlider_plg" class="ctrl-slider" min="0" max="200" step="5" value="100" style="accent-color:#15708c">
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-head" style="color:#9c3a20">
+            <span>Perc. Lesser Evil (+0.5, &minus;0.5) [Anti-Goal]</span>
+            <span id="magVal_ple">1.00x</span>
+          </div>
+          <div class="ctrl-sub">Smaller Lesser Anti-Goal nested inside the Lesser Good solution context</div>
+          <input type="range" id="magSlider_ple" class="ctrl-slider" min="0" max="200" step="5" value="100" style="accent-color:#9c3a20">
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-head" style="color:#0d6b2f">
+            <span>Perc. Greater Good (&minus;0.5, &minus;0.5) [Goal]</span>
+            <span id="magVal_pgg">1.00x</span>
+          </div>
+          <div class="ctrl-sub">Smaller Greater Goal nested inside the Greater Evil problem context</div>
+          <input type="range" id="magSlider_pgg" class="ctrl-slider" min="0" max="200" step="5" value="100" style="accent-color:#0d6b2f">
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: PATH DYNAMICS, EXPERIENCED EMOTION & SPECTRUM -->
+    <aside class="tray">
+
+      <div class="panel-box">
+        <div class="panel-title">
+          <span>Dynamics Along the Path (Click Stage to Inspect)</span>
+          <span id="velocityBadge" style="color:var(--focus)">|v| = 1.41</span>
+        </div>
+
+        <!-- 3-Stage Path Progression -->
+        <div class="path-stages" id="pathStagesWrap">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="panel-title" style="margin-bottom:6px;">
+          <span id="activeStageHeader">Experienced Emotion at Path Point</span>
+          <span id="effectivePullSummary"></span>
+        </div>
+
+        <div id="emotionReadout">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="panel-title" style="margin-top:10px; margin-bottom:5px;">
+          <span>Goal &amp; Anti-Goal Proximity Pull at P(t)</span>
+          <span>Dist &amp; Effective Pull</span>
+        </div>
+        <div id="distanceTableWrap">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">
+          <span>Emotional Spectrum (Click to Load Trajectory)</span>
+          <span id="spectrumCount"></span>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Filter emotions (e.g. Hope, Fear, Dread, Joy, Relief, Courage, Anxiety)...">
+        <div class="items-list" id="itemsList">
+          <!-- Populated from paper's emotional spectrum -->
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  const S = 400; // SVG viewBox 400x400
+
+  // ============================================================================
+  // EVERY POINT IS A GOAL OR ANTI-GOAL:
+  // - Outer ±1.0 anchors = Larger Context Goals (Left) and Anti-Goals (Right)
+  // - Inner ±0.5 perceptual points = Smaller Goals and Anti-Goals nested inside
+  //   the opposite context:
+  //     * Perc. Greater Good (-0.5,-0.5) IS a Greater Goal (kind: 'goal', tier: 'greater') inside Greater Evil (-1,-1)
+  //     * Perc. Lesser Good  (-0.5,+0.5) IS a Lesser Goal  (kind: 'goal', tier: 'lesser')  inside Lesser Evil (-1,+1)
+  //     * Perc. Greater Evil (+0.5,+0.5) IS a Greater Anti-Goal (kind: 'antigoal', tier: 'greater') inside Greater Good (+1,+1)
+  //     * Perc. Lesser Evil  (+0.5,-0.5) IS a Lesser Anti-Goal  (kind: 'antigoal', tier: 'lesser')  inside Lesser Good (+1,-1)
+  // ============================================================================
+  const POINTS = [
+    { key: 'gg',  label: 'Greater Good',       sub: 'Greater Goal',       modal: 'can be',   role: 'Greater Goal',              kind: 'goal',     tier: 'greater', horizon: 'long',   v:  1,   psi:  1,   color: '#0d6b2f', draw: 'anchor' },
+    { key: 'lg',  label: 'Lesser Good',        sub: 'Lesser Goal',        modal: 'may be',   role: 'Lesser Goal',               kind: 'goal',     tier: 'lesser',  horizon: 'long',   v:  1,   psi: -1,   color: '#15708c', draw: 'anchor' },
+    { key: 'le',  label: 'Lesser Evil',        sub: 'Lesser Anti-Goal',   modal: "can't be", role: 'Lesser Anti-Goal',          kind: 'antigoal', tier: 'lesser',  horizon: 'long',   v: -1,   psi:  1,   color: '#9c3a20', draw: 'anchor' },
+    { key: 'ge',  label: 'Greater Evil',       sub: 'Greater Anti-Goal',  modal: "won't be", role: 'Greater Anti-Goal',         kind: 'antigoal', tier: 'greater', horizon: 'long',   v: -1,   psi: -1,   color: '#b81f1f', draw: 'anchor' },
+
+    { key: 'gp',  label: 'Good Preference',    role: 'Preference Goal',                      kind: 'goal',     tier: 'pref',    horizon: 'long',   v:  1,   psi:  0,   color: '#4a8a6e', draw: 'minor' },
+    { key: 'bp',  label: 'Bad Preference',     role: 'Preference Anti-Goal',                  kind: 'antigoal', tier: 'pref',    horizon: 'long',   v: -1,   psi:  0,   color: '#8a5a4a', draw: 'minor' },
+    { key: 'cf',  label: 'Confusion',          role: 'Zero / Origin (No Vector)',            kind: 'origin',   tier: 'origin',  horizon: 'origin', v:  0,   psi:  0,   color: '#46505e', draw: 'centre' },
+
+    // The 4 Perceptual Points = Nested Goals & Anti-Goals
+    { key: 'pge', label: 'Perc. Greater Evil', inverts: 'ge', role: 'Nested Greater Anti-Goal', kind: 'antigoal', tier: 'greater', horizon: 'short', v:  0.5, psi:  0.5, color: '#b81f1f', draw: 'ring', parentKey: 'gg' },
+    { key: 'plg', label: 'Perc. Lesser Good',  inverts: 'lg', role: 'Nested Lesser Goal',        kind: 'goal',     tier: 'lesser',  horizon: 'short', v: -0.5, psi:  0.5, color: '#15708c', draw: 'ring', parentKey: 'le' },
+    { key: 'ple', label: 'Perc. Lesser Evil',  inverts: 'le', role: 'Nested Lesser Anti-Goal',  kind: 'antigoal', tier: 'lesser',  horizon: 'short', v:  0.5, psi: -0.5, color: '#9c3a20', draw: 'ring', parentKey: 'lg' },
+    { key: 'pgg', label: 'Perc. Greater Good', inverts: 'gg', role: 'Nested Greater Goal',       kind: 'goal',     tier: 'greater', horizon: 'short', v: -0.5, psi: -0.5, color: '#0d6b2f', draw: 'ring', parentKey: 'ge' },
+
+    // The 4 Hard Boundary Anchors at (±2, ±2) = Infinite Good Goals (Left) and Infinite Bad Anti-Goals (Right)
+    // draw: 'none' ensures clean map with ZERO visual clutter added!
+    { key: 'ghg', label: 'Greater Hard Goal',     sub: 'Infinite Greater Goal',     role: 'Hard Greater Goal',     kind: 'goal',     tier: 'hard-greater', horizon: 'hard', v:  2, psi:  2, color: '#0d6b2f', draw: 'none' },
+    { key: 'lhg', label: 'Lesser Hard Goal',      sub: 'Infinite Lesser Goal',      role: 'Hard Lesser Goal',      kind: 'goal',     tier: 'hard-lesser',  horizon: 'hard', v:  2, psi: -2, color: '#15708c', draw: 'none' },
+    { key: 'lha', label: 'Lesser Hard Anti-Goal', sub: 'Infinite Lesser Anti-Goal', role: 'Hard Lesser Anti-Goal', kind: 'antigoal', tier: 'hard-lesser',  horizon: 'hard', v: -2, psi:  2, color: '#9c3a20', draw: 'none' },
+    { key: 'gha', label: 'Greater Hard Anti-Goal',sub: 'Infinite Greater Anti-Goal',role: 'Hard Greater Anti-Goal',kind: 'antigoal', tier: 'hard-greater', horizon: 'hard', v: -2, psi: -2, color: '#b81f1f', draw: 'none' },
+  ];
+
+  const toPx   = (v, psi) => [ (2 - v) * S / 4, (2 - psi) * S / 4 ];
+  const toVPsi = (x, y)   => [ 2 - x * 4 / S, 2 - y * 4 / S ];
+  const clamp  = n => Math.max(-2, Math.min(2, n));
+  const dist   = (v1, p1, v2, p2) => Math.hypot(v1 - v2, p1 - p2);
+
+  // Perceptual Magnitudes (0.0 to 2.0) & Temporal Z-Axis (0 = Short-Term 0.5, 0.5 = Balanced, 1.0 = Long-Term 1.0)
+  const percMag = { pge: 1.0, plg: 1.0, ple: 1.0, pgg: 1.0 };
+  let zHorizon = 0.50;
+  let pathT = 1.00;
+
+  // Complete Alisru Emotional Spectrum
+  const SPECTRUM = [
+    {
+      id: 'hope',
+      name: 'Hope',
+      tag: 'Moving Toward a Goal',
+      color: '#16a34a',
+      def: 'Perceived movement toward a desirable state (Goal).',
+      notes: 'Triggered whenever your trajectory approaches a Goal—whether a Long-Term Solution Goal (+1,±1) OR a smaller Perceptual Goal (−0.5,±0.5) inside a Problem context.',
+      preset: { v0: 0.0, psi0: 0.0, v1: 0.9, psi1: 0.9, t: 0.80 }
+    },
+    {
+      id: 'excitement',
+      name: 'Excitement',
+      tag: 'High-Velocity Goal Approach',
+      color: '#15803d',
+      def: 'Expectation of achieved ideal, associated with increasing trajectory velocity toward desired state.',
+      notes: 'Rapid convergence onto a Greater Goal—either actual Greater Good (+1,+1) or approaching Perc. Greater Good (−0.5,−0.5).',
+      preset: { v0: 0.0, psi0: 0.0, v1: 1.1, psi1: 1.1, t: 0.90 }
+    },
+    {
+      id: 'anticipation',
+      name: 'Anticipation',
+      tag: 'Predictive Goal Arrival Loading',
+      color: '#0d9488',
+      def: 'Predictive emotional loading toward expected future-state arrival.',
+      notes: 'Closing in on a target Goal (actual or perceptual) just before convergence.',
+      preset: { v0: 0.4, psi0: 0.4, v1: 0.95, psi1: 0.95, t: 0.85 }
+    },
+    {
+      id: 'motivation',
+      name: 'Motivation',
+      tag: 'Energy Mobilization Toward Goal',
+      color: '#16a34a',
+      def: 'Energy mobilization toward desired state transition (from perceived distance from ideal, risk of anti-ideal, and confidence in efficacy).',
+      notes: 'Initial mobilization pushing away from Anti-Goal risk toward a Goal.',
+      preset: { v0: -0.1, psi0: -0.1, v1: 0.9, psi1: 0.9, t: 0.25 }
+    },
+    {
+      id: 'joy',
+      name: 'Joy',
+      tag: 'Goal Convergence (Occupying Goal)',
+      color: '#15803d',
+      def: 'Temporary state convergence with a desired Ideal / Goal.',
+      notes: 'Experienced when arriving at / occupying a Greater Goal—either actual Greater Good (+1,+1) or the smaller Perc. Greater Good (−0.5,−0.5) within a Problem.',
+      preset: { v0: 1.0, psi0: 1.0, v1: 1.0, psi1: 1.0, t: 1.0 }
+    },
+    {
+      id: 'satisfaction',
+      name: 'Satisfaction',
+      tag: 'Confirmed Goal Convergence',
+      color: '#0d9488',
+      def: 'Confirmation of successful state convergence.',
+      notes: 'Completing a trajectory into a Goal (Greater Good, Good Preference, or a Perceptual Goal).',
+      preset: { v0: 0.55, psi0: 0.55, v1: 1.0, psi1: 1.0, t: 1.0 }
+    },
+    {
+      id: 'pride',
+      name: 'Pride',
+      tag: 'Self-State Aligned with Goal',
+      color: '#16a34a',
+      def: 'Perceived successful alignment between self-state and ideal-state.',
+      notes: 'High-will alignment at Greater Good (+1,+1).',
+      preset: { v0: 0.8, psi0: 0.8, v1: 1.05, psi1: 1.05, t: 1.0 }
+    },
+    {
+      id: 'peace',
+      name: 'Peace',
+      tag: 'Lesser Goal Stability + Low Anti-Goal Pressure',
+      color: '#0284c7',
+      def: 'Lack of anti-ideal pressure AND achieved ideal-state stability.',
+      notes: 'Arriving at Lesser Good (+1,−1) (or Perc. Lesser Good (−0.5,+0.5) in the short term) with low anti-goal collision pressure.',
+      preset: { v0: 1.0, psi0: -1.0, v1: 1.0, psi1: -1.0, t: 1.0 }
+    },
+    {
+      id: 'contentment',
+      name: 'Contentment',
+      tag: 'Low-Friction Lesser Goal Occupancy',
+      color: '#0284c7',
+      def: 'Stable low-friction occupancy of acceptable ideal-state.',
+      notes: 'Settling into a Lesser Goal (+1,−1 or −0.5,+0.5) with low friction.',
+      preset: { v0: 0.7, psi0: -0.7, v1: 1.0, psi1: -1.0, t: 1.0 }
+    },
+    {
+      id: 'serenity',
+      name: 'Serenity',
+      tag: 'Enduring Acceptable State Continuity',
+      color: '#0369a1',
+      def: 'Stable confidence in continuity of acceptable state-space.',
+      notes: 'Deep stability beyond Lesser Good (+1.2, −1.2) far from all Anti-Goals.',
+      preset: { v0: 1.15, psi0: -1.15, v1: 1.25, psi1: -1.25, t: 1.0 }
+    },
+    {
+      id: 'relief',
+      name: 'Relief',
+      tag: 'Moving Away from an Anti-Goal',
+      color: '#0284c7',
+      def: 'Reduction in perceived anti-goal probability.',
+      notes: 'Triggered whenever you move AWAY from an Anti-Goal—whether escaping an outer Anti-Goal (−1,±1) OR moving past an inner Perceived Anti-Goal (+0.5,±0.5)!',
+      preset: { v0: 0.5, psi0: 0.5, v1: 1.0, psi1: 1.0, t: 0.75 }
+    },
+    {
+      id: 'courage',
+      name: 'Courage',
+      tag: 'Pursuing Goal Through Anti-Goal Risk',
+      color: '#059669',
+      def: 'Willingness to pursue ideal despite anti-goal risk perception.',
+      notes: 'Occurs when your trajectory aims for a Goal (e.g. Greater Good +1,+1) while passing through the threat field of an Anti-Goal (Perc. Greater Evil +0.5,+0.5).',
+      preset: { v0: 0.0, psi0: 0.0, v1: 1.0, psi1: 1.0, t: 0.38 }
+    },
+    {
+      id: 'hope_fear',
+      name: 'Hope + Fear (Tension / Suspense)',
+      tag: 'Simultaneous Goal + Anti-Goal Pull',
+      color: '#0d9488',
+      def: 'Coexists when ideal convergence appears possible while anti-goal risk remains high (tension, suspense, emotional volatility).',
+      notes: 'Occurs whenever a Goal and an Anti-Goal are both pulling strongly at once—e.g. approaching a nested 0.5 point inside the opposite quadrant, or moving along the midline.',
+      preset: { v0: 0.0, psi0: -0.1, v1: 0.0, psi1: 1.0, t: 0.70 }
+    },
+    {
+      id: 'anxiety',
+      name: 'Anxiety',
+      tag: 'Anti-Goal Fear + Ideal Distrust',
+      color: '#d97706',
+      def: 'Uncertainty regarding trajectory toward anti-goal AND/OR distrust in the ideal itself (fear ideal is unreachable, false, or causes hidden anti-goals).',
+      notes: 'Triggered when a Goal and Anti-Goal conflict in close proximity: e.g. approaching Perc. Greater Evil (+0.5,+0.5) inside the Good quadrant, or chasing Perc. Lesser/Greater Good (−0.5,±0.5) inside a Problem quadrant.',
+      preset: { v0: 0.0, psi0: 0.0, v1: 0.5, psi1: 0.5, t: 0.65 }
+    },
+    {
+      id: 'fear',
+      name: 'Fear',
+      tag: 'Moving Toward an Anti-Goal',
+      color: '#dc2626',
+      def: 'Perceived movement toward an anti-goal.',
+      notes: 'Triggered whenever your trajectory moves toward ANY Anti-Goal—including Lesser/Greater Evil (−1,±1) AND the nested Anti-Goals Perc. Greater Evil (+0.5,+0.5) or Perc. Lesser Evil (+0.5,−0.5)!',
+      preset: { v0: -0.2, psi0: 0.0, v1: 0.5, psi1: 0.5, t: 0.85 }
+    },
+    {
+      id: 'dread',
+      name: 'Dread',
+      tag: 'High-Confidence Greater Anti-Goal Lock',
+      color: '#991b1b',
+      def: 'Increasing confidence in anti-goal convergence.',
+      notes: 'Converging directly onto a Greater Anti-Goal: either actual Greater Evil (−1,−1) (after passing Perc. Greater Good) OR locking directly onto Perc. Greater Evil (+0.5,+0.5).',
+      preset: { v0: -0.5, psi0: -0.5, v1: -1.0, psi1: -1.0, t: 0.85 }
+    },
+    {
+      id: 'panic',
+      name: 'Panic',
+      tag: 'Imminent Anti-Goal Collision',
+      color: '#b91c1c',
+      def: 'Perceived imminent collision with severe anti-goal.',
+      notes: 'High-velocity or close-impact collision with a Greater or Lesser Anti-Goal.',
+      preset: { v0: 0.0, psi0: 0.2, v1: -1.2, psi1: 1.1, t: 0.92 }
+    },
+    {
+      id: 'anger',
+      name: 'Anger',
+      tag: 'Obstructed Goal / Deflected to Anti-Goal',
+      color: '#dc2626',
+      def: 'Perceived obstruction, harmful deviation, or hostile interference relative to ideal trajectory.',
+      notes: 'Moving away from a Goal while colliding with an active Anti-Goal (Lesser Evil −1,+1 or Perc. Greater Evil +0.5,+0.5).',
+      preset: { v0: -0.5, psi0: 0.5, v1: -1.0, psi1: 1.0, t: 0.85 }
+    },
+    {
+      id: 'frustration',
+      name: 'Frustration',
+      tag: 'Blocked Goal Trajectory',
+      color: '#ea580c',
+      def: 'Repeated failed movement toward ideal-state.',
+      notes: 'Trying to approach a Goal while being held back or repelled by a local Anti-Goal.',
+      preset: { v0: 0.1, psi0: 0.1, v1: 0.48, psi1: 0.48, t: 0.90 }
+    },
+    {
+      id: 'resentment',
+      name: 'Resentment',
+      tag: 'Unresolved Obstruction & Asymmetry',
+      color: '#b91c1c',
+      def: 'Perceived unresolved obstruction, unfair divergence, or accumulated asymmetry.',
+      notes: 'Pushed away from a Goal into Bad Preference (−1,0) or Lesser Evil (−1,+1).',
+      preset: { v0: -0.2, psi0: 0.2, v1: -1.0, psi1: 0.1, t: 0.90 }
+    },
+    {
+      id: 'bitterness',
+      name: 'Bitterness',
+      tag: 'Stabilized Identity Resentment',
+      color: '#991b1b',
+      def: 'Stabilized resentment integrated into identity-state.',
+      notes: 'Stationary lock at Bad Preference (−1, 0).',
+      preset: { v0: -1.0, psi0: 0.0, v1: -1.0, psi1: 0.0, t: 1.0 }
+    },
+    {
+      id: 'hatred',
+      name: 'Hatred',
+      tag: 'Anti-State Suppression / Destruction Drive',
+      color: '#7f1d1d',
+      def: 'Persistent desire for destruction, suppression, or removal of perceived anti-state source.',
+      notes: 'High-energy drive deep into the outer Reductive Anti-Goal corner (−1.6, +1.2).',
+      preset: { v0: -0.8, psi0: 0.6, v1: -1.65, psi1: 1.3, t: 0.95 }
+    },
+    {
+      id: 'disgust',
+      name: 'Disgust',
+      tag: 'Repulsion Away from Anti-Goal',
+      color: '#9c3a20',
+      def: 'Repulsion response toward perceived contaminating, destabilizing, or corrupting states.',
+      notes: 'Sharp recoil vector pulling away from an Anti-Goal (Bad Preference −1,0 or Lesser Evil −1,+1).',
+      preset: { v0: -1.0, psi0: 0.0, v1: -0.3, psi1: 0.1, t: 0.80 }
+    },
+    {
+      id: 'grief',
+      name: 'Grief',
+      tag: 'Loss of Expected Goal Continuity',
+      color: '#b91c1c',
+      def: 'Loss of expected future-state continuity.',
+      notes: 'Strong divergence away from a Goal (either leaving Greater/Lesser Good OR moving past a Perceptual Goal into Greater Evil) where desired continuity collapses.',
+      preset: { v0: -0.5, psi0: -0.5, v1: -1.0, psi1: -1.0, t: 0.65 }
+    },
+    {
+      id: 'depression',
+      name: 'Depression',
+      tag: 'Anti-Goal Occupancy & Lack of Ideal',
+      color: '#7f1d1d',
+      def: 'Lack of ideal and/or perceived achievement of anti-ideal (collapse of motivational energy, agency, and possibility-space perception).',
+      notes: 'Occupying a Greater Anti-Goal: either actual Greater Evil (−1,−1) OR stopping dead on Perceived Greater Evil (+0.5,+0.5).',
+      preset: { v0: -1.0, psi0: -1.0, v1: -1.0, psi1: -1.0, t: 1.0 }
+    },
+    {
+      id: 'despair',
+      name: 'Despair',
+      tag: 'Collapse of Reachable Goals',
+      color: '#7f1d1d',
+      def: 'Collapse of reachable desirable future states.',
+      notes: 'Sinking into or beyond a Greater Anti-Goal as all Goals recede.',
+      preset: { v0: -0.8, psi0: -0.8, v1: -1.5, psi1: -1.5, t: 0.95 }
+    },
+    {
+      id: 'boredom',
+      name: 'Boredom',
+      tag: 'Low Goal Pursuit + Low Anti-Goal Pressure',
+      color: '#64748b',
+      def: 'Lack of meaningful ideal pursuit AND lack of anti-ideal pressure (low trajectory stimulation).',
+      notes: 'In the bottom-center (0υ, −1.3ψ) where neither Goals nor Anti-Goals exert significant pull.',
+      preset: { v0: 0.0, psi0: -1.25, v1: 0.0, psi1: -1.25, t: 1.0 }
+    },
+    {
+      id: 'apathy',
+      name: 'Apathy',
+      tag: 'Collapsed Trajectory Efficacy',
+      color: '#475569',
+      def: 'Collapse of perceived meaningful trajectory efficacy.',
+      notes: 'Passive drift downward where movement toward any Goal feels futile.',
+      preset: { v0: -0.2, psi0: -0.6, v1: -0.45, psi1: -1.45, t: 0.90 }
+    },
+    {
+      id: 'confusion',
+      name: 'Confusion',
+      tag: 'Relational Mapping Failure (0, 0)',
+      color: '#46505e',
+      def: 'Inability to construct stable relational mapping.',
+      notes: 'At the central origin (0υ, 0ψ), equidistant from all Goals and Anti-Goals.',
+      preset: { v0: 0.0, psi0: 0.0, v1: 0.0, psi1: 0.0, t: 1.0 }
+    },
+    {
+      id: 'shock',
+      name: 'Shock',
+      tag: 'Sudden Trajectory Interruption',
+      color: '#ca8a04',
+      def: 'Sudden perceived interruption of expected trajectory (abrupt anti-ideal collision or sudden loss of movement toward ideal).',
+      notes: 'Abrupt snap back to Confusion (0,0) or sudden collision with a nested Anti-Goal.',
+      preset: { v0: 0.8, psi0: 0.8, v1: 0.0, psi1: 0.0, t: 0.95 }
+    },
+    {
+      id: 'nostalgia',
+      name: 'Nostalgia / Bittersweetness',
+      tag: 'Goal Gratitude + Divergence Grief',
+      color: '#0284c7',
+      def: 'Longing for previously occupied desirable state-time + grief over irreversible divergence (Bittersweetness = grief + gratitude/joy).',
+      notes: 'Diverging from a Goal or crossing Perc. Lesser Evil (+0.5,−0.5) inside the Lesser Good quadrant.',
+      preset: { v0: 0.0, psi0: 0.0, v1: 1.0, psi1: -1.0, t: 0.50 }
+    },
+    {
+      id: 'regret',
+      name: 'Regret / Guilt / Shame',
+      tag: 'Diverging from Goal Toward Anti-Goal',
+      color: '#b45309',
+      def: 'Regret: avoidable divergence from preferred trajectory. Guilt: self-caused divergence. Shame: internal mismatch between self-state and ideal-state.',
+      notes: 'Moving away from a Goal (actual or perceptual) while approaching an Anti-Goal.',
+      preset: { v0: -0.5, psi0: 0.5, v1: -1.0, psi1: 1.0, t: 0.65 }
+    },
+    {
+      id: 'love_trust',
+      name: 'Love & Trust (Belonging)',
+      tag: 'Shared Cooperative Continuity (+1, 0)',
+      color: '#059669',
+      def: 'Love: valuation of shared, preserved state continuity (preserving ideal convergence while resisting anti-ideal divergence). Trust: expectation of stable cooperative trajectory.',
+      notes: 'Converging on or occupying Good Preference (+1,0).',
+      preset: { v0: 0.6, psi0: 0.0, v1: 1.0, psi1: 0.0, t: 1.0 }
+    }
+  ];
+
+  // Start with (0,0) -> (-1,-1) at t = 47% so the user can immediately verify their exact screenshot!
+  let vec = {
+    v0: 0.0,
+    psi0: 0.0,
+    v1: -1.0,
+    psi1: -1.0
+  };
+  pathT = 0.47;
+
+  let activeEmotionId = null;
+  let searchQuery = '';
+
+  // DOM Elements
+  const mapWrap = document.getElementById('mapWrap');
+  const pathStagesWrap = document.getElementById('pathStagesWrap');
+  const activeStageHeader = document.getElementById('activeStageHeader');
+  const effectivePullSummary = document.getElementById('effectivePullSummary');
+  const emotionReadout = document.getElementById('emotionReadout');
+  const distanceTableWrap = document.getElementById('distanceTableWrap');
+  const velocityBadge = document.getElementById('velocityBadge');
+  const vectorCoordSummary = document.getElementById('vectorCoordSummary');
+  const itemsList = document.getElementById('itemsList');
+  const searchInput = document.getElementById('searchInput');
+  const spectrumCount = document.getElementById('spectrumCount');
+  const pathScrubber = document.getElementById('pathScrubber');
+  const scrubberLabel = document.getElementById('scrubberLabel');
+  const zAxisSlider = document.getElementById('zAxisSlider');
+  const zAxisVal = document.getElementById('zAxisVal');
+
+  pathScrubber.value = Math.round(pathT * 100);
+
+  /* ---- Build Clean Hegemony SVG Map (Exact mockup-answering.html base) ---- */
+  function svgEl(name, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [k, val] of Object.entries(attrs || {})) el.setAttribute(k, val);
+    return el;
+  }
+
+  function mapTxt(host, x, y, str, o) {
+    const t = svgEl('text', { x, y, fill: o.fill, 'font-size': o.size,
+                              'text-anchor': o.anchor || 'middle' });
+    if (o.bold) t.setAttribute('font-weight', 'bold');
+    if (o.opacity) t.setAttribute('fill-opacity', o.opacity);
+    if (o.halo !== false) {
+      t.setAttribute('stroke', '#ffffff');
+      t.setAttribute('stroke-width', o.halo || 2.2);
+      t.setAttribute('paint-order', 'stroke');
+    }
+    t.textContent = str;
+    host.appendChild(t);
+    return t;
+  }
+
+  function buildMap() {
+    const svg = svgEl('svg', { class: 'map', viewBox: `0 0 ${S} ${S}`, role: 'application' });
+
+    const HANDLE = 1.4;
+    const P = (u, will) => toPx(u, will).join(' ');
+    const CURVE      = `C ${P(-HANDLE, 0)}, ${P(HANDLE, 0)}, ${P(0, -2)}`;
+    const GOOD_FIELD = `M 0 0 L ${P(0, 2)} ${CURVE} L 0 ${S} Z`;
+    const BAD_FIELD  = `M ${S} 0 L ${P(0, 2)} ${CURVE} L ${S} ${S} Z`;
+    const SPLIT      = `M ${P(0, 2)} ${CURVE}`;
+
+    const defs = svgEl('defs', {});
+    const grad = (id, stops) => {
+      const g = svgEl('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 0, y2: S });
+      for (const [offset, color, opacity] of stops)
+        g.appendChild(svgEl('stop', { offset, 'stop-color': color, 'stop-opacity': opacity }));
+      defs.appendChild(g);
+    };
+    grad('goodField', [['0%',  '#1faf52', 0.95], ['30%', '#1faf52', 0.78],
+                       ['60%', '#22b355', 0.56], ['85%', '#26b95c', 0.40],
+                       ['100%','#2cc063', 0.32]]);
+    grad('badField',  [['0%',  '#d93b34', 0.32], ['15%', '#d93b34', 0.40],
+                       ['40%', '#d63029', 0.56], ['70%', '#d62a23', 0.78],
+                       ['100%','#d4231c', 0.95]]);
+    svg.appendChild(defs);
+
+    svg.appendChild(svgEl('rect', { x: 0, y: 0, width: S, height: S, fill: '#ffffff' }));
+    svg.appendChild(svgEl('path', { d: GOOD_FIELD, fill: 'url(#goodField)' }));
+    svg.appendChild(svgEl('path', { d: BAD_FIELD,  fill: 'url(#badField)'  }));
+
+    svg.appendChild(svgEl('path', { d: SPLIT, fill: 'none', stroke: '#6b7280',
+      'stroke-opacity': 0.20, 'stroke-width': 11, 'stroke-linecap': 'round' }));
+    svg.appendChild(svgEl('path', { d: SPLIT, fill: 'none', stroke: '#4b5563',
+      'stroke-opacity': 0.45, 'stroke-width': 1.2 }));
+
+    for (let i = -2; i <= 2; i += 0.5) {
+      const [gx] = toPx(i, 0), [, gy] = toPx(0, i);
+      const major = Number.isInteger(i);
+      svg.appendChild(svgEl('line', { x1: gx, y1: 0, x2: gx, y2: S,
+        stroke: '#16202b', 'stroke-opacity': major ? 0.16 : 0.07, 'stroke-width': 1 }));
+      svg.appendChild(svgEl('line', { x1: 0, y1: gy, x2: S, y2: gy,
+        stroke: '#16202b', 'stroke-opacity': major ? 0.16 : 0.07, 'stroke-width': 1 }));
+    }
+
+    const [cx, cy] = toPx(0, 0);
+    svg.appendChild(svgEl('line', { x1: 0, y1: cy, x2: S, y2: cy,
+      stroke: '#16202b', 'stroke-opacity': 0.42, 'stroke-width': 1.2 }));
+    svg.appendChild(svgEl('line', { x1: cx, y1: 0, x2: cx, y2: S,
+      stroke: '#16202b', 'stroke-opacity': 0.42, 'stroke-width': 1.2 }));
+
+    const ringCircles = {};
+
+    for (const p of POINTS) {
+      if (p.draw === 'none') continue;
+      const [px, py] = toPx(p.v, p.psi);
+
+      if (p.draw === 'centre') {
+        svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 15, fill: '#ffffff',
+          stroke: '#46505e', 'stroke-opacity': 0.6, 'stroke-width': 1.2 }));
+        mapTxt(svg, px, py - 1, 'No-one', { size: 7.5, fill: '#16202b', bold: true });
+        mapTxt(svg, px, py + 8, p.label, { size: 7, fill: '#46505e' });
+        continue;
+      }
+
+      if (p.draw === 'ring') {
+        const c = svgEl('circle', { cx: px, cy: py, r: 5.5, fill: '#ffffff',
+          'fill-opacity': 0.5, stroke: p.color, 'stroke-opacity': 0.85,
+          'stroke-width': 1.3, 'stroke-dasharray': '2 2' });
+        svg.appendChild(c);
+        ringCircles[p.key] = c;
+        mapTxt(svg, px, py + 15, p.label, { size: 7, fill: p.color, halo: 2 });
+        continue;
+      }
+
+      const big = p.draw === 'anchor';
+      let r = big ? 9 : 7.5;
+      let strokeWidth = big ? 1.8 : 1.6;
+      let labelSize = big ? 9.5 : 8.5;
+
+      if (p.key === 'gg' || p.key === 'le' || p.key === 'ge') {
+        r *= 1.05;
+        strokeWidth *= 1.05;
+        labelSize *= 1.05;
+      } else if (p.key === 'lg') {
+        r *= 0.95;
+        strokeWidth *= 0.95;
+        labelSize *= 0.95;
+      }
+
+      svg.appendChild(svgEl('circle', { cx: px, cy: py, r,
+        fill: p.color, 'fill-opacity': big ? 0.30 : 0.28,
+        stroke: p.color, 'stroke-width': strokeWidth }));
+      mapTxt(svg, px, py - (big ? 15 : 12), p.label,
+        { size: labelSize, fill: p.color, bold: true, halo: 2.6 });
+      const sub = big ? p.sub : `(${p.v > 0 ? '+' + p.v : p.v}υ, 0ψ)`;
+      mapTxt(svg, px, py + (big ? 21 : 18), sub,
+        { size: 7, fill: '#4b5563', opacity: 0.50, halo: 2.2 });
+
+      if (p.modal) {
+        mapTxt(svg, px, py + 31, `'${p.modal}'`,
+          { size: 7.5, fill: p.color, bold: true, opacity: 0.65, halo: 2.2 });
+      }
+    }
+
+    const axisTxt = (x, y, t, anchor, col, op) => {
+      const el = svgEl('text', { x, y, fill: col || '#374151',
+                                 'font-size': 9, 'text-anchor': anchor,
+                                 'letter-spacing': '.08em', 'font-weight': 'bold',
+                                 stroke: '#ffffff', 'stroke-width': 2.6, 'paint-order': 'stroke' });
+      if (op) el.setAttribute('opacity', op);
+      else if (!col) el.setAttribute('fill-opacity', '0.75');
+      else el.setAttribute('fill-opacity', '0.60');
+      el.textContent = t; svg.appendChild(el);
+    };
+
+    axisTxt(10,     22,    'PRODUCTIVE',   'start', '#0d6b2f', '0.50');
+    axisTxt(10,     34,    "'will be'",    'start', '#0d6b2f', '0.65');
+
+    axisTxt(S - 10, 22,    'REDUCTIVE',    'end',   '#9c3a20', '0.50');
+    axisTxt(S - 10, 34,    "'is not'",     'end',   '#9c3a20', '0.65');
+
+    axisTxt(10,     S - 24,"'is like'",    'start', '#15708c', '0.65');
+    axisTxt(10,     S - 12,'CONSTRUCTIVE', 'start', '#15708c', '0.50');
+
+    axisTxt(S - 10, S - 24,"'was like'",   'end',   '#b81f1f', '0.65');
+    axisTxt(S - 10, S - 12,'REGRESSIVE',   'end',   '#b81f1f', '0.50');
+
+    axisTxt(8,      cy - 7, 'GOOD  +2υ',        'start');
+    axisTxt(S - 8,  cy - 7, '-2υ  BAD',         'end');
+    axisTxt(cx + 7, 14,     'ACTIVE  +2ψ',       'start');
+    axisTxt(cx + 7, S - 6,  '-2ψ  COUNTERACTIVE','start');
+    axisTxt(cx + 7, 103,    '+1ψ',              'start', '#4b5563');
+    axisTxt(cx + 7, 303,    '-1ψ',              'start', '#4b5563');
+
+    const layer = svgEl('g', { class: 'tokens' });
+    svg.appendChild(layer);
+    return { svg, layer, ringCircles };
+  }
+
+  const { svg, layer, ringCircles } = buildMap();
+  mapWrap.insertBefore(svg, mapWrap.firstChild);
+
+  // ============================================================================
+  // UNIVERSAL NESTED GOAL / ANTI-GOAL FIELD ENGINE
+  // Every point (both ±1.0 and ±0.5) acts according to its Goal ('goal') or
+  // Anti-Goal ('antigoal') kind, weighted by its local proximity field and
+  // the directional approach cosine leading into P(t).
+  // ============================================================================
+  function evaluateAtPathT(v0, psi0, v1, psi1, t) {
+    const totalDv = v1 - v0;
+    const totalDpsi = psi1 - psi0;
+    const totalMag = Math.hypot(totalDv, totalDpsi);
+    const isStationary = totalMag < 0.05;
+
+    // Unit tangent direction of the trajectory
+    const ux = isStationary ? 0 : totalDv / totalMag;
+    const uy = isStationary ? 0 : totalDpsi / totalMag;
+
+    // Current position P(t) along the trajectory
+    const vt = v0 + totalDv * t;
+    const psit = psi0 + totalDpsi * t;
+
+    // Z-Axis Temporal weights (Short-Term 0.5 vs Long-Term 1.0)
+    const shortZ = 1.65 - 1.30 * zHorizon; // 1.0 at z=0.5
+    const longZ  = 0.35 + 1.30 * zHorizon; // 1.0 at z=0.5
+
+    const pointMetrics = {};
+
+    for (const p of POINTS) {
+      const dStart = dist(v0, psi0, p.v, p.psi);
+      const dEnd   = dist(v1, psi1, p.v, p.psi);
+      const dCur   = dist(vt, psit, p.v, p.psi);
+
+      // Base weight of this point
+      let weight = 1.0;
+      if (p.horizon === 'short') {
+        weight = shortZ * (percMag[p.key] != null ? percMag[p.key] : 1.0);
+      } else if (p.horizon === 'long') {
+        weight = longZ;
+      } else if (p.horizon === 'hard') {
+        weight = 1.35; // Asymptotic boundary pull
+      }
+
+      // Characteristic field radius:
+      // smaller for nested 0.5 points (0.32), medium for ±1.0 context anchors (0.55), large for ±2.0 boundary asymptotes (1.25)
+      const rField = p.horizon === 'short' ? 0.32 : (p.horizon === 'hard' ? 1.25 : 0.55);
+      const proxFactor = 1 / (1 + Math.pow(dCur / rField, 2));
+
+      // Directional approach cosine at P(t) using backward step [t - eps, t] so that
+      // approaching a point stays +1.0 right up until reaching it (t <= t_closest),
+      // and immediately flips to -1.0 once P(t) passes beyond the point!
+      let approachCos = 0;
+      if (!isStationary) {
+        if (dCur < 0.06 && dStart > dCur) {
+          // Right on top of the point after approaching it!
+          approachCos = 1.0;
+        } else {
+          // Vector from P(t) to point p
+          const toPxV = p.v - vt;
+          const toPyPsi = p.psi - psit;
+          const dNorm = Math.hypot(toPxV, toPyPsi) || 1;
+          approachCos = (ux * toPxV + uy * toPyPsi) / dNorm;
+        }
+      }
+
+      // Effective local pull at P(t):
+      // Positive = moving TOWARD this point (weighted by proximity & magnitude)
+      // Negative = moving AWAY FROM this point
+      const localPull = isStationary ? 0 : approachCos * weight * (0.35 + 1.45 * proxFactor);
+
+      // Occupancy strength (when P(t) is right on the point)
+      const occRadius = p.horizon === 'short' ? 0.28 : (p.horizon === 'hard' ? 0.65 : 0.42);
+      const occupancy = weight * Math.max(0, 1 - dCur / occRadius);
+
+      pointMetrics[p.key] = {
+        point: p,
+        dStart,
+        dEnd,
+        d1: dCur,
+        weight,
+        proxFactor,
+        approachCos,
+        localPull,
+        occupancy
+      };
+    }
+
+    // Separate all Goals (including Hard Goals) and all Anti-Goals (including Hard Anti-Goals)
+    const goalKeys = ['gg', 'lg', 'gp', 'pgg', 'plg', 'ghg', 'lhg'];
+    const antiKeys = ['le', 'ge', 'bp', 'pge', 'ple', 'lha', 'gha'];
+
+    // Find strongest Goal approach, Goal divergence, and Goal occupancy at P(t)
+    let maxGoalToward = 0, bestGoalToward = null;
+    let maxGoalAway   = 0, bestGoalAway   = null;
+    let maxGoalOcc    = 0, bestGoalOcc    = null;
+
+    for (const k of goalKeys) {
+      const m = pointMetrics[k];
+      if (m.localPull > maxGoalToward) { maxGoalToward = m.localPull; bestGoalToward = m; }
+      if (-m.localPull > maxGoalAway)  { maxGoalAway   = -m.localPull; bestGoalAway  = m; }
+      if (m.occupancy > maxGoalOcc)    { maxGoalOcc    = m.occupancy; bestGoalOcc    = m; }
+    }
+
+    // Find strongest Anti-Goal approach, Anti-Goal escape, and Anti-Goal occupancy at P(t)
+    let maxAntiToward = 0, bestAntiToward = null;
+    let maxAntiAway   = 0, bestAntiAway   = null;
+    let maxAntiOcc    = 0, bestAntiOcc    = null;
+
+    for (const k of antiKeys) {
+      const m = pointMetrics[k];
+      if (m.localPull > maxAntiToward) { maxAntiToward = m.localPull; bestAntiToward = m; }
+      if (-m.localPull > maxAntiAway)  { maxAntiAway   = -m.localPull; bestAntiAway  = m; }
+      if (m.occupancy > maxAntiOcc)    { maxAntiOcc    = m.occupancy; bestAntiOcc    = m; }
+    }
+
+    // Also check where the final destination P1 is headed (for Courage: pushing through a short-term Anti-Goal toward a final Goal!)
+    const destIsGoal = (pointMetrics.gg.dEnd < 0.45 && pointMetrics.gg.dEnd < pointMetrics.gg.dStart) ||
+                       (pointMetrics.lg.dEnd < 0.45 && pointMetrics.lg.dEnd < pointMetrics.lg.dStart);
+
+    // Net Ideal vs Net Anti-Ideal Signal at P(t)
+    const netIdealSignal = isStationary ? (maxGoalOcc - maxAntiOcc * 0.5) : (maxGoalToward - maxGoalAway * 0.45 + maxGoalOcc * 0.6);
+    const netAntiSignal  = isStationary ? (maxAntiOcc - maxGoalOcc * 0.5) : (maxAntiToward - maxAntiAway * 0.45 + maxAntiOcc * 0.6);
+
+    const cf = pointMetrics.cf;
+
+    // Score each emotion in SPECTRUM purely from Universal Goal / Anti-Goal mechanics at P(t)
+    const scored = SPECTRUM.map(em => {
+      let score = 0.05;
+
+      // Does this point or trajectory have a strong Goal vs Anti-Goal dominance?
+      const goalDominance = maxGoalToward - maxAntiToward;
+      const antiDominance = maxAntiToward - maxGoalToward;
+
+      if (isStationary || (t >= 0.92 && (maxGoalOcc > 0.65 || maxAntiOcc > 0.65))) {
+        // OCCUPANCY / ARRIVAL AT A GOAL OR ANTI-GOAL (Works for ±2.0, ±1.0, and ±0.5!)
+        if (maxGoalOcc > 0.5 && maxGoalOcc >= maxAntiOcc) {
+          const tier = bestGoalOcc.point.tier;
+          if (em.id === 'joy' && (tier === 'greater' || tier === 'hard-greater')) score += 2.6 * maxGoalOcc;
+          if (em.id === 'satisfaction' && !isStationary) score += 2.4 * maxGoalOcc;
+          if (em.id === 'pride' && (tier === 'greater' || tier === 'hard-greater') && psit > 0.3) score += 2.2 * maxGoalOcc;
+          if (em.id === 'peace' && (tier === 'lesser' || tier === 'hard-lesser')) score += 2.6 * maxGoalOcc;
+          if (em.id === 'contentment' && (tier === 'lesser' || tier === 'hard-lesser')) score += 2.3 * maxGoalOcc;
+          if (em.id === 'love_trust' && tier === 'pref') score += 2.6 * maxGoalOcc;
+        }
+        if (maxAntiOcc > 0.5 && maxAntiOcc > maxGoalOcc) {
+          const tier = bestAntiOcc.point.tier;
+          if (em.id === 'depression' && (tier === 'greater' || tier === 'hard-greater')) score += 2.6 * maxAntiOcc;
+          if (em.id === 'despair' && (tier === 'greater' || tier === 'hard-greater')) score += 2.8 * maxAntiOcc;
+          if (em.id === 'dread' && (tier === 'greater' || tier === 'hard-greater') && !isStationary) score += 2.5 * maxAntiOcc;
+          if (em.id === 'anger' && (tier === 'lesser' || tier === 'hard-lesser') && !isStationary) score += 2.4 * maxAntiOcc;
+          if (em.id === 'hatred' && (tier === 'lesser' || tier === 'hard-lesser')) score += 2.8 * maxAntiOcc;
+          if (em.id === 'bitterness' && tier === 'pref' && isStationary) score += 2.6 * maxAntiOcc;
+        }
+        if (isStationary) {
+          if (em.id === 'confusion' && cf.d1 < 0.30) score += 2.9;
+          if (em.id === 'boredom' && maxGoalOcc < 0.25 && maxAntiOcc < 0.25 && psit < -0.5) score += 2.7;
+          if (em.id === 'serenity' && vt > 0.7 && psit < -0.7) score += 2.2;
+          if (em.id === 'despair' && vt < -1.0 && psit < -1.0) score += 2.5;
+        }
+      }
+
+      if (!isStationary) {
+        // 1. MOVING TOWARD A GOAL (Hope, Excitement, Anticipation, Motivation, Joy, Peace)
+        // Applies to Greater Good (+1,+1), Lesser Good (+1,-1), Perc. Greater/Lesser Good (-0.5,±0.5), and Hard Goals (+2,±2)!
+        if (maxGoalToward > 0.25 && goalDominance > -0.15) {
+          const gTier = bestGoalToward.point.tier;
+          if (em.id === 'hope') {
+            score += 1.5 + maxGoalToward * 1.15 + (goalDominance > 0.1 ? 0.4 : 0);
+          }
+          if (em.id === 'excitement' && (gTier === 'greater' || gTier === 'hard-greater') && (totalMag > 0.8 || bestGoalToward.d1 < 0.45)) {
+            score += 1.4 + maxGoalToward * 1.15 + (totalMag > 0.9 ? 0.45 : 0);
+          }
+          if (em.id === 'joy' && (gTier === 'greater' || gTier === 'hard-greater') && (vt > 0.8 || bestGoalToward.d1 < 0.55)) {
+            score += 1.5 + maxGoalToward * 1.2;
+          }
+          if (em.id === 'anticipation' && bestGoalToward.d1 < 0.50 && bestGoalToward.d1 > 0.08) {
+            score += 1.4 + maxGoalToward * 0.95;
+          }
+          if (em.id === 'motivation' && t < 0.50 && goalDominance > 0) {
+            score += 1.45 + maxGoalToward * 0.9 + (0.50 - t);
+          }
+          if (em.id === 'peace' && (gTier === 'lesser' || gTier === 'hard-lesser') && bestGoalToward.d1 < 0.65 && maxAntiToward < 0.3) {
+            score += 1.6 + maxGoalToward;
+          }
+          if (em.id === 'love_trust' && gTier === 'pref' && bestGoalToward.d1 < 0.45) {
+            score += 1.8 + maxGoalToward;
+          }
+        }
+
+        // 2. MOVING TOWARD AN ANTI-GOAL (Hatred, Anger, Panic, Fear, Dread, Despair)
+        // Applies to Lesser/Greater Evil (-1,±1), Perc. Greater/Lesser Evil (+0.5,±0.5), and Hard Anti-Goals (-2,±2)!
+        if (maxAntiToward > 0.25) {
+          const aTier = bestAntiToward.point.tier;
+          const isStoppingAtAnti = bestAntiToward.dEnd < 0.35;
+
+          if (em.id === 'fear' && (antiDominance > -0.1 || isStoppingAtAnti)) {
+            score += 1.55 + maxAntiToward * 1.15 + (isStoppingAtAnti ? 0.35 : 0);
+          }
+          if (em.id === 'dread' && (aTier === 'greater' || aTier === 'hard-greater') && (antiDominance > 0.05 || isStoppingAtAnti) && bestAntiToward.d1 < 0.85) {
+            score += 1.70 + maxAntiToward * 1.25 + (bestAntiToward.d1 < 0.4 ? 0.4 : 0);
+          }
+          if (em.id === 'despair' && (aTier === 'greater' || aTier === 'hard-greater') && (vt < -0.7 || totalDv < -0.5)) {
+            score += 1.75 + maxAntiToward * 1.25 + (psit < -0.3 ? 0.4 : 0);
+          }
+          if (em.id === 'panic' && totalMag > 0.85 && antiDominance > 0.15) {
+            score += 1.65 + maxAntiToward * 1.1 + totalMag * 0.45;
+          }
+          if (em.id === 'anger' && (aTier === 'lesser' || aTier === 'hard-lesser') && psit > 0) {
+            score += 1.75 + maxAntiToward * 1.1 + (psit > 0.4 ? 0.4 : 0);
+          }
+          if (em.id === 'hatred' && (aTier === 'lesser' || aTier === 'hard-lesser') && psit > 0.2 && (vt < -0.6 || totalDv < -0.4)) {
+            score += 1.90 + maxAntiToward * 1.3 + (aTier === 'hard-lesser' ? 0.5 : 0);
+          }
+          if (em.id === 'frustration' && isStoppingAtAnti && bestAntiToward.point.horizon === 'short') {
+            score += 1.6 + maxAntiToward * 0.9;
+          }
+          if (em.id === 'resentment' && aTier === 'pref' && maxGoalAway > 0.15) {
+            score += 1.8 + maxAntiToward;
+          }
+        }
+
+        // 3. SIMULTANEOUS GOAL + ANTI-GOAL INTERACTION (Hope + Fear, Anxiety, Courage)
+        if (maxGoalToward > 0.25 && maxAntiToward > 0.25) {
+          const balance = Math.min(maxGoalToward, maxAntiToward);
+          if (em.id === 'hope_fear') {
+            score += 1.5 + balance * 1.4;
+          }
+          if (em.id === 'anxiety') {
+            // Especially strong when a short-term perceptual point conflicts with the long-term quadrant context!
+            const isNestedConflict = bestGoalToward.point.horizon !== bestAntiToward.point.horizon;
+            score += 1.45 + balance * 1.3 + (isNestedConflict ? 0.45 : 0);
+          }
+          if (em.id === 'courage' && destIsGoal && bestAntiToward.point.horizon === 'short' && bestAntiToward.dEnd > 0.35) {
+            // ONLY Courage when the destination P1 pushes PAST the short-term Anti-Goal toward a long-term Goal!
+            score += 1.75 + balance * 1.35;
+          }
+        }
+
+        // 4. MOVING AWAY FROM AN ANTI-GOAL (Relief, Disgust)
+        // Strict Alisru Invariant: Relief is "Reduction in perceived anti-goal probability."
+        // Passing an anti-goal while plunging deeper into problem territory toward a Hard Anti-Goal
+        // is ESCALATION / COLLISION, NOT Relief! Relief requires heading toward safety/solution.
+        const isHeadingDeeperBad = (totalDv < -0.05 && vt < -0.2) ||
+                                   (pointMetrics.lha && pointMetrics.lha.approachCos > 0.25) ||
+                                   (pointMetrics.gha && pointMetrics.gha.approachCos > 0.25);
+
+        if (maxAntiAway > 0.30 && !isHeadingDeeperBad) {
+          if (em.id === 'relief') {
+            score += 1.6 + maxAntiAway * 1.15 + Math.max(0, maxGoalToward) * 0.5;
+          }
+          if (em.id === 'disgust' && bestAntiAway.dStart < 0.45 && maxGoalToward < 0.5) {
+            score += 1.7 + maxAntiAway * 1.0;
+          }
+        }
+
+        // 5. MOVING AWAY FROM A GOAL / LOSING A GOAL (Grief, Regret/Guilt/Shame, Nostalgia)
+        // Triggers both when leaving (+1,±1) AND when passing past a Perceptual Goal (-0.5,±0.5) into (-1,±1)!
+        if (maxGoalAway > 0.30) {
+          if (em.id === 'grief' && maxAntiToward > 0.3 && bestGoalAway.point.tier === 'greater') {
+            score += 1.55 + maxGoalAway * 1.0 + maxAntiToward * 0.5;
+          }
+          if (em.id === 'regret' && maxAntiToward > 0.25) {
+            score += 1.5 + maxGoalAway * 0.95 + maxAntiToward * 0.45;
+          }
+          if (em.id === 'nostalgia' && (bestGoalAway.point.tier === 'lesser' || (bestAntiToward && bestAntiToward.point.key === 'ple'))) {
+            score += 1.65 + maxGoalAway * 0.9;
+          }
+        }
+
+        // 6. SPECIAL BOUNDARY STATES (Shock, Despair, Hatred, Apathy, Curiosity/Awe)
+        if (em.id === 'shock' && cf.d1 < 0.28 && cf.dStart > 0.45 && cf.localPull > 0.3) {
+          score += 2.7;
+        }
+        if (em.id === 'despair' && vt < -1.05 && psit < -0.5) {
+          score += 2.6;
+        }
+        if (em.id === 'hatred' && vt < -1.05 && psit > 0.5) {
+          score += 2.7;
+        }
+        if (em.id === 'apathy' && totalDpsi < -0.35 && Math.abs(vt) < 0.6 && psit < -0.85) {
+          score += 2.3;
+        }
+        if (em.id === 'curiosity_inspiration_awe' && cf.dStart < 0.35 && vt > 1.05 && psit > 1.05) {
+          score += 2.4;
+        }
+      }
+
+      return { emotion: em, score };
+    }).sort((a, b) => b.score - a.score);
+
+    return {
+      t, vt, psit, totalDv, totalDpsi, totalMag, isStationary,
+      shortZ, longZ,
+      netIdealSignal, netAntiSignal,
+      maxGoalToward, bestGoalToward,
+      maxAntiToward, bestAntiToward,
+      maxGoalAway, bestGoalAway,
+      maxAntiAway, bestAntiAway,
+      pointMetrics, scored
+    };
+  }
+
+  /* ---- Update SVG Map Ring Sizes & Active Vector + Path Cursor ---- */
+  function drawVectorOnMap() {
+    for (const k of ['pge', 'plg', 'ple', 'pgg']) {
+      const c = ringCircles[k];
+      if (!c) continue;
+      const m = percMag[k];
+      const r = Math.max(2, 5.5 * m);
+      c.setAttribute('r', r);
+      c.setAttribute('stroke-width', m > 1.05 ? 1.8 : 1.2);
+      c.setAttribute('fill-opacity', Math.min(0.85, 0.30 + 0.3 * m));
+    }
+
+    layer.textContent = '';
+
+    const [x0, y0] = toPx(vec.v0, vec.psi0);
+    const [x1, y1] = toPx(vec.v1, vec.psi1);
+    const vt = vec.v0 + (vec.v1 - vec.v0) * pathT;
+    const psit = vec.psi0 + (vec.psi1 - vec.psi0) * pathT;
+    const [xt, yt] = toPx(vt, psit);
+
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const pixelLen = Math.hypot(dx, dy);
+
+    const g = svgEl('g', { class: 'active-vector' });
+
+    // Subtle dashed lines from current path point P(t) to nearby Goals & Anti-Goals
+    for (const k of ['gg', 'lg', 'le', 'ge', 'pge', 'plg', 'ple', 'pgg']) {
+      const pt = POINTS.find(p => p.key === k);
+      if (pt.horizon === 'short' && percMag[k] <= 0.05) continue;
+      const [ax, ay] = toPx(pt.v, pt.psi);
+      const d = dist(vt, psit, pt.v, pt.psi);
+      if (pt.horizon === 'short' && d > 0.85) continue;
+      g.appendChild(svgEl('line', {
+        x1: xt, y1: yt, x2: ax, y2: ay,
+        stroke: pt.color,
+        'stroke-opacity': pt.horizon === 'short' ? 0.38 : 0.16,
+        'stroke-width': pt.horizon === 'short' ? 1.2 : 1,
+        'stroke-dasharray': '2 3'
+      }));
+    }
+
+    if (pixelLen > 5) {
+      g.appendChild(svgEl('line', {
+        x1: x0, y1: y0, x2: x1, y2: y1,
+        stroke: '#64748b', 'stroke-opacity': 0.35,
+        'stroke-width': 2.6, 'stroke-dasharray': '3 3', 'stroke-linecap': 'round'
+      }));
+
+      g.appendChild(svgEl('line', {
+        x1: x0, y1: y0, x2: xt, y2: yt,
+        stroke: '#0f172a', 'stroke-width': 3.4, 'stroke-linecap': 'round'
+      }));
+
+      const angle = Math.atan2(dy, dx);
+      const headLen = 12;
+      const a1 = angle - Math.PI / 6;
+      const a2 = angle + Math.PI / 6;
+      const p1x = x1 - headLen * Math.cos(a1);
+      const p1y = y1 - headLen * Math.sin(a1);
+      const p2x = x1 - headLen * Math.cos(a2);
+      const p2y = y1 - headLen * Math.sin(a2);
+      g.appendChild(svgEl('polygon', {
+        points: `${x1},${y1} ${p1x},${p1y} ${p2x},${p2y}`,
+        fill: '#0f172a'
+      }));
+    }
+
+    // Start Dot Handle (P0)
+    g.appendChild(svgEl('circle', {
+      cx: x0, cy: y0, r: 7,
+      fill: '#0284c7', stroke: '#ffffff', 'stroke-width': 2,
+      class: 'vec-handle', 'data-handle': 'origin'
+    }));
+
+    // Tip Handle (P1) & Path Point Scrubber Dot P(t)
+    if (pixelLen > 5) {
+      g.appendChild(svgEl('circle', {
+        cx: x1, cy: y1, r: 8.5,
+        fill: '#ffffff', 'fill-opacity': 0.35,
+        stroke: '#0f172a', 'stroke-width': 2.2,
+        class: 'vec-handle', 'data-handle': 'tip'
+      }));
+
+      g.appendChild(svgEl('circle', {
+        cx: xt, cy: yt, r: 6,
+        fill: '#f59e0b', stroke: '#ffffff', 'stroke-width': 2,
+        class: 'vec-handle', 'data-handle': 'path_t'
+      }));
+    }
+
+    layer.appendChild(g);
+  }
+
+  /* ---- Pointer Dragging on the SVG Map ---- */
+  function svgPoint(evt) {
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX;
+    pt.y = evt.clientY;
+    const { x, y } = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return toVPsi(x, y).map(clamp);
+  }
+
+  let dragMode = null;
+
+  svg.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+
+    const handle = e.target.getAttribute('data-handle');
+    const [v, psi] = svgPoint(e);
+    const isCurrentlyStationary = Math.hypot(vec.v1 - vec.v0, vec.psi1 - vec.psi0) < 0.05;
+
+    if (handle === 'path_t') {
+      dragMode = 'path_t';
+    } else if (handle === 'origin' && !isCurrentlyStationary) {
+      dragMode = 'origin';
+    } else if (handle === 'tip') {
+      dragMode = 'tip';
+    } else {
+      dragMode = 'new';
+      vec.v0 = v;
+      vec.psi0 = psi;
+      vec.v1 = v;
+      vec.psi1 = psi;
+      pathT = 1.0;
+      pathScrubber.value = 100;
+    }
+    activeEmotionId = null;
+    updateUI();
+  });
+
+  svg.addEventListener('pointermove', e => {
+    if (!dragMode) return;
+    const [v, psi] = svgPoint(e);
+
+    if (dragMode === 'origin') {
+      vec.v0 = v;
+      vec.psi0 = psi;
+    } else if (dragMode === 'tip' || dragMode === 'new') {
+      vec.v1 = v;
+      vec.psi1 = psi;
+    } else if (dragMode === 'path_t') {
+      const dx = vec.v1 - vec.v0;
+      const dy = vec.psi1 - vec.psi0;
+      const len2 = dx * dx + dy * dy;
+      if (len2 > 0.001) {
+        const proj = ((v - vec.v0) * dx + (psi - vec.psi0) * dy) / len2;
+        pathT = Math.max(0, Math.min(1, proj));
+        pathScrubber.value = Math.round(pathT * 100);
+      }
+    }
+    activeEmotionId = null;
+    updateUI();
+  });
+
+  const endDrag = e => {
+    if (!dragMode) return;
+    try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+    dragMode = null;
+    updateUI();
+  };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  /* ---- Render Readout, 3-Stage Path Dynamics & Spectrum List ---- */
+  function fmtSigned(n) {
+    return (n >= 0 ? '+' : '') + n.toFixed(2);
+  }
+
+  // Generate dynamic contextual explanation based on which Goals & Anti-Goals are active at P(t)
+  function buildDynamicExplanation(analysis) {
+    if (analysis.isStationary) {
+      return `Stationary state at (${fmtSigned(analysis.vt)}υ, ${fmtSigned(analysis.psit)}ψ).`;
+    }
+    const parts = [];
+    if (analysis.bestGoalToward && analysis.maxGoalToward > 0.2) {
+      const g = analysis.bestGoalToward;
+      parts.push(`Approaching <strong>${g.point.label}</strong> [${g.point.role}, Dist=${g.d1.toFixed(2)}, Pull=+${g.localPull.toFixed(2)}]`);
+    }
+    if (analysis.bestAntiToward && analysis.maxAntiToward > 0.2) {
+      const a = analysis.bestAntiToward;
+      parts.push(`Approaching <strong>${a.point.label}</strong> [${a.point.role}, Dist=${a.d1.toFixed(2)}, Pull=+${a.localPull.toFixed(2)}]`);
+    }
+    if (analysis.bestGoalAway && analysis.maxGoalAway > 0.35) {
+      const ga = analysis.bestGoalAway;
+      parts.push(`Diverging from <strong>${ga.point.label}</strong> [Pull=${ga.localPull.toFixed(2)}]`);
+    }
+    if (analysis.bestAntiAway && analysis.maxAntiAway > 0.35) {
+      const aa = analysis.bestAntiAway;
+      parts.push(`Moving away from <strong>${aa.point.label}</strong> [Pull=${aa.localPull.toFixed(2)}]`);
+    }
+    return parts.join(' &middot; ');
+  }
+
+  function updateUI() {
+    drawVectorOnMap();
+
+    // Sample 3 stages along the path: 30% (Approaching 0.5 ring), 50% (At 0.5 ring), 95% (Approaching/At 1.0 tip)
+    const evalEarly = evaluateAtPathT(vec.v0, vec.psi0, vec.v1, vec.psi1, 0.30);
+    const evalMid   = evaluateAtPathT(vec.v0, vec.psi0, vec.v1, vec.psi1, 0.50);
+    const evalLate  = evaluateAtPathT(vec.v0, vec.psi0, vec.v1, vec.psi1, 0.95);
+    const analysis  = evaluateAtPathT(vec.v0, vec.psi0, vec.v1, vec.psi1, pathT);
+
+    const pct = Math.round(pathT * 100);
+    const stageDesc = pct < 38 ? '1. Early / Approaching 0.5 Ring' : (pct < 68 ? '2. Mid-Path / At 0.5 Nested Ring' : '3. Late / Long-Term Destination');
+    scrubberLabel.textContent = `t = ${pct}% (${stageDesc})`;
+
+    const zLabel = zHorizon < 0.35 ? `Short-Term 0.5 Dominant (${zHorizon.toFixed(2)})` :
+                   zHorizon > 0.65 ? `Long-Term 1.0 Dominant (${zHorizon.toFixed(2)})` :
+                                     `Balanced (${zHorizon.toFixed(2)})`;
+    zAxisVal.textContent = zLabel;
+
+    velocityBadge.textContent = analysis.isStationary
+      ? 'Stationary (|v| = 0.00)'
+      : `Path Length |v| = ${analysis.totalMag.toFixed(2)}`;
+
+    vectorCoordSummary.innerHTML = analysis.isStationary
+      ? `Dot: (${fmtSigned(vec.v0)}&upsilon;, ${fmtSigned(vec.psi0)}&psi;) &middot; Stationary`
+      : `Start: (${fmtSigned(vec.v0)}&upsilon;, ${fmtSigned(vec.psi0)}&psi;) &rarr; At t=${pct}%: (${fmtSigned(analysis.vt)}&upsilon;, ${fmtSigned(analysis.psit)}&psi;) &rarr; Tip: (${fmtSigned(vec.v1)}&upsilon;, ${fmtSigned(vec.psi1)}&psi;)`;
+
+    const stages = [
+      { tVal: 0.30, label: '1. Short-Term (30%)', ev: evalEarly, active: pathT < 0.38 },
+      { tVal: 0.50, label: '2. Mid-Path (50%)',   ev: evalMid,   active: pathT >= 0.38 && pathT < 0.68 },
+      { tVal: 0.95, label: '3. Long-Term (95%)',  ev: evalLate,  active: pathT >= 0.68 }
+    ];
+
+    pathStagesWrap.innerHTML = stages.map(s => {
+      const topEm = s.ev.scored[0].emotion;
+      const secondEm = s.ev.scored[1] && s.ev.scored[1].score > 1.2 ? ` + ${s.ev.scored[1].emotion.name.split(' ')[0]}` : '';
+      return `
+        <div class="stage-pill ${s.active ? 'active' : ''}" data-t="${s.tVal}">
+          <div class="stage-step">${s.label}</div>
+          <div class="stage-em" style="color:${topEm.color}">${topEm.name}${secondEm}</div>
+          <div class="stage-sub">(${fmtSigned(s.ev.vt)}&upsilon;, ${fmtSigned(s.ev.psit)}&psi;)</div>
+        </div>
+      `;
+    }).join('');
+
+    pathStagesWrap.querySelectorAll('.stage-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        pathT = parseFloat(pill.dataset.t);
+        pathScrubber.value = Math.round(pathT * 100);
+        activeEmotionId = null;
+        updateUI();
+      });
+    });
+
+    const explicitEm = activeEmotionId ? SPECTRUM.find(x => x.id === activeEmotionId) : null;
+    const top = explicitEm || analysis.scored[0].emotion;
+    const secondaries = analysis.scored
+      .filter(x => x.emotion.id !== top.id && x.score > 1.0)
+      .slice(0, 4);
+
+    activeStageHeader.textContent = `Experienced at t = ${pct}% (${fmtSigned(analysis.vt)}υ, ${fmtSigned(analysis.psit)}ψ)`;
+    effectivePullSummary.innerHTML = `<span style="color:#15803d">Goal Pull: ${fmtSigned(analysis.netIdealSignal)}</span> &middot; <span style="color:#b91c1c">Anti-Goal Pull: ${fmtSigned(analysis.netAntiSignal)}</span>`;
+
+    const dynExplain = buildDynamicExplanation(analysis);
+
+    emotionReadout.innerHTML = `
+      <div class="primary-emotion-box" style="border-left-color:${top.color}">
+        <div class="primary-emotion-head">
+          <div class="primary-emotion-name" style="color:${top.color}">${top.name}</div>
+          <span class="primary-emotion-tag">${top.tag}</span>
+        </div>
+        <div class="primary-emotion-def">${top.def}</div>
+        <div class="primary-emotion-notes" style="margin-bottom:5px;">${dynExplain}</div>
+        <div class="primary-emotion-notes">${top.notes}</div>
+      </div>
+      ${secondaries.length ? `
+        <div style="font-family:var(--mono); font-size:10px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;">
+          Simultaneous / Co-Active Signals at t = ${pct}%:
+        </div>
+        <div class="secondary-chips">
+          ${secondaries.map(s => `
+            <button type="button" class="sec-chip" data-em="${s.emotion.id}">
+              ${s.emotion.name}
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+
+    emotionReadout.querySelectorAll('.sec-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const em = SPECTRUM.find(x => x.id === btn.dataset.em);
+        if (em) {
+          activeEmotionId = em.id;
+          vec = { v0: em.preset.v0, psi0: em.preset.psi0, v1: em.preset.v1, psi1: em.preset.psi1 };
+          pathT = em.preset.t != null ? em.preset.t : 1.0;
+          pathScrubber.value = Math.round(pathT * 100);
+          updateUI();
+        }
+      });
+    });
+
+    // Render Goal & Anti-Goal Proximity Pull Table showing all 4 Hard Boundaries, 4 Context Anchors & 4 Nested 0.5 Goal-AntiGoals
+    const pm = analysis.pointMetrics;
+    const rowsData = [
+      pm.ghg, pm.gg, pm.pge,
+      pm.lhg, pm.lg, pm.ple,
+      pm.lha, pm.le, pm.plg,
+      pm.gha, pm.ge, pm.pgg
+    ].filter(Boolean);
+
+    distanceTableWrap.innerHTML = `
+      <table class="axis-rd">
+        <thead>
+          <tr>
+            <th>Map Point (Role: Goal vs Anti-Goal)</th>
+            <th>Wt</th>
+            <th>Dist</th>
+            <th>Effective Pull</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsData.map(m => {
+            const isGoal = m.point.kind === 'goal';
+            const kindBadge = isGoal
+              ? `<span style="color:#15803d;font-weight:700">[GOAL]</span>`
+              : `<span style="color:#b91c1c;font-weight:700">[ANTI-GOAL]</span>`;
+            let moveLabel = 'Stationary';
+            let moveClass = 'delta-away';
+            if (Math.abs(m.localPull) >= 0.04) {
+              if (m.localPull > 0) {
+                moveLabel = `Toward (+${m.localPull.toFixed(2)})`;
+                moveClass = isGoal ? 'delta-toward' : 'delta-toward-bad';
+              } else {
+                moveLabel = `Away (${m.localPull.toFixed(2)})`;
+                moveClass = 'delta-away';
+              }
+            } else if (m.d1 < 0.25) {
+              moveLabel = 'Occupying';
+              moveClass = isGoal ? 'delta-toward' : 'delta-toward-bad';
+            }
+            return `
+              <tr>
+                <td>
+                  <strong style="color:${m.point.color}">${m.point.label}</strong> ${kindBadge}
+                  <span style="color:var(--ink-soft); font-size:9.5px; display:block;">${m.point.role}</span>
+                </td>
+                <td>${m.weight.toFixed(2)}x</td>
+                <td>${m.d1.toFixed(2)}</td>
+                <td class="${moveClass}">${moveLabel}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+
+    renderSpectrumList(top.id);
+  }
+
+  function renderSpectrumList(topId) {
+    itemsList.innerHTML = '';
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = SPECTRUM.filter(em => {
+      if (!q) return true;
+      return `${em.name} ${em.tag} ${em.def} ${em.notes}`.toLowerCase().includes(q);
+    });
+
+    spectrumCount.textContent = `${filtered.length} states`;
+
+    filtered.forEach(em => {
+      const card = document.createElement('div');
+      const isSelected = (activeEmotionId === em.id) || (!activeEmotionId && topId === em.id);
+      card.className = 'item-card' + (isSelected ? ' sel' : '');
+
+      const isStat = Math.hypot(em.preset.v1 - em.preset.v0, em.preset.psi1 - em.preset.psi0) < 0.05;
+      const vecText = isStat
+        ? `Dot (${fmtSigned(em.preset.v0)}, ${fmtSigned(em.preset.psi0)})`
+        : `(${fmtSigned(em.preset.v0)}, ${fmtSigned(em.preset.psi0)}) → (${fmtSigned(em.preset.v1)}, ${fmtSigned(em.preset.psi1)})`;
+
+      card.innerHTML = `
+        <div class="item-card-top">
+          <div class="item-label" style="color:${em.color}">${em.name}</div>
+          <div class="item-vec-tag">${vecText}</div>
+        </div>
+        <div class="item-status">${em.def}</div>
+      `;
+
+      card.addEventListener('click', () => {
+        activeEmotionId = em.id;
+        vec = { v0: em.preset.v0, psi0: em.preset.psi0, v1: em.preset.v1, psi1: em.preset.psi1 };
+        pathT = em.preset.t != null ? em.preset.t : 1.0;
+        pathScrubber.value = Math.round(pathT * 100);
+        updateUI();
+      });
+
+      itemsList.appendChild(card);
+    });
+  }
+
+  /* ---- Sliders & Button Listeners ---- */
+  pathScrubber.addEventListener('input', e => {
+    pathT = parseInt(e.target.value, 10) / 100;
+    activeEmotionId = null;
+    updateUI();
+  });
+
+  zAxisSlider.addEventListener('input', e => {
+    zHorizon = parseInt(e.target.value, 10) / 100;
+    activeEmotionId = null;
+    updateUI();
+  });
+
+  for (const k of ['pge', 'plg', 'ple', 'pgg']) {
+    const slider = document.getElementById('magSlider_' + k);
+    const valSpan = document.getElementById('magVal_' + k);
+    slider.addEventListener('input', e => {
+      const m = parseInt(e.target.value, 10) / 100;
+      percMag[k] = m;
+      valSpan.textContent = m.toFixed(2) + 'x';
+      activeEmotionId = null;
+      updateUI();
+    });
+  }
+
+  searchInput.addEventListener('input', e => {
+    searchQuery = e.target.value;
+    updateUI();
+  });
+
+  document.getElementById('makeStationaryBtn').addEventListener('click', () => {
+    vec.v1 = vec.v0;
+    vec.psi1 = vec.psi0;
+    pathT = 1.0;
+    pathScrubber.value = 100;
+    activeEmotionId = null;
+    updateUI();
+  });
+
+  document.getElementById('flipVectorBtn').addEventListener('click', () => {
+    const tmpV = vec.v0, tmpPsi = vec.psi0;
+    vec.v0 = vec.v1;
+    vec.psi0 = vec.psi1;
+    vec.v1 = tmpV;
+    vec.psi1 = tmpPsi;
+    activeEmotionId = null;
+    updateUI();
+  });
+
+  document.getElementById('resetPercBtn').addEventListener('click', () => {
+    zHorizon = 0.50;
+    zAxisSlider.value = 50;
+    for (const k of ['pge', 'plg', 'ple', 'pgg']) {
+      percMag[k] = 1.0;
+      document.getElementById('magSlider_' + k).value = 100;
+      document.getElementById('magVal_' + k).textContent = '1.00x';
+    }
+    activeEmotionId = null;
+    updateUI();
+  });
+
+  updateUI();
+
+})();
+</script>
+
+</body>
+</html>
