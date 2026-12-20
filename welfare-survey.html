@@ -1562,6 +1562,40 @@ body.dark-mode main#view [style*="background:#F1F5F9"]{background:var(--paper-2)
 .ctx-cue{color:var(--ink-soft);line-height:1.4}
 body.dark-mode .flags-open{background:#1E293B;border-color:#334155}
 body.dark-mode .ctx-pill{background:#0F172A;border-color:#334155}
+.cc-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
+@media(min-width:940px){.cc-grid{grid-template-columns:minmax(310px,0.95fr) minmax(380px,1.25fr);align-items:start}}
+.cc-panel{background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:18px}
+.cc-sec{margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--rule)}
+.cc-sec:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.cc-lbl{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);display:block;margin-bottom:8px}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cc-chip{border:1.5px solid var(--rule);background:var(--paper-2);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .12s ease;line-height:1.25}
+.cc-chip:hover{border-color:var(--focus)}
+.cc-chip.on{background:var(--focus);border-color:var(--focus);color:#FFFFFF}
+.cc-chip.on-ok{background:#15803D;border-color:#15803D;color:#FFFFFF}
+.cc-chip.on-warn{background:#B45309;border-color:#B45309;color:#FFFFFF}
+.cc-in{width:100%;box-sizing:border-box;padding:8px 11px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper-2);color:var(--ink);font-size:14px;font-family:inherit}
+.cc-card{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:22px;box-shadow:0 8px 28px rgba(15,23,42,.08)}
+.cc-card-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:2px solid var(--rule)}
+.cc-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
+.cc-badge.avail{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.cc-badge.paused{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.cc-cols{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:640px){.cc-cols{grid-template-columns:1fr 1fr}}
+.cc-col{border:1.5px solid var(--rule);border-radius:10px;padding:14px;background:var(--paper-2)}
+.cc-col.offer{border-top:4px solid #15803D}
+.cc-col.need{border-top:4px solid #4F46E5}
+.cc-item{padding:8px 0;border-bottom:1px dashed var(--rule);font-size:13.5px;line-height:1.45}
+.cc-item:last-child{border-bottom:none;padding-bottom:0}
+.cc-tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--paper);border:1px solid var(--rule);margin:3px 4px 0 0;color:var(--ink)}
+.cc-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cc-meta-pill{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--paper-2);border:1px solid var(--rule);color:var(--ink-soft)}
+body.dark-mode .cc-panel,body.dark-mode .cc-card{background:#1E293B;border-color:#475569}
+body.dark-mode .cc-col,body.dark-mode .cc-in,body.dark-mode .cc-chip,body.dark-mode .cc-meta-pill{background:#0F172A;border-color:#334155}
+body.dark-mode .cc-tag{background:#1E293B;border-color:#475569}
+body.dark-mode .cc-badge.avail{background:#14532D;color:#BBF7D0;border-color:#166534}
+body.dark-mode .cc-badge.paused{background:#78350F;color:#FDE68A;border-color:#B45309}
+@media print{.cc-no-print{display:none !important}.cc-grid{display:block !important}.cc-card{border:1.5px solid #000;box-shadow:none}}
 
 </style>
 </head>
@@ -1588,6 +1622,7 @@ body.dark-mode .ctx-pill{background:#0F172A;border-color:#334155}
         <a href="#/csi-results" role="menuitem" onclick="closeResultsMenu()"><strong style="display:flex;align-items:center;gap:6px">&#127919; Level 2 &middot; CSI Test Results</strong><small>Current, Strain &amp; Ideal vector profile</small></a>
         <a href="#/pulse-results" role="menuitem" onclick="closeResultsMenu()"><strong style="display:flex;align-items:center;gap:6px">&#9889; Quick Survey Baseline</strong><small>28-question snapshot &amp; balance profile</small></a>
         <a href="#/results?view=matrix" role="menuitem" onclick="closeResultsMenu()"><strong style="display:flex;align-items:center;gap:6px">&#128376; Full 294-Question Matrix</strong><small>Individual, Household &amp; Community diagnostics</small></a>
+        <a href="#/card" role="menuitem" onclick="closeResultsMenu()"><strong style="display:flex;align-items:center;gap:6px">&#128196; My Community Card (Resume)</strong><small>Shareable Offer &amp; Need card &mdash; A/B scores hidden</small></a>
       </div>
     </div>
     <div class="info-wrap">
@@ -1950,6 +1985,23 @@ function applyExportToState(raw) {
   const st = {};
   st['label|name'] = (raw.label && raw.label.name) || '';
   st['label|location'] = (raw.label && raw.label.location) || '';
+  if (raw.contact) {
+    if (raw.contact.method) st['contact|method'] = raw.contact.method;
+    if (raw.contact.detail) st['contact|detail'] = raw.contact.detail;
+  }
+  if (raw.community_card && typeof raw.community_card === 'object') {
+    const cc = raw.community_card;
+    if (cc.status) st['card|status'] = cc.status;
+    if (cc.review_window) st['card|review'] = cc.review_window;
+    if (cc.updated_at) st['card|updated_at'] = cc.updated_at;
+    if (cc.visibility) st['card|visibility'] = cc.visibility;
+    if (cc.bio) st['card|bio'] = cc.bio;
+    if (Array.isArray(cc.offer_rhythm)) st['card|offer_rhythm'] = cc.offer_rhythm;
+    if (Array.isArray(cc.need_urgency)) st['card|need_urgency'] = cc.need_urgency;
+    if (Array.isArray(cc.reach)) st['card|reach'] = cc.reach;
+    if (Array.isArray(cc.trust)) st['card|trust'] = cc.trust;
+    if (cc.show_blockers === false) st['card|show_blockers'] = '0';
+  }
   if (raw.feedback) {
     if (raw.feedback.category) st['feedback|category'] = raw.feedback.category;
     if (raw.feedback.text) st['feedback|text'] = raw.feedback.text;
@@ -2394,7 +2446,7 @@ function fmtClean(s){
   return esc(stripped).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 }
 const PULSE_DROPDOWNS = {
-  skill: ["Driving / logbook hours", "Home repairs & trades", "Car / small-engine maintenance", "Sewing, mending & alterations", "Computing & digital", "Cooking on a budget & meal prep", "Reading, writing & everyday forms", "Budgeting & life admin", "Music", "Art & craft", "Languages", "Gardening & growing food", "First aid & basic care"],
+  skill: ["Driving / logbook hours", "Home repairs & trades", "Car / small-engine maintenance", "Sewing, mending & alterations", "Computing & digital", "Cooking on a budget & meal prep", "Reading, writing & everyday forms", "Budgeting & life admin", "Flyers, posters & social posts", "Basic bookkeeping & admin", "Music", "Art & craft", "Languages", "Gardening & growing food", "First aid & basic care"],
   subject: ["Maths & numeracy", "English & literacy", "Science", "Computing & coding", "Digital basics & online forms", "Trades & TAFE certs", "Uni coursework", "Languages", "Music & arts", "Driving & licence test", "Practical tickets (RSA/White Card)"],
   career: ["Resumes", "Interviews", "Career change", "TAFE pathways", "University", "Apprenticeships", "Overseas qual recognition", "Small business / ABN", "Returning after a break"],
   work: ["Full-time steady work", "Part-time", "Extra shifts / hours", "Flexible / school hours", "Self-employment / small business", "Remote work", "Disability or health adjustments", "Return to work", "Entry-level / first job", "Casual / short-term", "Paid odd jobs / shifts", "Apprenticeship / traineeship"],
@@ -2415,7 +2467,7 @@ const PULSE_DROPDOWNS = {
   info_check: ["Suspected scam call, SMS, or phishing link", "AI-generated image, video, or fake news post", "Tradie quote, invoice, or dodgy contract", "Fine print in a lease, insurance, or telco plan", "Centrelink, NDIS, or Medicare eligibility rule", "Council notice, strata by-law, or DA letter", "Local news rumour or viral social media claim", "Checking a business ABN, licence, or charity"],
   witness_setting: ["Rental inspection or real estate handover", "Centrelink, NDIS, or housing office meeting", "Workplace HR, Fair Work, or union meeting", "School, hospital, or aged-care case conference", "Stat dec, JP, or formal document signing", "Police statement, AVO, or court mention", "Strata, body corporate, or neighbour mediation", "Home visit from a builder, assessor, or inspector"],
   solidarity: ["Sitting with someone at a tribunal or court", "Attending a council, strata, or community meeting", "Backing a neighbour raising a safety or ethics issue", "Helping someone rebuild after a mistake or prison", "Co-signing a petition, submission, or open letter", "Checking in when someone feels gaslit or isolated", "Documenting local history or oral stories", "Quietly showing up at a vigil, rally, or hearing"],
-  gear: ["Power tools", "Hand tools", "Garden gear", "Spare timber / building materials", "Sewing machine / craft tools", "Mobility / assistive gear", "Laptop", "Phone / tech", "Wi-Fi / mobile hotspot", "Spare phone / SIM", "Printing / scanning / laminating", "Car / ute", "Trailer", "Bike", "Storage / shed / garage space", "Caravan / camper pad (power/water)", "Garden / yard plot to grow on", "Kitchen gear", "Fridge / washer / heater", "Baby / kids gear", "Camping gear"],
+  gear: ["Power tools", "Hand tools", "Garden gear", "Spare timber / building materials", "Sewing machine / craft tools", "Mobility / assistive gear", "Laptop", "Phone / tech", "Wi-Fi / mobile hotspot", "Spare phone / SIM", "Printing / scanning / laminating", "Car / ute", "Trailer", "Bike", "Storage / shed / garage space", "Meeting / workshop space (verandah / hall)", "Caravan / camper pad (power/water)", "Garden / yard plot to grow on", "Kitchen gear", "Fridge / washer / heater", "Baby / kids gear", "Camping gear"],
   lift: ["Medical / specialist", "Pharmacy", "Groceries", "Work", "Study", "School run", "Wheelchair / accessible vehicle", "Empty ute / trailer backload run", "Regional town-to-town freight / parcels", "Emergency / stranded", "Regional / out-of-town"],
   food_share: ["Home-cooked meals", "Spare fruit, veg, or herbs", "Backyard eggs", "Seedlings, cuttings, or seeds", "Pantry staples / bulk food", "Bulk-buy / co-op share", "Community garden plot / help", "Compost, soil, or mulch"],
   essentials: ["Toiletries", "Sanitary / period products", "Nappies & baby supplies", "Clothing", "Work / school uniforms", "Bedding & warm gear", "School supplies", "Prepaid SIM / phone credit", "Pet food"],
@@ -4014,6 +4066,11 @@ function viewHub(){
       <p>A diagnostic star per plane, plus your highest and lowest-rated questions.</p>
       <span class="st">${total?'VIEW':'ANSWER SOMETHING FIRST'}</span>
     </a>
+    <a class="tile" href="#/card">
+      <h3>&#128196; My Community Card</h3>
+      <p>A clean, shareable Offer &amp; Need resume with availability, reach, and trust ticks&mdash;private A/B scores stay hidden.</p>
+      <span class="st">OFFER &amp; NEED RESUME</span>
+    </a>
     <a class="tile" href="#/review">
       <h3>Review and hand in</h3>
       <p>See everything you've answered, change anything, then export or submit it.</p>
@@ -5600,6 +5657,7 @@ function viewResults(){
   
   <div class="navrow">
     <a class="btn ghost" href="#/hub">Back to the start</a>
+    <a class="btn ghost" href="#/card">&#128196; My Community Card</a>
     <button class="btn ghost" onclick="window.print()">&#128438; Save or Print</button>
     <a class="btn" href="#/review">Review and hand in →</a>
   </div>`;
@@ -5697,6 +5755,21 @@ function buildExport(){
     out.feedback = {
       category: STATE['feedback|category'] || 'General Suggestion',
       text: STATE['feedback|text'] || ''
+    };
+  }
+  const hasCardMeta = Object.keys(STATE).some(k => k.startsWith('card|') && STATE[k]);
+  if(hasCardMeta){
+    out.community_card = {
+      status: STATE['card|status'] || 'available',
+      review_window: STATE['card|review'] || '90 days',
+      updated_at: STATE['card|updated_at'] || new Date().toISOString().slice(0,10),
+      visibility: STATE['card|visibility'] || 'coordinator',
+      bio: STATE['card|bio'] || '',
+      offer_rhythm: Array.isArray(STATE['card|offer_rhythm']) ? STATE['card|offer_rhythm'] : [],
+      need_urgency: Array.isArray(STATE['card|need_urgency']) ? STATE['card|need_urgency'] : [],
+      reach: Array.isArray(STATE['card|reach']) ? STATE['card|reach'] : [],
+      trust: Array.isArray(STATE['card|trust']) ? STATE['card|trust'] : [],
+      show_blockers: STATE['card|show_blockers'] !== '0'
     };
   }
   out.speed_round = {};
@@ -5982,6 +6055,432 @@ function viewCulture(){
     <a class="btn ghost" href="#/hub" style="border-radius:10px">Back to Hub</a>
   </div>`;
 }
+const CC_OFFER_RHYTHMS = ['Weekdays','Weeknights','Weekends','School hours','One-off / emergency','Regular weekly','Seasonal'];
+const CC_NEED_URGENCY = ['Urgent (today / this week)','This month','Ongoing / steady'];
+const CC_REACH_MODES = ['Phone / online (remote)','In town / walking','Local drive (up to 20 km)','Regional drive (20–50+ km)','At my place','At yours / public spot'];
+const CC_TRUST_TICKS = ['Informal neighbour help only','Full driver\'s licence','First Aid / CPR','WWCC (Working With Children)','NDIS Worker Screening','National Police Check','Licensed trade / ABN','Local referee available'];
+const CC_CONTACT_METHODS = ['SMS','Phone call','Email','Via local coordinator only','No contact needed'];
+const CC_VISIBILITY_OPTS = [
+  { id: 'anonymous', label: 'Anonymous stats only' },
+  { id: 'coordinator', label: 'Trusted local coordinator only' },
+  { id: 'shareable', label: 'Shareable card (I\'ll hand it out)' }
+];
+const CC_REVIEW_OPTS = ['30 days','90 days','Ongoing'];
+
+function ccExtractInlineTags(text, prefix){
+  if(!text) return [];
+  const matches = [...text.matchAll(/\[\[(.*?)\]\]/g)];
+  const out = [];
+  matches.forEach(m => {
+    const rawPhrase = m[1];
+    const plain = stripPipSyntax(rawPhrase);
+    const slug = plain.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    const tagKey = `${prefix}|tag|${slug}`;
+    if(STATE[tagKey]){
+      const extras = [];
+      for(const sm of rawPhrase.matchAll(/\{([^{}]+)\}/g)){
+        const subTxt = sm[1];
+        const sslug = subTxt.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+        if(STATE[tagKey + '|sub|' + sslug]) extras.push(subTxt);
+      }
+      for(const dm of rawPhrase.matchAll(/\{\{([a-z0-9_]+)\}\}/g)){
+        const sv = STATE[tagKey + '|dd|' + dm[1]];
+        const arr = Array.isArray(sv) ? sv : (typeof sv === 'string' && sv ? sv.split('||') : []);
+        arr.forEach(x => extras.push(x));
+      }
+      out.push(extras.length ? `${plain} (${extras.join(', ')})` : plain);
+    }
+  });
+  return out;
+}
+
+function ccReadBlockers(key){
+  const v = STATE[key];
+  const arr = Array.isArray(v) ? v.slice() : (typeof v === 'string' && v ? v.split('||').filter(Boolean) : []);
+  const oth = (STATE[key + '|other'] || '').trim();
+  if(oth) arr.push(oth);
+  return arr;
+}
+
+function collectCommunityCardEntries(){
+  const offers = [];
+  const needs = [];
+
+  PULSE_QUESTIONS.forEach(p => {
+    const cRaw = STATE[`pulse|${p.plane}|C`];
+    const cTags = getSelectedPulseTags(p.plane, 'C');
+    const cNum = (cRaw && cRaw !== 'NA' && cRaw !== 'CANNOT') ? +cRaw : null;
+    if((cNum && cNum >= 1) || cTags.length){
+      offers.push({
+        source: 'Quick Survey',
+        plane: p.plane,
+        title: `${p.plane}. ${p.name}`,
+        rating: cNum,
+        tags: cTags,
+        blockers: [],
+        note: (STATE[`pulse_note|${p.plane}`] || '').trim()
+      });
+    }
+    const dRaw = STATE[`pulse|${p.plane}|D`];
+    const dTags = getSelectedPulseTags(p.plane, 'D');
+    const dNum = (dRaw && dRaw !== 'NA' && dRaw !== 'NONE') ? +dRaw : null;
+    if((dNum && dNum >= 1) || dTags.length){
+      needs.push({
+        source: 'Quick Survey',
+        plane: p.plane,
+        title: `${p.plane}. ${p.name}`,
+        rating: dNum,
+        tags: dTags,
+        blockers: [],
+        note: ''
+      });
+    }
+  });
+
+  DATA.planes.forEach(p => {
+    p.subs.forEach(s => {
+      const caRaw = STATE[`${s.id}|flag|Ca`];
+      const caNum = (caRaw && caRaw !== 'NA' && caRaw !== 'CANNOT') ? +caRaw : null;
+      const cTags = ccExtractInlineTags(s.offer, `${s.id}|flag|C`);
+      const cBlock = ccReadBlockers(`${s.id}|flag|Cbtype`);
+      const cbRaw = STATE[`${s.id}|flag|Cb`];
+      if((caNum && caNum >= 1) || cTags.length){
+        offers.push({
+          source: 'Full Matrix',
+          plane: p.n,
+          title: `${s.id} ${s.name}`,
+          rating: caNum,
+          tags: cTags,
+          blockers: cBlock,
+          blockerScore: (cbRaw && cbRaw !== 'NA') ? +cbRaw : null,
+          note: (STATE['note|' + s.id] || '').trim()
+        });
+      }
+      const daRaw = STATE[`${s.id}|flag|Da`];
+      const daNum = (daRaw && daRaw !== 'NA' && daRaw !== 'NONE') ? +daRaw : null;
+      const dTags = ccExtractInlineTags(s.need, `${s.id}|flag|D`);
+      const dBlock = ccReadBlockers(`${s.id}|flag|Dbtype`);
+      const dbRaw = STATE[`${s.id}|flag|Db`];
+      if((daNum && daNum >= 1) || dTags.length){
+        needs.push({
+          source: 'Full Matrix',
+          plane: p.n,
+          title: `${s.id} ${s.name}`,
+          rating: daNum,
+          tags: dTags,
+          blockers: dBlock,
+          blockerScore: (dbRaw && dbRaw !== 'NA') ? +dbRaw : null,
+          note: ''
+        });
+      }
+    });
+  });
+
+  offers.sort((a,b) => (b.rating || 0) - (a.rating || 0) || a.plane - b.plane);
+  needs.sort((a,b) => (b.rating || 0) - (a.rating || 0) || a.plane - b.plane);
+  return { offers, needs };
+}
+
+function buildCommunityCardHTML(){
+  const { offers, needs } = collectCommunityCardEntries();
+  const name = (STATE['label|name'] || '').trim() || 'Community Member';
+  const loc = (STATE['label|location'] || '').trim() || 'Local area not set';
+  const status = STATE['card|status'] || 'available';
+  const review = STATE['card|review'] || '90 days';
+  const updated = STATE['card|updated_at'] || new Date().toISOString().slice(0,10);
+  const visId = STATE['card|visibility'] || 'coordinator';
+  const visObj = CC_VISIBILITY_OPTS.find(v => v.id === visId) || CC_VISIBILITY_OPTS[1];
+  const method = STATE['contact|method'] || 'Via local coordinator only';
+  const detail = (STATE['contact|detail'] || '').trim();
+  const bio = (STATE['card|bio'] || '').trim();
+  const rhythms = Array.isArray(STATE['card|offer_rhythm']) ? STATE['card|offer_rhythm'] : [];
+  const urgency = Array.isArray(STATE['card|need_urgency']) ? STATE['card|need_urgency'] : [];
+  const reach = Array.isArray(STATE['card|reach']) ? STATE['card|reach'] : [];
+  const trust = Array.isArray(STATE['card|trust']) ? STATE['card|trust'] : [];
+  const showBlockers = STATE['card|show_blockers'] !== '0';
+
+  const contactLine = (method === 'No contact needed' || method === 'Via local coordinator only')
+    ? method
+    : (detail ? `${method}: ${detail}` : `${method} (add details on the left)`);
+
+  const renderList = (items, emptyMsg) => {
+    if(!items.length) return `<p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)">${emptyMsg}</p>`;
+    return items.map(it => `
+      <div class="cc-item">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+          <strong style="color:${HUES[it.plane] || 'var(--ink)'}">${esc(it.title)}</strong>
+          ${it.rating ? `<span style="font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)">${it.rating}/5</span>` : ''}
+        </div>
+        ${it.tags.length ? `<div style="margin-top:2px">${it.tags.map(t => `<span class="cc-tag">${esc(t)}</span>`).join('')}</div>` : ''}
+        ${showBlockers && it.blockers.length ? `<div style="margin-top:4px;font-size:12px;color:var(--ink-soft)">Blocked by: ${esc(it.blockers.join(', '))}</div>` : ''}
+        ${it.note ? `<div style="margin-top:4px;font-size:12.5px;color:var(--ink-soft);font-style:italic">&ldquo;${esc(it.note)}&rdquo;</div>` : ''}
+      </div>`).join('');
+  };
+
+  return `
+  <div class="cc-card" id="cc_printable_card">
+    <div class="cc-card-head">
+      <div>
+        <p style="margin:0;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)">The Body of Man &middot; Community Resume Card</p>
+        <h2 style="margin:4px 0 2px;font-size:24px">${esc(name)}</h2>
+        <div style="font-size:14px;color:var(--ink-soft)">${esc(loc)} &middot; <strong>${esc(contactLine)}</strong></div>
+      </div>
+      <div style="text-align:right">
+        <span class="cc-badge ${status === 'paused' ? 'paused' : 'avail'}">${status === 'paused' ? '&#9208; Paused &mdash; taking a breather' : '&#9679; Available right now'}</span>
+        <div style="margin-top:5px;font-family:var(--mono);font-size:11px;color:var(--ink-soft)">Updated ${esc(updated)} &middot; Review: ${esc(review)}</div>
+      </div>
+    </div>
+
+    ${bio ? `<p style="margin:12px 0 0;font-size:14.5px;line-height:1.5">${esc(bio)}</p>` : ''}
+
+    <div class="cc-meta-row">
+      <span class="cc-meta-pill"><strong>Visibility:</strong> ${esc(visObj.label)}</span>
+      ${rhythms.length ? `<span class="cc-meta-pill"><strong>Offer rhythm:</strong> ${esc(rhythms.join(', '))}</span>` : ''}
+      ${urgency.length ? `<span class="cc-meta-pill"><strong>Need timing:</strong> ${esc(urgency.join(', '))}</span>` : ''}
+      ${reach.length ? `<span class="cc-meta-pill"><strong>Reach:</strong> ${esc(reach.join(', '))}</span>` : ''}
+    </div>
+
+    ${trust.length ? `<div class="cc-meta-row" style="margin-top:8px">${trust.map(t => `<span class="cc-tag" style="font-weight:600">&#10003; ${esc(t)}</span>`).join('')}</div>` : ''}
+
+    <div class="cc-cols">
+      <div class="cc-col offer">
+        <h3 style="margin:0 0 8px;font-size:16px;color:#15803D">What I Can Offer (${offers.length})</h3>
+        ${renderList(offers, 'No Offers ticked yet. Tap chips in <a href="#/pulse">Quick Survey</a> or any plane in the Full Matrix to populate this side.')}
+      </div>
+      <div class="cc-col need">
+        <h3 style="margin:0 0 8px;font-size:16px;color:#4F46E5">What I Could Use a Hand With (${needs.length})</h3>
+        ${renderList(needs, 'No Needs ticked yet. Tap chips in <a href="#/pulse">Quick Survey</a> or any plane in the Full Matrix to populate this side.')}
+      </div>
+    </div>
+
+    <p style="margin:14px 0 0;font-size:11.5px;color:var(--ink-soft);border-top:1px dashed var(--rule);padding-top:10px">
+      Private A/B life &amp; stability scores are excluded from this card. Only Offer &amp; Need capacity is shown.
+    </p>
+  </div>`;
+}
+
+function buildCommunityCardPlainText(){
+  const { offers, needs } = collectCommunityCardEntries();
+  const name = (STATE['label|name'] || '').trim() || 'Community Member';
+  const loc = (STATE['label|location'] || '').trim() || 'Local area not set';
+  const status = (STATE['card|status'] || 'available') === 'paused' ? 'PAUSED (taking a breather)' : 'AVAILABLE';
+  const review = STATE['card|review'] || '90 days';
+  const updated = STATE['card|updated_at'] || new Date().toISOString().slice(0,10);
+  const visId = STATE['card|visibility'] || 'coordinator';
+  const visObj = CC_VISIBILITY_OPTS.find(v => v.id === visId) || CC_VISIBILITY_OPTS[1];
+  const method = STATE['contact|method'] || 'Via local coordinator only';
+  const detail = (STATE['contact|detail'] || '').trim();
+  const bio = (STATE['card|bio'] || '').trim();
+  const rhythms = Array.isArray(STATE['card|offer_rhythm']) ? STATE['card|offer_rhythm'] : [];
+  const urgency = Array.isArray(STATE['card|need_urgency']) ? STATE['card|need_urgency'] : [];
+  const reach = Array.isArray(STATE['card|reach']) ? STATE['card|reach'] : [];
+  const trust = Array.isArray(STATE['card|trust']) ? STATE['card|trust'] : [];
+  const showBlockers = STATE['card|show_blockers'] !== '0';
+
+  const contactLine = (method === 'No contact needed' || method === 'Via local coordinator only')
+    ? method : (detail ? `${method}: ${detail}` : method);
+
+  const lines = [
+    `COMMUNITY RESUME CARD — ${name} (${loc})`,
+    `Status: ${status} | Updated: ${updated} | Review window: ${review}`,
+    `Contact: ${contactLine} | Visibility: ${visObj.label}`
+  ];
+  if(bio) lines.push(`Note: ${bio}`);
+  if(rhythms.length) lines.push(`Offer rhythm: ${rhythms.join(', ')}`);
+  if(urgency.length) lines.push(`Need timing: ${urgency.join(', ')}`);
+  if(reach.length) lines.push(`Reach / mode: ${reach.join(', ')}`);
+  if(trust.length) lines.push(`Checks & licences: ${trust.join(', ')}`);
+
+  lines.push('', `WHAT I CAN OFFER (${offers.length}):`);
+  if(!offers.length) lines.push('- (none selected yet)');
+  offers.forEach(it => {
+    let row = `- ${it.title}${it.rating ? ` [${it.rating}/5]` : ''}`;
+    if(it.tags.length) row += `: ${it.tags.join('; ')}`;
+    if(showBlockers && it.blockers.length) row += ` (blocked by: ${it.blockers.join(', ')})`;
+    lines.push(row);
+  });
+
+  lines.push('', `WHAT I COULD USE A HAND WITH (${needs.length}):`);
+  if(!needs.length) lines.push('- (none selected yet)');
+  needs.forEach(it => {
+    let row = `- ${it.title}${it.rating ? ` [${it.rating}/5]` : ''}`;
+    if(it.tags.length) row += `: ${it.tags.join('; ')}`;
+    if(showBlockers && it.blockers.length) row += ` (blocked by: ${it.blockers.join(', ')})`;
+    lines.push(row);
+  });
+
+  lines.push('', '(Private A/B survey scores omitted — Body of Man Community Welfare Survey)');
+  return lines.join('\n');
+}
+
+function viewCommunityCard(){
+  if(!STATE['card|updated_at']) STATE['card|updated_at'] = new Date().toISOString().slice(0,10);
+  const status = STATE['card|status'] || 'available';
+  const review = STATE['card|review'] || '90 days';
+  const visId = STATE['card|visibility'] || 'coordinator';
+  const method = STATE['contact|method'] || 'Via local coordinator only';
+  const rhythms = Array.isArray(STATE['card|offer_rhythm']) ? STATE['card|offer_rhythm'] : [];
+  const urgency = Array.isArray(STATE['card|need_urgency']) ? STATE['card|need_urgency'] : [];
+  const reach = Array.isArray(STATE['card|reach']) ? STATE['card|reach'] : [];
+  const trust = Array.isArray(STATE['card|trust']) ? STATE['card|trust'] : [];
+  const showBlockers = STATE['card|show_blockers'] !== '0';
+
+  const multiChips = (group, opts, selected) => opts.map(o =>
+    `<button type="button" class="cc-chip${selected.includes(o)?' on':''}" data-cc-multi="${group}" data-val="${esc(o)}">${esc(o)}</button>`
+  ).join('');
+
+  return `
+  <div class="planehead cc-no-print" style="border-color:#15803D">
+    <p class="eyebrow">Community Resume &middot; Offers &amp; Needs Only</p>
+    <h1>My Community Card</h1>
+    <p>A clean 1-page summary of what you can offer and what you could use a hand with. Your private A/B life &amp; distress scores never appear here.</p>
+  </div>
+
+  <div class="cc-grid">
+    <aside class="cc-panel cc-no-print" aria-label="Community Card settings">
+      <div class="cc-sec">
+        <span class="cc-lbl">1. Status &amp; Freshness (Bread Rule)</span>
+        <div class="cc-chips" style="margin-bottom:10px">
+          <button type="button" class="cc-chip${status!=='paused'?' on-ok':''}" data-cc-single="card|status" data-val="available">&#9679; Available right now</button>
+          <button type="button" class="cc-chip${status==='paused'?' on-warn':''}" data-cc-single="card|status" data-val="paused">&#9208; Paused &mdash; taking a breather</button>
+        </div>
+        <span class="cc-lbl" style="margin-top:8px">Review / Refresh Window</span>
+        <div class="cc-chips">
+          ${CC_REVIEW_OPTS.map(r => `<button type="button" class="cc-chip${review===r?' on':''}" data-cc-single="card|review" data-val="${esc(r)}">${esc(r)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="cc-sec">
+        <span class="cc-lbl">2. Name, Area &amp; Short Note</span>
+        <div style="display:grid;gap:8px">
+          <input type="text" class="cc-in" id="cc_name" placeholder="Name or alias (e.g. Sam)" value="${esc(STATE['label|name']||'')}">
+          <input type="text" class="cc-in" id="cc_loc" placeholder="Town, suburb or postcode (e.g. Coonabarabran 2357)" value="${esc(STATE['label|location']||'')}">
+          <input type="text" class="cc-in" id="cc_bio" placeholder="Optional 1-line intro (e.g. Retired sparky, happy to lend tools or give lifts)" value="${esc(STATE['card|bio']||'')}">
+        </div>
+      </div>
+
+      <div class="cc-sec">
+        <span class="cc-lbl">3. Preferred Contact &amp; Visibility</span>
+        <div class="cc-chips" style="margin-bottom:8px">
+          ${CC_CONTACT_METHODS.map(m => `<button type="button" class="cc-chip${method===m?' on':''}" data-cc-single="contact|method" data-val="${esc(m)}">${esc(m)}</button>`).join('')}
+        </div>
+        ${(method !== 'No contact needed' && method !== 'Via local coordinator only') ? `<input type="text" class="cc-in" id="cc_contact_detail" placeholder="Phone number, SMS, or email to show on card" value="${esc(STATE['contact|detail']||'')}" style="margin-bottom:10px">` : ''}
+        <span class="cc-lbl" style="margin-top:8px">Who Can See This</span>
+        <div class="cc-chips">
+          ${CC_VISIBILITY_OPTS.map(v => `<button type="button" class="cc-chip${visId===v.id?' on':''}" data-cc-single="card|visibility" data-val="${esc(v.id)}">${esc(v.label)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="cc-sec">
+        <span class="cc-lbl">4. When (Offer Rhythm &amp; Need Timing)</span>
+        <div class="cc-chips" style="margin-bottom:10px">${multiChips('card|offer_rhythm', CC_OFFER_RHYTHMS, rhythms)}</div>
+        <span class="cc-lbl" style="margin-top:6px">Need Urgency</span>
+        <div class="cc-chips">${multiChips('card|need_urgency', CC_NEED_URGENCY, urgency)}</div>
+      </div>
+
+      <div class="cc-sec">
+        <span class="cc-lbl">5. Where &amp; How (Reach / Mode)</span>
+        <div class="cc-chips">${multiChips('card|reach', CC_REACH_MODES, reach)}</div>
+      </div>
+
+      <div class="cc-sec">
+        <span class="cc-lbl">6. Optional Checks &amp; Licences (<a href="#/safety" style="color:var(--focus)">Safety Guide</a>)</span>
+        <div class="cc-chips">${multiChips('card|trust', CC_TRUST_TICKS, trust)}</div>
+      </div>
+
+      <div class="cc-sec">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
+          <input type="checkbox" id="cc_show_blockers"${showBlockers?' checked':''}>
+          <span>Show what's blocking me on the card (helps coordinators remove bottlenecks)</span>
+        </label>
+      </div>
+    </aside>
+
+    <div>
+      <div id="cc_preview_host">${buildCommunityCardHTML()}</div>
+      <div class="navrow cc-no-print" style="margin-top:14px;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="cc_copy_btn">&#128203; Copy Plain Text</button>
+        <button type="button" class="btn ghost" onclick="window.print()">&#128438; Print / Save PDF Card</button>
+        <a class="btn ghost" href="#/pulse">Edit Quick Survey &rarr;</a>
+        <a class="btn ghost" href="#/results">Back to Results</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function wireCommunityCard(){
+  const stamp = () => { STATE['card|updated_at'] = new Date().toISOString().slice(0,10); queueSave(); };
+  const refreshPreview = () => {
+    const host = document.getElementById('cc_preview_host');
+    if(host) host.innerHTML = buildCommunityCardHTML();
+  };
+
+  document.querySelectorAll('[data-cc-single]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      STATE[btn.dataset.ccSingle] = btn.dataset.val;
+      stamp();
+      render({ preserveScroll: true });
+    });
+  });
+
+  document.querySelectorAll('[data-cc-multi]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.ccMulti;
+      const val = btn.dataset.val;
+      const cur = Array.isArray(STATE[k]) ? STATE[k].slice() : [];
+      const idx = cur.indexOf(val);
+      if(idx >= 0) cur.splice(idx, 1); else cur.push(val);
+      STATE[k] = cur;
+      stamp();
+      btn.classList.toggle('on', idx < 0);
+      refreshPreview();
+    });
+  });
+
+  const bindInput = (id, key) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('input', () => {
+      STATE[key] = el.value;
+      stamp();
+      refreshPreview();
+    });
+  };
+  bindInput('cc_name', 'label|name');
+  bindInput('cc_loc', 'label|location');
+  bindInput('cc_bio', 'card|bio');
+  bindInput('cc_contact_detail', 'contact|detail');
+
+  const blk = document.getElementById('cc_show_blockers');
+  if(blk){
+    blk.addEventListener('change', () => {
+      STATE['card|show_blockers'] = blk.checked ? '1' : '0';
+      stamp();
+      refreshPreview();
+    });
+  }
+
+  const copyBtn = document.getElementById('cc_copy_btn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', async () => {
+      const txt = buildCommunityCardPlainText();
+      try {
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(txt);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+        }
+        copyBtn.textContent = '✓ Copied to clipboard!';
+        setTimeout(() => { copyBtn.innerHTML = '&#128203; Copy Plain Text'; }, 2000);
+      } catch(e){
+        copyBtn.textContent = 'Copy failed — use Print/PDF';
+      }
+    });
+  }
+}
+
 function viewGuide(){
   return `
   <div class="planehead" style="border-bottom:2px solid #DCE4F8;padding-bottom:20px">
@@ -6906,6 +7405,7 @@ function render(opts){
       v.innerHTML=viewResults();
     }
   }
+  else if(h.startsWith('#/card')){ currentPlane=null; v.className='wrap wide'; v.innerHTML=viewCommunityCard(); wireCommunityCard(); }
   else if(h.startsWith('#/culture')) v.innerHTML=viewCulture();
   else if(h.startsWith('#/guide')) v.innerHTML=viewGuide();
   else if(h.startsWith('#/framework') || h.startsWith('#/matrix')) v.innerHTML=viewFramework();
