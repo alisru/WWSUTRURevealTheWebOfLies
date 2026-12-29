@@ -7,7 +7,7 @@
 
 <url>
   <loc>https://wwsutru.vercel.app/index.html</loc>
-  <lastmod>2026-08-20T17:22:32+00:00</lastmod>
+  <lastmod>2026-12-13T21:17:42+00:00</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
@@ -26,13 +26,28 @@
   <priority>0.80</priority>
 </url>
 <url>
+  <loc>https://wwsutru.vercel.app/privacy.html</loc>
+  <lastmod>2026-12-13T21:17:34+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
   <loc>https://wwsutru.vercel.app/search.html</loc>
   <lastmod>2025-10-18T09:08:13+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
+  <loc>https://wwsutru.vercel.app/terms.html</loc>
+  <lastmod>2026-12-13T21:17:34+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://wwsutru.vercel.app/welfare-survey%20-%20Copy%20(2).html</loc>
+  <lastmod>2026-12-05T01:15:11+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
   <loc>https://wwsutru.vercel.app/welfare-survey.html</loc>
-  <lastmod>2026-11-29T23:45:51+00:00</lastmod>
+  <lastmod>2026-12-20T22:29:05+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
@@ -67,7 +82,7 @@
 </url>
 <url>
   <loc>https://wwsutru.vercel.app/InfoWar/index.html</loc>
-  <lastmod>2026-12-03T23:32:01+00:00</lastmod>
+  <lastmod>2026-12-29T01:41:12+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
@@ -701,8 +716,13 @@
   <priority>0.64</priority>
 </url>
 <url>
+  <loc>https://wwsutru.vercel.app/InfoWar/ai-mechanics_fear.html</loc>
+  <lastmod>2026-12-29T01:41:21+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
   <loc>https://wwsutru.vercel.app/InfoWar/AIDistrust.html</loc>
-  <lastmod>2025-12-31T00:43:03+00:00</lastmod>
+  <lastmod>2026-12-29T01:41:12+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>

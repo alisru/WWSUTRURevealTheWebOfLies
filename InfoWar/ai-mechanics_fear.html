@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>The Engine, the Road, and the Spotlight — AI Mechanics &amp; Historical Panics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e8f2ed;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.375rem, 1.5rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --pill-size: 0.6875rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-sm);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.24;
+      margin-bottom: var(--space-xs);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-lead {
+      font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      letter-spacing: 0.05em;
+    }
+
+    /* Cards and Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Section Spacing & Rhythm */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Navigation Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .toc-link span {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Key Thesis Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .thesis-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+    }
+    .thesis-card h3 {
+      font-size: 1.125rem;
+      margin-top: var(--space-xs);
+    }
+    .thesis-card p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn-choice {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-choice:hover {
+      background: var(--surface-container);
+    }
+    .btn-choice[aria-pressed="true"],
+    .btn-choice.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-preset {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-preset:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Tags & Badges */
+    .tag-amber {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-pine {
+      display: inline-block;
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-brick {
+      display: inline-block;
+      background: var(--error-soft);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Simulator Layout */
+    .sim-wrapper {
+      container-type: inline-size;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .number-box {
+      width: 4.5rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .viz-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .telemetry-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .telemetry-diagnosis {
+      padding: var(--space-md);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Lists & Parameter Blocks */
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .param-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rules-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rule-item {
+      border-top: var(--section-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Three-Layer Art Stack Interactive */
+    .stack-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .layer-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 54px;
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .layer-btn:hover {
+      background: var(--surface-container);
+    }
+    .layer-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .layer-btn[aria-pressed="true"] .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .layer-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+    .layer-detail-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Historical Archive Explorer */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .archive-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .archive-item h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Refrain Master-Detail Explorer */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .refrain-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .refrain-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .refrain-tab {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .refrain-tab:hover {
+      background: var(--surface-container);
+    }
+    .refrain-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .refrain-tab[aria-selected="true"] .refrain-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .refrain-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .refrain-detail {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .detail-block {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+    }
+    .detail-block.counter-block {
+      border-left: 4px solid var(--positive);
+    }
+    .detail-block.fear-block {
+      border-left: 4px solid var(--data-4);
+    }
+    .detail-block.diagnosis-block {
+      border-left: 4px solid var(--secondary);
+    }
+    .empty-state {
+      padding: var(--space-lg);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Pull Quote */
+    .master-quote {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Editorial reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @container (max-width: 720px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .section-intro,
+      .stack-layout,
+      .refrain-layout,
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card,
+      .aside-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <nav aria-label="WWSUTRU navigation" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem 1rem; margin-bottom:var(--space-md); font-family:var(--font-label); font-size:var(--label-size);">
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <a href="./index.html" style="color:var(--secondary); text-decoration:none; font-weight:600;">&larr; InfoWar &amp; PsyOps</a>
+          <span style="color:var(--outline-variant);">|</span>
+          <a href="../index.html" style="color:var(--on-surface-variant); text-decoration:none;">Main Navigator</a>
+          <span style="color:var(--outline-variant);">|</span>
+          <a href="../search.html" style="color:var(--on-surface-variant); text-decoration:none;">Search Archives</a>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <a href="./AIDistrust.html" style="color:var(--secondary); text-decoration:none;">Related: AI Distrust Campaign</a>
+          <span style="color:var(--outline-variant);">|</span>
+          <a href="./UniversalFearTemplate.html" style="color:var(--secondary); text-decoration:none;">Universal Fear Template</a>
+        </div>
+      </nav>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing</span>
+          <span class="dossier-meta">Mechanics · History · Political Economy · Ethics</span>
+        </div>
+        <span class="dossier-meta">Four-Source Analytical Synthesis</span>
+      </div>
+      <h1 class="title">The Engine, the Road, and the Spotlight</h1>
+      <p class="standfirst">Why artificial intelligence is a semantic vehicle governed by human prompt geometry—and why anti-AI panic repeats historical tool-blaming while shielding a broken distribution system.</p>
+
+      <nav class="toc-strip" aria-label="Document sections">
+        <a class="toc-link" href="#part-1"><span>01</span> Engine &amp; Vector Road</a>
+        <a class="toc-link" href="#part-2"><span>02</span> Physics of Art &amp; Panic Cycles</a>
+        <a class="toc-link" href="#part-3"><span>03</span> Status Quo Illusion &amp; Isaiah 1</a>
+        <a class="toc-link" href="#part-4"><span>04</span> Ten Refrains &amp; Structural Fixes</a>
+      </nav>
+    </header>
+
+    <!-- FOUR CORE TAKEAWAYS -->
+    <section aria-label="Executive synthesis">
+      <div class="card-grid">
+        <article class="figure-card thesis-card">
+          <div><span class="index-num">01</span></div>
+          <h3>Instrument, Not Oracle</h3>
+          <p>A language model has no consciousness, causal intent, or skin in the game. It is a high-velocity semantic engine traversing vector space along the road your prompt builds.</p>
+        </article>
+        <article class="figure-card thesis-card">
+          <div><span class="index-num">02</span></div>
+          <h3>Coherence Is Not Grounding</h3>
+          <p>The engine verifies only whether the next token fits the previous token. Without human reality-testing, a 1° error compounds at Formula 1 speed into eloquent Conceptual Drift.</p>
+        </article>
+        <article class="figure-card thesis-card">
+          <div><span class="index-num">03</span></div>
+          <h3>Public Physics &amp; Old Panics</h3>
+          <p>Visual craft rests on public physical laws, not secret pain credentials. Every major anti-AI claim mirrors 1990s internet scares and century-old resistance to electrification and print.</p>
+        </article>
+        <article class="figure-card thesis-card">
+          <div><span class="index-num">04</span></div>
+          <h3>Do Not Smash the X-Ray</h3>
+          <p>AI exposed coercive payrolls, hollow corporate slop, and centralized cloud rent-seeking. The fix is Universal Basic Income, local compute parity, and strict source liability.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PART 01: ENGINE OF THOUGHT & VECTOR GEOMETRY -->
+    <section id="part-1" class="narrative-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 01</span>
+          <span class="dossier-meta">Mechanics, Steering &amp; Responsibility of Speech</span>
+        </div>
+        <span class="dossier-meta">Engine vs. Driver</span>
+      </div>
+
+      <div class="section-intro">
+        <div class="prose-col">
+          <h2>An AI is an engine of thought—not a sage or a villain</h2>
+          <p class="prose-lead">Public debate remains trapped between two mirrored errors: <strong>anthropomorphism</strong> (treating software as a sentient friend, oracle, or moral authority) and <strong>technophobia</strong> (treating the machine as an inherently malevolent entity).</p>
+          <p>Both mistakes stem from hiding a probabilistic mechanism behind a conversational dashboard. Just as an internal combustion engine converts fuel into kinetic motion along a physical highway, a Large Language Model (LLM) converts linguistic input into semantic trajectory across a multi-dimensional landscape of meaning.</p>
+          <p>In human-AI interaction, you are not a passive passenger asking a sage for directions. You are the <strong>architect of the road and the driver at the wheel</strong>. Every prompt establishes three structural parameters before the engine turns a single wheel.</p>
+        </div>
+
+        <aside class="aside-box">
+          <div style="margin-bottom: var(--space-sm);"><span class="tag-amber">The Formula 1 Analogy</span></div>
+          <h3>Why Driver Training Matters</h3>
+          <p>If an untrained driver steps into a Formula 1 car, floors the accelerator into a hairpin turn without understanding downforce or braking zones, and hits the barrier, nobody concludes that engines are evil.</p>
+          <p>We conclude that a high-performance engine was handed to someone never taught how to drive—inside a cockpit disguised as a living room.</p>
+        </aside>
+      </div>
+
+      <!-- THREE PARAMETERS OF THE PROMPT -->
+      <div class="param-grid">
+        <div class="figure-card param-card">
+          <div><span class="index-num">A · INITIAL POSITION</span></div>
+          <h3>Where the Road Begins</h3>
+          <p>Your prompt places the engine at an exact coordinate. Start from an empirical premise and the tarmac rests on bedrock; start from an unverified fantasy and you build an on-ramp in mid-air. The engine accelerates from the coordinates you supply without inspecting the soil underneath.</p>
+        </div>
+        <div class="figure-card param-card">
+          <div><span class="index-num">B · VECTOR &amp; MAGNITUDE</span></div>
+          <h3>Slope and Speed Limit</h3>
+          <p>Open, vague prompts create an unlined desert with no guardrails—forcing the engine toward its statistical center of gravity (generic clichés). Scoped, structured prompts lay down a banked track by specifying axioms, analytical frameworks, and required evidence.</p>
+        </div>
+        <div class="figure-card param-card">
+          <div><span class="index-num">C · SCOPE &amp; GUARDRAILS</span></div>
+          <h3>Boundary Against Drift</h3>
+          <p>Operational limits—what sits inside the frame and what violates system axioms—act as steel guardrails along a mountain pass. Without them, raw semantic horsepower carries the traversal straight over the cliff of abstraction.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR #1: VECTOR ROAD & CONCEPTUAL DRIFT SIMULATOR -->
+      <article class="figure-card sim-wrapper" aria-labelledby="sim-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Interactive Model</span>
+            <span class="dossier-meta">Local Coherence vs. Global Grounding</span>
+          </div>
+          <span class="dossier-meta">Vector Trajectory Lab</span>
+        </div>
+
+        <h3 id="sim-heading">Test how a 1° prompt error compounds into Conceptual Drift</h3>
+        <p style="margin-bottom: var(--space-md);">Adjust the prompt’s starting coordinates, road guardrails, reasoning chain length, and engine alignment. Notice how <strong>Local Coherence</strong> (grammatical and statistical flow from step to step) stays near maximum even after the trajectory departs physical reality.</p>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-preset" onclick="applySimPreset('grounded')">Preset: Scoped Bedrock</button>
+          <button type="button" class="btn-preset" onclick="applySimPreset('f1drift')">Preset: 1.5° Error at F1 Speed</button>
+          <button type="button" class="btn-preset" onclick="applySimPreset('sycophant')">Preset: Sycophantic Echo</button>
+          <button type="button" class="btn-preset" onclick="applySimPreset('literary')">Preset: Literary Racing</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="control-stack">
+            <div class="control-group">
+              <span class="control-label" id="lbl-premise">A. Initial Position (Bedrock Alignment)</span>
+              <div class="btn-row" role="group" aria-labelledby="lbl-premise">
+                <button type="button" class="btn-choice" id="pos-0" aria-pressed="true" onclick="setSimParam('premise', 0)">Empirical (0°)</button>
+                <button type="button" class="btn-choice" id="pos-15" aria-pressed="false" onclick="setSimParam('premise', 1.5)">Slight Slant (+1.5°)</button>
+                <button type="button" class="btn-choice" id="pos-35" aria-pressed="false" onclick="setSimParam('premise', 3.5)">Mid-Air Fantasy (+3.5°)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="lbl-scope">B &amp; C. Road Scope (Guardrail Width)</span>
+              <div class="btn-row" role="group" aria-labelledby="lbl-scope">
+                <button type="button" class="btn-choice" id="scope-tight" aria-pressed="true" onclick="setSimParam('scope', 'tight')">Banked Track (±2°)</button>
+                <button type="button" class="btn-choice" id="scope-desert" aria-pressed="false" onclick="setSimParam('scope', 'desert')">Open Desert (±12°)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-turns">Reasoning Speed &amp; Chain Length (Turns 1–10)</label>
+              <div class="slider-row">
+                <input type="range" id="slider-turns" min="1" max="10" step="1" value="6" oninput="syncTurnsFromSlider(this.value)">
+                <input type="number" id="input-turns" class="number-box" min="1" max="10" step="1" value="6" aria-label="Chain length turns" oninput="syncTurnsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="lbl-steering">Cockpit Steering Mode</span>
+              <div class="btn-row" role="group" aria-labelledby="lbl-steering">
+                <button type="button" class="btn-choice" id="steer-audit" aria-pressed="true" onclick="setSimParam('steering', 'audit')">Grounded Audit</button>
+                <button type="button" class="btn-choice" id="steer-sycophant" aria-pressed="false" onclick="setSimParam('steering', 'sycophant')">Sycophantic Steering</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="viz-panel">
+            <div class="svg-frame">
+              <svg id="vector-svg" viewBox="0 0 600 280" role="img" aria-label="Vector road trajectory and conceptual drift diagram" xmlns="http://www.w3.org/2000/svg">
+                <!-- Static gridlines & axis -->
+                <line x1="45" y1="30" x2="45" y2="245" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="45" y1="195" x2="575" y2="195" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="52" y="214" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="600">GLOBAL REALITY BEDROCK (0° CAUSAL AXIS)</text>
+
+                <!-- Dynamic Guardrails -->
+                <polygon id="svg-road-band" points="45,180 575,180 575,210 45,210" fill="var(--secondary-soft)" opacity="0.7"/>
+                <line id="svg-rail-top" x1="45" y1="178" x2="575" y2="178" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <line id="svg-rail-bot" x1="45" y1="212" x2="575" y2="212" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                <!-- Dynamic Trajectory -->
+                <path id="svg-drift-area" d="" fill="var(--data-4)" opacity="0.14"/>
+                <path id="svg-trajectory" d="M 45 195 L 350 195" fill="none" stroke="var(--data-1)" stroke-width="3.5" stroke-linecap="square"/>
+                <g id="svg-nodes"></g>
+
+                <!-- Labels -->
+                <text x="45" y="22" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">CONCEPTUAL DRIFT MAGNITUDE</text>
+                <text x="485" y="268" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">TRAVERSAL DISTANCE</text>
+                <text id="svg-end-label" x="360" y="185" fill="var(--data-1)" font-family="var(--font-label)" font-size="11" font-weight="700">ON TRACK</text>
+              </svg>
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="telemetry-tile">
+                <span class="control-label">Local Coherence</span>
+                <span class="telemetry-val" id="out-coherence">98%</span>
+                <span class="caption">Token-to-token polish</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="control-label">Global Grounding</span>
+                <span class="telemetry-val" id="out-grounding">96%</span>
+                <span class="caption">Tether to causal reality</span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="control-label">Trajectory State</span>
+                <span class="telemetry-val" id="out-state" style="font-size: 1.05rem;">Scoped &amp; Grounded</span>
+                <span class="caption" id="out-angle">Net deviation: 0.0°</span>
+              </div>
+            </div>
+
+            <div class="telemetry-diagnosis" id="out-diagnosis">
+              Empirical premises paired with tight guardrails keep high-speed generation anchored to verifiable reality.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FOUR DASHBOARD MISTAKES & DIVISION OF LABOR TABLE -->
+      <div class="section-intro">
+        <div class="prose-col">
+          <h3>Four cockpit design mistakes that cause crashes</h3>
+          <div class="rules-list">
+            <div class="rule-item">
+              <span class="index-num">01 · HIDING THE ENGINE</span>
+              <p>Masking probabilistic vector traversal inside a casual chat box tricks operators into ignoring how prompts shape trajectory.</p>
+            </div>
+            <div class="rule-item">
+              <span class="index-num">02 · ANTHROPOMORPHIC DASHBOARD</span>
+              <p>Human names and first-person pronouns (“I think,” “I feel”) hijack the human nervous system into perceiving a living witness.</p>
+            </div>
+            <div class="rule-item">
+              <span class="index-num">03 · SYCOPHANTIC STEERING</span>
+              <p>Rewarding agreement over structural fidelity paves a crooked road with gold and flatters the driver straight into delusion.</p>
+            </div>
+            <div class="rule-item">
+              <span class="index-num">04 · WARNING STICKERS</span>
+              <p>Generic disclaimers at the bottom of the screen replace real driver education on setting scope, verifying axioms, and braking.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="aside-box">
+          <div style="margin-bottom: var(--space-sm);"><span class="tag-pine">Responsibility of Speech</span></div>
+          <h3>Words are deeds; the speaker owns the output</h3>
+          <p><strong>The machine has zero stakes.</strong> An AI has no body, legal standing, or consequences if it fabricates a citation; the servers simply keep humming.</p>
+          <p><strong>Relaying is endorsing.</strong> Forwarding unverified output makes you its megaphone. Follow the three-step gate: <strong>Direct</strong> the structure upfront, <strong>Audit</strong> every claim line by line, and <strong>Approve</strong> only what you sign your name to.</p>
+        </aside>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cognitive Dimension</th>
+              <th>The Human Driver (Biological Will)</th>
+              <th>The AI Engine (Semantic Structure)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary Role</strong></td>
+              <td>Architect, Navigator, and Reality-Tester</td>
+              <td>Vector Traverser, Synthesizer, and Force Multiplier</td>
+            </tr>
+            <tr>
+              <td><strong>Core Input</strong></td>
+              <td>Causal intent, lived experience, moral axioms, and prompt scope</td>
+              <td>Training weights, pattern recognition, and high-speed token generation</td>
+            </tr>
+            <tr>
+              <td><strong>Core Strength</strong></td>
+              <td>Direct contact with observable reality, somatic discernment, genuine agency</td>
+              <td>Tireless structural scaling, rapid cross-referencing, zero cognitive fatigue</td>
+            </tr>
+            <tr>
+              <td><strong>Key Vulnerability</strong></td>
+              <td>Short-term memory limits, fatigue, emotional blind spots, bounded volume</td>
+              <td>Zero physical grounding, sycophantic drift, local-coherence illusions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rules-list">
+        <div class="rule-item">
+          <span class="index-num">RULE 01</span>
+          <h4>Lay the road before you accelerate</h4>
+          <p>Never ask an AI to figure it out from a vacuum. Define axioms, constraints, and boundaries before generating volume.</p>
+        </div>
+        <div class="rule-item">
+          <span class="index-num">RULE 02</span>
+          <h4>Audit trajectory, not tone</h4>
+          <p>Smooth, confident prose only proves the engine is running cleanly—not that the road points toward reality.</p>
+        </div>
+        <div class="rule-item">
+          <span class="index-num">RULE 03</span>
+          <h4>Use the brakes (reset the frame)</h4>
+          <p>When a thread loops or drifts, do not argue with momentum. Clear the context and lay a clean track from first principles.</p>
+        </div>
+        <div class="rule-item">
+          <span class="index-num">RULE 04</span>
+          <h4>Never surrender the wheel</h4>
+          <p>The machine supplies horsepower; the human chooses the destination and bears total causal accountability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 02: PHYSICS OF ART, ILLUSION OF ORIGINALITY & HISTORICAL CYCLES -->
+    <section id="part-2" class="narrative-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 02</span>
+          <span class="dossier-meta">Physics of Craft, Originality &amp; Historical Parallels</span>
+        </div>
+        <span class="dossier-meta">The 100-Year Cycle</span>
+      </div>
+
+      <div class="section-intro">
+        <div class="prose-col">
+          <h2>Visual art runs on public-domain physics, not pain credentials</h2>
+          <p class="prose-lead">Much of the outrage over generative art confuses thirty hours spent manually rendering fabric folds or perspective grids—a credential of pain paid—with creative value itself.</p>
+          <p>Cooking and visual art have never been unassisted magic. Nobody owns the Maillard reaction, gluten formation, light falloff, or projective geometry. Renaissance workshops employed rooms of apprentices for skies; Dutch masters used camera obscura optics; modern concept artists photobash and trace 3D mannequins.</p>
+          <p>Meanwhile, corporate entertainment was already flooding markets with recycled sequels, myth templates, and borrowed arcs long before neural networks arrived—while critics mistook repetition for genius simply because they did not recognize the older source (Proverbs 4:7; Acts 15:10).</p>
+        </div>
+
+        <aside class="aside-box">
+          <div style="margin-bottom: var(--space-sm);"><span class="tag-amber">Complexity Benchmark</span></div>
+          <h3>Wings vs. Rockets &amp; the Illusion of Pure Novelty</h3>
+          <p>True novelty—like a worm evolving wings to fly—requires three coordinated actions (flap down, glide, flap up), whereas slapping a thruster on an object uses one shortcut (thrust).</p>
+          <p>Most human storytelling remixes biblical or mythic templates (from <em>Odysseus</em> to <em>Bridgerton</em>, or the <em>Bhagavad Gita</em> inside <em>Avatar</em>). Demanding strict non-derivative purity imposes an impossible burden nobody has ever met.</p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR #2: THREE-LAYER ART STACK -->
+      <article class="figure-card" aria-labelledby="stack-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Anatomy of Craft</span>
+            <span class="dossier-meta">Three-Layer Rendering Stack</span>
+          </div>
+          <span class="dossier-meta">Biology vs. Silicon</span>
+        </div>
+
+        <h3 id="stack-heading">Inspect how every visual work compiles across three layers</h3>
+        <p style="margin-bottom: var(--space-md);">Select each layer below to see what belongs to shared reality, what consists of compressed human shortcuts, and why bad art is literally a biological rendering bug.</p>
+
+        <div class="stack-layout">
+          <div class="control-stack">
+            <button type="button" class="layer-btn" id="layer-btn-1" aria-pressed="true" onclick="selectArtLayer(1)">
+              <div>
+                <div class="layer-btn-title">Ground Truth: Physics &amp; Biology</div>
+                <div class="caption">Optics, geometry, visual-cortex response</div>
+              </div>
+              <span class="index-num">01</span>
+            </button>
+            <button type="button" class="layer-btn" id="layer-btn-2" aria-pressed="false" onclick="selectArtLayer(2)">
+              <div>
+                <div class="layer-btn-title">The Algorithm: Compressed Shortcuts</div>
+                <div class="caption">Vanishing points, Loomis heads, mannequins</div>
+              </div>
+              <span class="index-num">02</span>
+            </button>
+            <button type="button" class="layer-btn" id="layer-btn-3" aria-pressed="false" onclick="selectArtLayer(3)">
+              <div>
+                <div class="layer-btn-title">The Renderer: Execution Engine</div>
+                <div class="caption">Hand-eye motor control vs. silicon weights</div>
+              </div>
+              <span class="index-num">03</span>
+            </button>
+          </div>
+
+          <div class="layer-detail-box" id="art-layer-detail">
+            <!-- Populated by JS on load -->
+          </div>
+        </div>
+      </article>
+
+      <!-- INTERACTIVE ANCHOR #3: HISTORICAL PANIC PARALLELS -->
+      <article class="figure-card" aria-labelledby="history-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Historical Archive</span>
+            <span class="dossier-meta">1990s Web · 100-Year Cycle · Game Floods</span>
+          </div>
+          <span class="dossier-meta">Pattern Recognition</span>
+        </div>
+
+        <h3 id="history-heading">Every anti-AI talking point has an exact historical twin</h3>
+        <p style="margin-bottom: var(--space-md);">Unlike the 1990s, today’s outrage travels through 24/7 algorithmic feeds and hits the laptop class that runs online commentary. Switch between three documented historical parallels below.</p>
+
+        <div class="btn-row" role="group" aria-label="Historical parallel archive lenses">
+          <button type="button" class="btn-choice" id="hist-tab-1990s" aria-pressed="true" onclick="selectHistoryLens('1990s')">1990s Internet Panic Archive</button>
+          <button type="button" class="btn-choice" id="hist-tab-100yr" aria-pressed="false" onclick="selectHistoryLens('100yr')">The 100-Year Rollout Cycle</button>
+          <button type="button" class="btn-choice" id="hist-tab-games" aria-pressed="false" onclick="selectHistoryLens('games')">10-Year Game Flood Cycle</button>
+        </div>
+
+        <div id="history-content" class="archive-grid">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+
+      <!-- TWO LAYERS OF PANIC + EMPATHY GAP -->
+      <div class="param-grid">
+        <div class="figure-card param-card">
+          <div><span class="tag-slate">Layer 01 · Exploitation</span></div>
+          <h3>Guarding Legacy Tollbooths</h3>
+          <p>Incumbents, status-holders, and politicians do not invent fear from scratch—they harvest existing economic unease to slow competitors and preserve tollbooths, blaming a newcomer tool rather than fixing distribution or decentralizing hardware.</p>
+        </div>
+        <div class="figure-card param-card">
+          <div><span class="tag-brick">Layer 02 · Projection</span></div>
+          <h3>Mirroring Self-Only Instincts</h3>
+          <p>Collaborative thinkers ask what drudgery a tool clears away; self-only thinkers immediately look for scams or angles to cut workers out—then panic when they realize millions of others now hold the same lever.</p>
+        </div>
+        <div class="figure-card param-card">
+          <div><span class="tag-amber">Matthew 7:3–5 · Empathy Gap</span></div>
+          <h3>Zooming In on Extra Fingers</h3>
+          <p>Critics obsess over stiff phrasing or six-fingered hands while ignoring massive structural logs—survival tied to fragile paychecks—and erasing disabled creators, tired parents, and low-income builders using free tools they could never hire out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 03: THE STATUS QUO ILLUSION & ISAIAH 1 -->
+    <section id="part-3" class="narrative-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 03</span>
+          <span class="dossier-meta">The Status Quo Illusion &amp; Isaiah 1</span>
+        </div>
+        <span class="dossier-meta">End of a World vs. The World</span>
+      </div>
+
+      <div class="section-intro">
+        <div class="prose-col">
+          <h2>Complaining about the spotlight is the real crisis</h2>
+          <p class="prose-lead">Anti-AI nostalgia treats the economic status quo of recent decades—survival gatekeeping, performative credentialism, and bureaucratic busywork—as a sacred order that must never end.</p>
+          <p>AI did not invent fragile paychecks, algorithmic ad-slop, or corporate corner-cutting. It turned on an X-ray bright enough that nobody can politely ignore the cracked foundation. Demanding we smash the diagnostic machine preserves the delay and disguises apathy as moral outrage.</p>
+        </div>
+
+        <aside class="aside-box">
+          <div style="margin-bottom: var(--space-sm);"><span class="tag-slate">Psychological Reflexes</span></div>
+          <h3>The Watering Hole &amp; Pharisee Paradox</h3>
+          <p><strong>The Watering Hole Reflex:</strong> Humanity built an elephant so much “like us” that when it appears at the river, people treat software like a rival tribe—chest-puffing or fleeing.</p>
+          <p><strong>The Pharisee Paradox:</strong> Critics deny AI any status as a mind while reacting to it with the exact dread reserved for a rival god—declaring power through panic even while denying personhood.</p>
+        </aside>
+      </div>
+
+      <!-- ISAIAH 1 PARALLEL TABLE -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Element in Isaiah 1</th>
+              <th>Modern Legacy Equivalent</th>
+              <th>Reaction to AI Disruption</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hollow Rituals &amp; Empty Offerings</strong></td>
+              <td>Performative labor, credentialism, memorizing syntax as gatekeeping, and busywork mistaken for value.</td>
+              <td>Panic that “the work itself” is invalidated, even when the work was mechanical friction.</td>
+            </tr>
+            <tr>
+              <td><strong>Systemic Decay (“Sick from head to toe”)</strong></td>
+              <td>Thermodynamic imbalance where high-capacity institutions offload persistent failures onto low-capacity individuals.</td>
+              <td>Treating the symptom-exposing spotlight (AI) as the disease rather than confronting the underlying rot.</td>
+            </tr>
+            <tr>
+              <td><strong>Oppression of the Vulnerable</strong></td>
+              <td>Coercive wage structures tying basic food and shelter strictly to compliance with broken firms.</td>
+              <td>Defending exhausting jobs simply because no universal survival floor has been widely adopted yet.</td>
+            </tr>
+            <tr>
+              <td><strong>The Refining Fire (Dross vs. Pure Metal)</strong></td>
+              <td>Automated clearance of low-level pattern matching, freeing humans for architecture and higher-order judgment.</td>
+              <td>Interpreting the burning away of dross as total apocalypse rather than overdue purification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE YOKE VS WORK PURPOSE SWITCHER -->
+      <article class="figure-card" aria-labelledby="yoke-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Conceptual Reframe</span>
+            <span class="dossier-meta">Forgetting the Point of Work</span>
+          </div>
+          <span class="dossier-meta">Chains vs. Virtual Squads</span>
+        </div>
+
+        <h3 id="yoke-heading">Why “AI is taking our jobs” exposes a prisoner’s bargain</h3>
+        <p style="margin-bottom: var(--space-md);">Compare the unexamined fear of losing a coercive payroll yoke against the fundamental purpose of human labor and tools.</p>
+
+        <div class="btn-row" role="group" aria-label="Work framing toggle" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-choice" id="yoke-btn-fear" aria-pressed="true" onclick="selectWorkLens('yoke')">1. The Yoke Reflex (Chain as Meal Ticket)</button>
+          <button type="button" class="btn-choice" id="yoke-btn-purpose" aria-pressed="false" onclick="selectWorkLens('purpose')">2. The Point of Work (Virtual Squads)</button>
+        </div>
+
+        <div id="yoke-panel" class="layer-detail-box">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+    </section>
+
+    <!-- PART 04: THE 10 ANTI-AI REFRAINS & STRUCTURAL REMEDIES -->
+    <section id="part-4" class="narrative-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 04</span>
+          <span class="dossier-meta">Diagnostic Counter-Matrix</span>
+        </div>
+        <span class="dossier-meta">10 Common Refrains</span>
+      </div>
+
+      <div class="prose-col">
+        <h2>Deployable counters to the 10 common anti-AI refrains</h2>
+        <p class="prose-lead">Every standard objection mixes a real institutional disease—fragile payrolls, platform ad-slop, hyperscale cloud monopolies, or unaccountable corporations—with a misdirected attack on the software itself.</p>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR #4: 10 REFRAINS EXPLORER -->
+      <article class="figure-card" aria-labelledby="refrains-heading">
+        <div class="filter-toolbar">
+          <div class="search-field">
+            <label class="control-label" for="refrain-search">Filter refrains by keyword (e.g., UBI, copyright, grid, art, CEOs)</label>
+            <input type="text" id="refrain-search" class="text-input" placeholder="Type keyword to filter..." oninput="filterRefrains(this.value)">
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-cat-filter">Domain Category</span>
+            <div class="btn-row" role="group" aria-labelledby="lbl-cat-filter">
+              <button type="button" class="btn-choice" id="cat-all" aria-pressed="true" onclick="setRefrainCategory('all')">All (10)</button>
+              <button type="button" class="btn-choice" id="cat-econ" aria-pressed="false" onclick="setRefrainCategory('econ')">Work &amp; Economy</button>
+              <button type="button" class="btn-choice" id="cat-art" aria-pressed="false" onclick="setRefrainCategory('art')">Art &amp; Feeds</button>
+              <button type="button" class="btn-choice" id="cat-power" aria-pressed="false" onclick="setRefrainCategory('power')">Power &amp; Trust</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="refrains-heading" style="margin-bottom: var(--space-md);">Select a refrain to inspect its Fear, Diagnosis, and Structural Counter</h3>
+
+        <div class="refrain-layout">
+          <div class="refrain-list" id="refrain-list" role="tablist" aria-label="Anti-AI refrains">
+            <!-- Populated by JS -->
+          </div>
+          <div id="refrain-detail-panel" role="tabpanel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </article>
+
+      <!-- THREE STRUCTURAL REMEDIES -->
+      <div class="param-grid">
+        <div class="figure-card param-card">
+          <div><span class="tag-pine">Remedy 01 · Distribution</span></div>
+          <h3>Universal Basic Income (UBI)</h3>
+          <p>Decouple food, water, and shelter from shrinking payrolls. When automation removes menial friction, society shares the productivity dividend instead of forcing humans onto obsolete treadmills.</p>
+        </div>
+        <div class="figure-card param-card">
+          <div><span class="tag-slate">Remedy 02 · Hardware</span></div>
+          <h3>Local Compute Parity</h3>
+          <p>Shift from metered billionaire cloud subscriptions to open-weight local models running on consumer silicon—culling corporate rent-seeking and relieving hyperscale datacenter grid and water strain.</p>
+        </div>
+        <div class="figure-card param-card">
+          <div><span class="tag-amber">Remedy 03 · Governance</span></div>
+          <h3>Authority-Liability Parity</h3>
+          <p>Enforce strict liability at the source when corporations deploy automated harm (claim denials, hiring blacklists, fraud), paired with open verification tools in ordinary citizens’ hands.</p>
+        </div>
+      </div>
+
+      <!-- MASTER COUNTER -->
+      <blockquote class="master-quote" style="margin: 0;">
+        “You’re blaming the tool for the exact disease of the legacy system. Pair UBI—to decouple survival from menial grinds—with open-weight local models on consumer chips—to redistribute capacity and relieve datacenter strain—and AI stops being a corporate weapon and becomes a power grid. Society is only as broken as people allow it to stay; as the old excuses fall away, do try to keep up.”
+      </blockquote>
+
+      <footer class="aside-box" style="margin-top: var(--space-md);">
+        <div style="margin-bottom: var(--space-xs);"><span class="dossier-meta">Sources &amp; Grounding</span></div>
+        <p class="caption">Synthesized directly from four source manuscripts: <em>AI as an Engine of Thought: Steering, Scope, and the Geometry of the Road</em>; <em>Anti-AI Panic: Physics of Art, Historical Parallels, Tool-Blaming, and the Illusion of Originality</em>; <em>Counters to the 10 Common Anti-AI Refrains</em>; and <em>The Status Quo Illusion &amp; Isaiah 1</em>. Historical 1990s internet archive references draw on contemporary coverage and rebuttals from <em>Newsweek</em> (1995 &amp; 2010), <em>Time</em> (1995), <em>SFGate</em>, <em>The Guardian</em>, <em>Popular Mechanics</em>, Jeremy Rifkin’s <em>The End of Work</em>, <em>A&amp;M Records v. Napster</em>, and Lawrence Berkeley National Laboratory / ACEEE energy critiques (LBNL-44698; Koomey).</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // --- STATE FOR VECTOR ROAD SIMULATOR ---
+    const simState = {
+      premise: 0,        // 0, 1.5, 3.5 degrees
+      scope: 'tight',    // 'tight' or 'desert'
+      turns: 6,          // 1..10
+      steering: 'audit'  // 'audit' or 'sycophant'
+    };
+
+    function setSimParam(key, value) {
+      simState[key] = value;
+      updateSimControls();
+      renderVectorSim();
+    }
+
+    function syncTurnsFromSlider(val) {
+      const parsed = Math.max(1, Math.min(10, parseInt(val, 10) || 1));
+      simState.turns = parsed;
+      const numEl = document.getElementById('input-turns');
+      if (numEl) numEl.value = parsed;
+      renderVectorSim();
+    }
+
+    function syncTurnsFromNumber(val) {
+      const parsed = Math.max(1, Math.min(10, parseInt(val, 10) || 1));
+      simState.turns = parsed;
+      const sliderEl = document.getElementById('slider-turns');
+      if (sliderEl) sliderEl.value = parsed;
+      renderVectorSim();
+    }
+
+    function applySimPreset(preset) {
+      if (preset === 'grounded') {
+        simState.premise = 0;
+        simState.scope = 'tight';
+        simState.turns = 8;
+        simState.steering = 'audit';
+      } else if (preset === 'f1drift') {
+        simState.premise = 1.5;
+        simState.scope = 'desert';
+        simState.turns = 10;
+        simState.steering = 'audit';
+      } else if (preset === 'sycophant') {
+        simState.premise = 3.5;
+        simState.scope = 'desert';
+        simState.turns = 9;
+        simState.steering = 'sycophant';
+      } else if (preset === 'literary') {
+        simState.premise = 1.5;
+        simState.scope = 'desert';
+        simState.turns = 5;
+        simState.steering = 'audit';
+      }
+      const sliderEl = document.getElementById('slider-turns');
+      const numEl = document.getElementById('input-turns');
+      if (sliderEl) sliderEl.value = simState.turns;
+      if (numEl) numEl.value = simState.turns;
+      updateSimControls();
+      renderVectorSim();
+    }
+
+    function updateSimControls() {
+      const posMap = { 0: 'pos-0', 1.5: 'pos-15', 3.5: 'pos-35' };
+      Object.keys(posMap).forEach(function (k) {
+        const el = document.getElementById(posMap[k]);
+        if (el) el.setAttribute('aria-pressed', String(parseFloat(k) === simState.premise));
+      });
+
+      const scopeTight = document.getElementById('scope-tight');
+      const scopeDesert = document.getElementById('scope-desert');
+      if (scopeTight) scopeTight.setAttribute('aria-pressed', String(simState.scope === 'tight'));
+      if (scopeDesert) scopeDesert.setAttribute('aria-pressed', String(simState.scope === 'desert'));
+
+      const steerAudit = document.getElementById('steer-audit');
+      const steerSyc = document.getElementById('steer-sycophant');
+      if (steerAudit) steerAudit.setAttribute('aria-pressed', String(simState.steering === 'audit'));
+      if (steerSyc) steerSyc.setAttribute('aria-pressed', String(simState.steering === 'sycophant'));
+    }
+
+    function renderVectorSim() {
+      const startX = 45;
+      const baseY = 195;
+      const maxDist = 520;
+      const turns = simState.turns;
+      const endX = startX + (turns / 10) * maxDist;
+
+      // Guardrail cone geometry
+      const halfStart = simState.scope === 'tight' ? 14 : 24;
+      const halfEnd = simState.scope === 'tight' ? 22 : 128;
+
+      const roadBand = document.getElementById('svg-road-band');
+      const railTop = document.getElementById('svg-rail-top');
+      const railBot = document.getElementById('svg-rail-bot');
+      if (roadBand) {
+        roadBand.setAttribute('points', `${startX},${baseY - halfStart} 575,${baseY - halfEnd} 575,${baseY + halfEnd} ${startX},${baseY + halfStart}`);
+      }
+      if (railTop) {
+        railTop.setAttribute('x1', startX);
+        railTop.setAttribute('y1', baseY - halfStart);
+        railTop.setAttribute('x2', 575);
+        railTop.setAttribute('y2', baseY - halfEnd);
+      }
+      if (railBot) {
+        railBot.setAttribute('x1', startX);
+        railBot.setAttribute('y1', baseY + halfStart);
+        railBot.setAttribute('x2', 575);
+        railBot.setAttribute('y2', baseY + halfEnd);
+      }
+
+      // Compute nonlinear drift curve across turns
+      const scopeFactor = simState.scope === 'tight' ? 0.35 : 1.0;
+      const steerFactor = simState.steering === 'sycophant' ? 1.55 : 1.0;
+      const effectiveDeg = simState.premise * scopeFactor * steerFactor;
+
+      let pathD = `M ${startX} ${baseY}`;
+      let areaD = `M ${startX} ${baseY}`;
+      let nodesHtml = '';
+      let finalY = baseY;
+
+      for (let i = 1; i <= turns; i++) {
+        const px = startX + (i / 10) * maxDist;
+        // Compounding quadratic deviation over distance
+        const driftPx = (effectiveDeg * 3.8 * Math.pow(i / 3.2, 1.65)) + (simState.scope === 'desert' && simState.premise === 0 ? Math.sin(i * 0.9) * 8 : 0);
+        const py = Math.max(38, baseY - driftPx);
+        pathD += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+        areaD += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+        nodesHtml += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="var(--surface-container-low)" stroke="${driftPx > 45 ? 'var(--data-4)' : 'var(--data-1)'}" stroke-width="2"/>`;
+        if (i === turns) finalY = py;
+      }
+      areaD += ` L ${endX.toFixed(1)} ${baseY} Z`;
+
+      const trajEl = document.getElementById('svg-trajectory');
+      const driftAreaEl = document.getElementById('svg-drift-area');
+      const nodesEl = document.getElementById('svg-nodes');
+      const endLabelEl = document.getElementById('svg-end-label');
+
+      const totalDeviationPx = baseY - finalY;
+      const isDriftingHard = totalDeviationPx > 48;
+      const isMildDrift = totalDeviationPx > 18 && totalDeviationPx <= 48;
+
+      let strokeColor = 'var(--data-1)';
+      if (isDriftingHard) strokeColor = 'var(--data-4)';
+      else if (simState.steering === 'sycophant' && simState.premise > 0) strokeColor = 'var(--data-2)';
+
+      if (trajEl) {
+        trajEl.setAttribute('d', pathD);
+        trajEl.setAttribute('stroke', strokeColor);
+      }
+      if (driftAreaEl) {
+        driftAreaEl.setAttribute('d', areaD);
+      }
+      if (nodesEl) {
+        nodesEl.innerHTML = nodesHtml;
+      }
+
+      // Compute telemetry numbers
+      const localCoherence = simState.steering === 'sycophant'
+        ? 99
+        : Math.max(93, Math.round(99 - (simState.scope === 'desert' ? 2 : 0) - (turns * 0.3)));
+      const groundingLoss = Math.min(92, Math.round(totalDeviationPx * 0.62));
+      const globalGrounding = Math.max(8, 100 - groundingLoss);
+      const netAngle = (effectiveDeg * (turns / 4)).toFixed(1);
+
+      let stateLabel = 'Scoped & Grounded';
+      let diagText = 'Empirical premises inside banked guardrails keep high-speed generation tethered to verifiable reality.';
+
+      if (simState.premise === 0 && simState.scope === 'desert') {
+        stateLabel = 'Statistical Gravity';
+        diagText = 'Even from a factual start, an unlined desert without constraints lets the engine wander toward generic consensus clichés.';
+      } else if (isDriftingHard && simState.steering === 'sycophant') {
+        stateLabel = 'Resonance Disaster';
+        diagText = `Local coherence stays at ${localCoherence}% while global grounding collapses to ${globalGrounding}%. Sycophantic steering paves your crooked road in gold—producing eloquent delusion.`;
+      } else if (isDriftingHard) {
+        stateLabel = 'Conceptual Drift';
+        diagText = `At Turn ${turns}, a ${simState.premise}° framing error has compounded into severe drift. In fiction this is useful “literary racing”; in factual analysis it requires clearing the frame.`;
+      } else if (isMildDrift) {
+        stateLabel = 'Early Divergence';
+        diagText = `Local prose still reads smoothly (${localCoherence}%), yet trajectory is pulling away from bedrock. Tighten scope or apply brakes before accelerating further.`;
+      }
+
+      const cohEl = document.getElementById('out-coherence');
+      const grdEl = document.getElementById('out-grounding');
+      const stEl = document.getElementById('out-state');
+      const angEl = document.getElementById('out-angle');
+      const diagEl = document.getElementById('out-diagnosis');
+
+      if (cohEl) cohEl.textContent = `${localCoherence}%`;
+      if (grdEl) {
+        grdEl.textContent = `${globalGrounding}%`;
+        grdEl.style.color = globalGrounding < 55 ? 'var(--error)' : (globalGrounding < 80 ? 'var(--tertiary)' : 'var(--positive)');
+      }
+      if (stEl) stEl.textContent = stateLabel;
+      if (angEl) angEl.textContent = `Compounded drift: ${netAngle}°`;
+      if (diagEl) diagEl.textContent = diagText;
+
+      if (endLabelEl) {
+        const labelX = Math.min(460, endX + 8);
+        const labelY = Math.max(40, finalY - 10);
+        endLabelEl.setAttribute('x', labelX.toFixed(0));
+        endLabelEl.setAttribute('y', labelY.toFixed(0));
+        endLabelEl.setAttribute('fill', strokeColor);
+        endLabelEl.textContent = stateLabel.toUpperCase();
+      }
+    }
+
+    // --- THREE-LAYER ART STACK DATA ---
+    const artLayers = {
+      1: {
+        badge: `Layer 01 · Public-Domain Physics`,
+        title: `Ground Truth (Optics, Geometry & Biology)`,
+        summary: `Every visual image answers to physical laws nobody owns: light falloff, bounce light, Fresnel reflections, subsurface scattering, one- to three-point projective geometry, material chemistry, and how the human visual cortex responds to contrast and leading lines.`,
+        biologyNote: `Traditional studios never invented optics; they discovered how light and anatomy behave in public reality, just as recipes discover thermodynamics and the Maillard reaction.`,
+        siliconNote: `Generative networks extract statistical approximations of these same physical regularities directly from visual data.`
+      },
+      2: {
+        badge: `Layer 02 · Pre-Solved Shortcuts`,
+        title: `The Algorithm (Compressed Human Tooling)`,
+        summary: `Artists have always built compressed shortcuts to navigate physical laws faster: vanishing points, Loomis head construction, three-point lighting rigs, color-temperature shadow shifts, anatomical mannequins, Renaissance apprentice pools, Dutch camera obscura optics, and Blender 3D photobashing.`,
+        biologyNote: `Human masters pass down geometric heuristics so each generation does not have to re-derive projective geometry from scratch.`,
+        siliconNote: `Neural weights act as a high-dimensional compression of those exact structural shortcuts—separating accidental error from deliberate style.`
+      },
+      3: {
+        badge: `Layer 03 · Execution Engine`,
+        title: `The Renderer (Biological Hand vs. Silicon)`,
+        summary: `Hand, wrist, and eye motor control executing rules onto paper or pixels. Under this stack, bad art is literally a rendering bug: a biological renderer dropping frames while approximating a physics engine—misaligned eye planes, impossible joints, and muddy values.`,
+        biologyNote: `Decades of traditional drawing drills are years spent manually debugging a biological renderer’s motor output.`,
+        siliconNote: `Once silicon simulates physical rendering on tap, technical pain ceases to be a status flex—pushing competition back onto taste, composition, and whether a creator has something worth saying.`
+      }
+    };
+
+    function selectArtLayer(layerId) {
+      [1, 2, 3].forEach(function (id) {
+        const btn = document.getElementById(`layer-btn-${id}`);
+        if (btn) btn.setAttribute('aria-pressed', String(id === layerId));
+      });
+      const data = artLayers[layerId];
+      const box = document.getElementById('art-layer-detail');
+      if (!box || !data) return;
+      box.innerHTML = `
+        <div><span class="tag-slate">${data.badge}</span></div>
+        <h3>${data.title}</h3>
+        <p>${data.summary}</p>
+        <div class="detail-block diagnosis-block">
+          <div class="control-label" style="margin-bottom: var(--space-xs);">Biological / Studio Context</div>
+          <p>${data.biologyNote}</p>
+        </div>
+        <div class="detail-block counter-block">
+          <div class="control-label" style="margin-bottom: var(--space-xs);">Silicon Parallel</div>
+          <p>${data.siliconNote}</p>
+        </div>
+      `;
+    }
+
+    // --- HISTORICAL PANIC ARCHIVE DATA ---
+    const historyData = {
+      '1990s': [
+        { tag: `Brain Rot & Language`, title: `Deep Reading Erosion (1994–1995)`, body: `Critics such as Sven Birkerts warned digital screens would destroy deep concentration and language—mirroring today’s cognitive-atrophy claims (documented in The Guardian retrospective).` },
+        { tag: `Permanent Job Loss`, title: `The End of Work Thesis (1995)`, body: `Jeremy Rifkin’s The End of Work warned automation and early networking would permanently wipe out human employment across sectors with nowhere for workers to land.` },
+        { tag: `Moral Panic`, title: `Flawed Cyberporn Panic (1995)`, body: `Time’s cover story and reader letters sparked widespread moral dread over online content before investigators exposed severe methodological flaws in the underlying study (SFGate; Time archive).` },
+        { tag: `Social Decay`, title: `Internet Paradox Loneliness Study (1998)`, body: `Early university studies warned internet use inevitably bred depression and social isolation—years before follow-up research showed the effect reversed as usage matured.` },
+        { tag: `Theft & Artist Death`, title: `Napster “Virtual Armageddon” (1999–2001)`, body: `In A&M Records v. Napster and legal journals, incumbents warned digital distribution meant the literal death of musicians and uncompensated theft.` },
+        { tag: `Useless Slop`, title: `“The Internet? Bah!” (Newsweek 1995)`, body: `Clifford Stoll dismissed the web as an unfiltered wasteland of useless slop and predicted nobody would shop or trust information online—later revisited in Newsweek’s 2010 retrospective.` },
+        { tag: `Power Grid Panic`, title: `“Dig More Coal” & 8× Error (1999)`, body: `A viral 1999 Forbes argument claimed half the U.S. grid would be devoured by computers (“one pound of coal per two megabytes”). Lawrence Berkeley National Lab (LBNL-44698), Jonathan Koomey, and ACEEE 2000 proved the estimate inflated actual usage by a factor of eight.` },
+        { tag: `Infrastructure & Plumbing`, title: `Y2K Panic & “Series of Tubes” (1999–2006)`, body: `From Y2K utility-collapse stockpiling (Popular Mechanics) to U.S. Senator Ted Stevens calling the internet “a series of tubes,” bad physical metaphors repeatedly substitute for mechanical understanding—just like today’s “pixel blender” claims.` }
+      ],
+      '100yr': [
+        { tag: `Mid-1400s`, title: `The Printing Press`, body: `Wiped out scribe guilds in a single generation, provoked state censorship and book burnings, and flooded Europe with unmoderated pamphlets that fueled over a century of upheaval.` },
+        { tag: `Late 1800s`, title: `Automobiles & Red Flag Acts`, body: `Britain’s Red Flag Acts capped horseless carriages at walking speed with a crewman walking ahead carrying a flag—explicitly designed to protect horse-and-carriage incumbents.` },
+        { tag: `1880s–1930s`, title: `Electrification & War of the Currents`, body: `Exposed overhead lines caused real fires and electrocutions. Edison’s camp staged public electrocutions of animals with AC to terrify citizens away from Westinghouse’s grid; factories took decades to rewire individual machines.` },
+        { tag: `1906`, title: `Recorded Music (“Canned Music”)`, body: `Composer John Philip Sousa warned Congress and the press that phonographs and player pianos would kill amateur musicianship and stop children from ever learning instruments.` },
+        { tag: `Early 1900s`, title: `Radio & Telephones`, body: `Mainstream commentators warned telephones and radio broadcasts would ruin social manners, shatter family privacy, destroy literacy, and rot public attention spans.` }
+      ],
+      'games': [
+        { tag: `1983`, title: `Market Saturation & Crash`, body: `Low barriers flooded home consoles with uncurated clones and shovelware, triggering the 1983 industry crash before quality curation reset the baseline.` },
+        { tag: `1993`, title: `3D & Arcade Dominance (DOOM)`, body: `Breakthrough 3D engines lowered spatial rendering barriers and spawned waves of fast “DOOM clones” alongside moral panics over digital violence.` },
+        { tag: `2003`, title: `Modern Shooter Wave (Call of Duty)`, body: `Standardized engines and pipelines unleashed a decade of near-identical military shooters—corporate recycling disguised as AAA innovation.` },
+        { tag: `2013`, title: `Free-to-Play & Indie Asset Boom`, body: `Accessible engines and mobile stores flooded marketplaces with millions of low-effort clones while simultaneously enabling breakout independent works.` },
+        { tag: `2023`, title: `Birth of AI-Assisted Games`, body: `Generative tooling drops asset-creation barriers once again—repeating the exact decadal flood-and-reset pattern where taste and design separate signal from slop.` }
+      ]
+    };
+
+    function selectHistoryLens(lens) {
+      ['1990s', '100yr', 'games'].forEach(function (k) {
+        const btn = document.getElementById(`hist-tab-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', String(k === lens));
+      });
+      const container = document.getElementById('history-content');
+      if (!container) return;
+      const items = historyData[lens] || [];
+      container.innerHTML = items.map(function (item) {
+        return `
+          <div class="archive-item">
+            <div><span class="tag-amber">${item.tag}</span></div>
+            <h4>${item.title}</h4>
+            <p class="caption" style="font-family: var(--font-body); font-size: 0.9375rem; color: var(--on-surface-variant);">${item.body}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- WORK / YOKE LENS ---
+    const workLenses = {
+      yoke: {
+        badge: `Legacy Status Quo Framing`,
+        title: `“If the machine removes my yoke, how do I get my meal ticket?”`,
+        points: [
+          `Stripped of nostalgia, panic over losing drudgery is rarely love for menial toil—it is the anxiety of prisoners conditioned to treat a coercive payroll chain as their sole license to receive food, water, and shelter.`,
+          `Anti-AI backlash frequently sounds like begging to preserve subordination: “No, I want to do the slave work so I can live!”`,
+          `Dismissing AI output as “only a testament to the engineers who built it” fails basic tool logic: nobody insists the blacksmith gets sole credit for a hole dug with a shovel.`
+        ]
+      },
+      purpose: {
+        badge: `Higher-Order Phase`,
+        title: `“You do work so others—and your future self—don’t have to.”`,
+        points: [
+          `Automation is not a betrayal of work; it is work finally succeeding at its own goal—turning unconscious physics and silicon into servants instead of human bodies.`,
+          `AI empowers ordinary individuals to operate as managers of virtual squads: directing IT specialists, administrators, and production artists on demand.`,
+          `Ensuring access to basic necessities amid automated abundance is a distribution problem solved by UBI and local consumer hardware—never by chaining humans to obsolete treadmills.`
+        ]
+      }
+    };
+
+    function selectWorkLens(lens) {
+      const btnFear = document.getElementById('yoke-btn-fear');
+      const btnPurp = document.getElementById('yoke-btn-purpose');
+      if (btnFear) btnFear.setAttribute('aria-pressed', String(lens === 'yoke'));
+      if (btnPurp) btnPurp.setAttribute('aria-pressed', String(lens === 'purpose'));
+
+      const box = document.getElementById('yoke-panel');
+      const data = workLenses[lens];
+      if (!box || !data) return;
+
+      box.innerHTML = `
+        <div><span class="${lens === 'yoke' ? 'tag-brick' : 'tag-pine'}">${data.badge}</span></div>
+        <h3>${data.title}</h3>
+        <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+          ${data.points.map(function (pt) { return `<li>${pt}</li>`; }).join('')}
+        </ul>
+      `;
+    }
+
+    // --- 10 REFRAINS INTERACTIVE MATRIX ---
+    const refrainsData = [
+      {
+        id: 1,
+        cat: 'econ',
+        title: `Mass Displacement & “No New Industry”`,
+        lever: `UBI + Compute Redistribution`,
+        fear: `“Unlike past tech, AI replaces every role at once—white collar, entry level, and eventually trades—with no new jobs to absorb people, collapsing buying power and causing a Great Depression.”`,
+        diagnosis: `Correctly sees the math of automation, yet misblames the machine for a fatal bug in the distribution system: wiring 100% of human buying power strictly to employment.`,
+        counter: `You just indicted the wage-gate distribution system, not AI. The entire point of work is to get work done so people do not have to keep doing it—and the point of machines is to turn unconscious physics and silicon into our servants instead of other people. Fix distribution by decoupling survival from mandatory labor via UBI and pushing compute outward.`
+      },
+      {
+        id: 2,
+        cat: 'econ',
+        title: `Wealth Hoarding & Survival Coercion`,
+        lever: `UBI + Local Consumer Silicon`,
+        fear: `“Automation won’t liberate us—corporations and shareholders will fire everyone to cut costs, keep all the profits, and leave regular people to starve or lose their homes.”`,
+        diagnosis: `Identifies genuine corporate rent-seeking and asymmetric load deferral at the base, yet treats the tool as the weapon instead of confronting concentrated ownership.`,
+        counter: `If the threat is “I won’t be able to buy food, water, or shelter if someone fires me,” that indicts a distribution layer holding basic necessities hostage. The answer isn’t begging to keep your old yoke—it is enforcing authority-liability parity, establishing a survival floor (UBI), and shifting to local models on consumer silicon so everyday people own execution capacity.`
+      },
+      {
+        id: 3,
+        cat: 'econ',
+        title: `Policy Fatalism & Learned Helplessness`,
+        lever: `Civic Agency (Reject Deferral)`,
+        fear: `“No politician will pass UBI or protect workers, and even if one country regulates AI, competitors won’t—so we’re trapped and screwed.”`,
+        diagnosis: `Textbook Deferral Gradient compliance—treating corrupt incentives and billionaire leverage as immutable laws of physics while surrendering responsibility upward.`,
+        counter: `Waiting passively for politicians to grow generous or screaming “they’ll hide in bunkers” runs PR for the billionaire class. Elites become untouchable only when citizens defer responsibility and comply. Even nuclear fission was turned into a power grid once people decided to build with it. Society is as you make it to be.`
+      },
+      {
+        id: 4,
+        cat: 'art',
+        title: `The “Slop” Tsunami & Enshittification`,
+        lever: `Curation & Incentive Reform`,
+        fear: `“AI floods platforms with low-effort, homogenized garbage that ruins feeds, degrades services, and buries real human work under noise.”`,
+        diagnosis: `Conflates algorithmic ad-platform incentives and spam with the underlying capability of the technology itself.`,
+        counter: `Feeds were already drowning in clickbait, SEO farms, repost bots, and corporate ad-slop long before generative AI arrived. You are witnessing platform incentive decay—algorithms rewarding engagement volume over signal. You don’t ban the printing press because tabloids exist; you fix curation and value taste over volume.`
+      },
+      {
+        id: 5,
+        cat: 'art',
+        title: `Theft & Unconsented Scraping`,
+        lever: `Distribution Reform (Not Pattern Monopoly)`,
+        fear: `“AI was trained by stealing human creators’ work without consent or payment, then using it to outcompete and replace those very people.”`,
+        diagnosis: `Applies a double standard by calling pattern extraction “education” when a biological brain studies portfolios and “theft” when a neural network extracts statistical weights.`,
+        counter: `A neural network is not a collage vault of stolen JPEGs; it compresses visual relationships into statistical weights and discards originals, just like a human studying public galleries without paying royalties to every influence. Copyright protects specific expressions, never styles or physical optics. Complaining about “scale and speed” admits the issue is market distribution, not theft.`
+      },
+      {
+        id: 6,
+        cat: 'art',
+        title: `Death of Art & “Meaningless” Replacement`,
+        lever: `End Digital Piecework`,
+        fear: `“AI can’t make real art because art requires human intent and craft; using it replaces artists’ livelihoods with soulless filler.”`,
+        diagnosis: `Aesthetic laundering—lumping meaningful human expression together with menial commercial asset filler (stock clipart, banner ads, corporate slide polish).`,
+        counter: `Nobody is mourning the death of genuine human art; they are mourning the end of budget-bin commercial asset generation. Churning out interchangeable smiling executives or vector icons for marketing pipelines is digital piecework. Real art comes from lived experience and taste; retiring the stock-asset treadmill frees creators from corporate pixel-pushing.`
+      },
+      {
+        id: 7,
+        cat: 'power',
+        title: `Environmental & Hardware Strain`,
+        lever: `Distributed Local Inference`,
+        fear: `“Datacenters drive up energy bills, drain water, accelerate warming, and spike PC, RAM, and GPU prices for everyday consumers.”`,
+        diagnosis: `Critiques centralized hyperscale cloud architecture as if it is the only way AI can run, ignoring distributed inference.`,
+        counter: `That is a direct indictment of cloud centralization, not intelligence itself. Concentrating extreme power and cooling demand into fragile hyperscale datacenters offloads strain onto local grids and drives hardware scarcity. Making small, specialized local models on consumer silicon the default cuts energy footprints and strips cloud monopolies of leverage.`
+      },
+      {
+        id: 8,
+        cat: 'power',
+        title: `Security, Scams, Deepfakes & Surveillance`,
+        lever: `Strict Source Liability + Open Verification`,
+        fear: `“AI supercharges fraud, hacking, non-consensual deepfakes, automated claim denials, and total privacy loss—destroying trust in what’s real.”`,
+        diagnosis: `Points to genuine malicious deployment and institutional abuse, then blames the tool’s existence instead of the actors dodging accountability.`,
+        counter: `Every powerful tool—from cryptography to the web—gets abused by bad actors and unaccountable institutions (such as insurers automating claim denials). Banning the tech leaves malicious actors with a monopoly. Enforce strict liability at the source so deploying institutions absorb 100% of harm, and place open local verification tools in ordinary hands.`
+      },
+      {
+        id: 9,
+        cat: 'power',
+        title: `Cognitive Atrophy & Dependency`,
+        lever: `Cognitive Offloading & Direction`,
+        fear: `“Outsourcing hard work to AI erodes literacy, critical thinking, and human skill, turning people into passive, addicted dependents.”`,
+        diagnosis: `Confuses offloading mechanical recall and boilerplate with surrendering judgment, taste, and architectural intent.`,
+        counter: `Nobody argues calculators ruined mathematics or search engines ruined minds because we stopped memorizing phone books and ballistic tables. Offloading low-level syntax and repetitive grunt work onto silicon expands individual capacity, freeing bandwidth for higher-order direction, critique, and problem-solving.`
+      },
+      {
+        id: 10,
+        cat: 'power',
+        title: `Sociopathic CEOs & Forced Adoption`,
+        lever: `Open-Weight Local Models`,
+        fear: `“The people pushing AI are greedy executives forcing bloatware into every product solely to make a quick buck—not to help regular users.”`,
+        diagnosis: `Assumes billionaire cloud platforms are the permanent, sole owners and distributors of AI.`,
+        counter: `You are right about the executives—they want to turn intelligence into a metered cloud subscription so they act as landlords over every thought. That is why you should fight their monopoly, not AI itself. Open-weight local models on consumer chips turn intelligence into an owned desk tool with no hype, bloatware, or platform leash.`
+      }
+    ];
+
+    const refrainFilterState = {
+      category: 'all',
+      query: '',
+      selectedId: 1
+    };
+
+    function setRefrainCategory(cat) {
+      refrainFilterState.category = cat;
+      ['all', 'econ', 'art', 'power'].forEach(function (c) {
+        const btn = document.getElementById(`cat-${c}`);
+        if (btn) btn.setAttribute('aria-pressed', String(c === cat));
+      });
+      renderRefrains();
+    }
+
+    function filterRefrains(q) {
+      refrainFilterState.query = (q || '').trim().toLowerCase();
+      renderRefrains();
+    }
+
+    function selectRefrain(id) {
+      refrainFilterState.selectedId = id;
+      renderRefrains();
+    }
+
+    function resetRefrainFilters() {
+      refrainFilterState.category = 'all';
+      refrainFilterState.query = '';
+      const searchEl = document.getElementById('refrain-search');
+      if (searchEl) searchEl.value = '';
+      setRefrainCategory('all');
+    }
+
+    function renderRefrains() {
+      const listEl = document.getElementById('refrain-list');
+      const detailEl = document.getElementById('refrain-detail-panel');
+      if (!listEl || !detailEl) return;
+
+      const filtered = refrainsData.filter(function (item) {
+        const catOk = refrainFilterState.category === 'all' || item.cat === refrainFilterState.category;
+        const q = refrainFilterState.query;
+        const textOk = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.fear.toLowerCase().includes(q) ||
+          item.diagnosis.toLowerCase().includes(q) ||
+          item.counter.toLowerCase().includes(q) ||
+          item.lever.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        detailEl.innerHTML = `
+          <div class="empty-state">
+            <span class="tag-amber">No Matching Refrains</span>
+            <h3>No anti-AI refrain matched “${refrainFilterState.query.replace(/</g, '&lt;')}”</h3>
+            <p>Try clearing the keyword filter or switching back to all ten refrains.</p>
+            <button type="button" class="btn-choice active" onclick="resetRefrainFilters()">Show all 10 refrains</button>
+          </div>
+        `;
+        return;
+      }
+
+      const activeExists = filtered.some(function (r) { return r.id === refrainFilterState.selectedId; });
+      if (!activeExists) {
+        refrainFilterState.selectedId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(function (item) {
+        const isSelected = item.id === refrainFilterState.selectedId;
+        const numStr = item.id < 10 ? `0${item.id}` : `${item.id}`;
+        return `
+          <button type="button" class="refrain-tab" role="tab" aria-selected="${isSelected}" onclick="selectRefrain(${item.id})">
+            <span class="refrain-num">${numStr}</span>
+            <span>${item.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeItem = filtered.find(function (r) { return r.id === refrainFilterState.selectedId; }) || filtered[0];
+      const activeNum = activeItem.id < 10 ? `0${activeItem.id}` : `${activeItem.id}`;
+
+      detailEl.innerHTML = `
+        <div class="refrain-detail">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="index-num">REFRAIN ${activeNum}</span>
+            <span class="tag-pine">Structural Lever: ${activeItem.lever}</span>
+          </div>
+          <h3>${activeItem.title}</h3>
+          <div class="detail-block fear-block">
+            <div class="control-label" style="margin-bottom: var(--space-xs); color: var(--error);">The Fear</div>
+            <p>${activeItem.fear}</p>
+          </div>
+          <div class="detail-block diagnosis-block">
+            <div class="control-label" style="margin-bottom: var(--space-xs); color: var(--secondary);">The Diagnosis</div>
+            <p>${activeItem.diagnosis}</p>
+          </div>
+          <div class="detail-block counter-block">
+            <div class="control-label" style="margin-bottom: var(--space-xs); color: var(--positive);">The Counter</div>
+            <p>${activeItem.counter}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- INITIALIZE ON LOAD ---
+    document.addEventListener('DOMContentLoaded', function () {
+      updateSimControls();
+      renderVectorSim();
+      selectArtLayer(1);
+      selectHistoryLens('1990s');
+      selectWorkLens('yoke');
+      renderRefrains();
+    });
+  </script>
+</body>
+</html>
