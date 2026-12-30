@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T11:05:48Z",
-  "count": 55,
+  "updated": "2026-12-30T11:06:18Z",
+  "count": 56,
   "articles": [
+    {
+      "canvas_id": "app-r5-desk-report-dprk-crink-icbm-units-815696",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "R5 Desk Report DPRK CRINK ICBM Units 7B Crypto BRICS Chairship Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_r5-desk-report-dprk-crink-icbm-units-7b-crypto-brics-chairship-minimisation-plan.html",
+      "updated": "2026-12-30T11:06:18Z",
+      "summary": "",
+      "bytes": 6834,
+      "sha256": "6a712cb03991d67851e5c8e8199b74a2fb1ee7e415daab7469b4d627b711254d"
+    },
     {
       "canvas_id": "app-r3-desk-report-iran-gulf-energy-dual-f5e83b",
       "chat_id": "gemini-202c19d6413b7de6",
