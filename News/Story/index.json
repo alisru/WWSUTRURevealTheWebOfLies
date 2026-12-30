@@ -1,20 +1,7 @@
 {
-  "updated": "2026-12-30T11:36:57Z",
-  "count": 40,
+  "updated": "2026-12-30T11:37:33Z",
+  "count": 39,
   "articles": [
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-e7a95393",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "SafeContentFrame",
-      "type": "html",
-      "filename": "2026-12-30_safecontentframe.html",
-      "updated": "2026-12-30T11:36:57.336985+00:00",
-      "summary": "",
-      "bytes": 7246,
-      "sha256": "d3fbc675c4e1141f89a3e5cd74b04f69baf2790fae125031a375d12a95364697"
-    },
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
       "chat_id": "gemini-202c19d6413b7de6",
