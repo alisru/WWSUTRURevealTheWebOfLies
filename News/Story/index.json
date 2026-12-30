@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-30T11:37:48Z",
-  "count": 40,
+  "updated": "2026-12-30T23:17:52Z",
+  "count": 38,
   "articles": [
     {
       "canvas_id": "gemini-202c19d6413b7de6-e7a95393",
@@ -276,19 +276,6 @@
       "sha256": "4a8514d2de484af28427fb09cfdd9ac0409e7c7643fcf919229a24550303bb13"
     },
     {
-      "canvas_id": "gemini-202c19d6413b7de6-089f6d4f",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Ten Reconciled Clocks, Timezone Fixes & Discrepancy Rulings — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_ten-reconciled-clocks-timezone-fixes-discrepancy-rulings-minimisation-plan-dispa.html",
-      "updated": "2026-12-30T02:22:23.967707+00:00",
-      "summary": "",
-      "bytes": 12178,
-      "sha256": "f9d61c2cd7a2cabc5f156d5378ee6fb1e2c05fb10fa6d7a23c53a79800fd6c84"
-    },
-    {
       "canvas_id": "gemini-202c19d6413b7de6-8fa3f6d9",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -391,19 +378,6 @@
       "summary": "",
       "bytes": 13348,
       "sha256": "4a8514d2de484af28427fb09cfdd9ac0409e7c7643fcf919229a24550303bb13"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-181954e9",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Ten Reconciled Clocks, Timezone Fixes & Discrepancy Rulings — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_ten-reconciled-clocks-timezone-fixes-discrepancy-rulings-minimisation-plan-dispa.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 12178,
-      "sha256": "f9d61c2cd7a2cabc5f156d5378ee6fb1e2c05fb10fa6d7a23c53a79800fd6c84"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-629840eb",
