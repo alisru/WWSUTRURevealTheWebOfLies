@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T11:06:26Z",
-  "count": 57,
+  "updated": "2026-12-30T11:06:33Z",
+  "count": 58,
   "articles": [
+    {
+      "canvas_id": "app-r7-desk-report-drive-investigation-a-e5b595",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "R7 Desk Report Drive Investigation Audit Missing CRINK Coverage Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_r7-desk-report-drive-investigation-audit-missing-crink-coverage-minimisation-pla.html",
+      "updated": "2026-12-30T11:06:33Z",
+      "summary": "",
+      "bytes": 6891,
+      "sha256": "dc73c5e004df21435c6d228b6657fd1ddf68ef56bf6e2b0a5a583f7c6cee0e22"
+    },
     {
       "canvas_id": "app-r6-desk-report-australia-indonesia-a-73ea6d",
       "chat_id": "gemini-202c19d6413b7de6",
