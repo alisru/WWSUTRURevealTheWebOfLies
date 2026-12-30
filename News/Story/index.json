@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T11:04:34Z",
-  "count": 51,
+  "updated": "2026-12-30T11:05:40Z",
+  "count": 52,
   "articles": [
+    {
+      "canvas_id": "app-r1-desk-report-china-east-asia-s6088-7be03b",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "R1 Desk Report China East Asia S6088 Busan Taiwan LNG Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_r1-desk-report-china-east-asia-s6088-busan-taiwan-lng-minimisation-plan.html",
+      "updated": "2026-12-30T11:05:40Z",
+      "summary": "",
+      "bytes": 9363,
+      "sha256": "5c3b4896d729387ead7aa54905f7139dbcd7aa0b6078e6d502c7247e2f5bd3ef"
+    },
     {
       "canvas_id": "app-zero-five-eyes-notice-albanese-rejec-de8d3b",
       "chat_id": "gemini-202c19d6413b7de6",
