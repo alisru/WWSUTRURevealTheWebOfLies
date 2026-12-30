@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T11:06:18Z",
-  "count": 56,
+  "updated": "2026-12-30T11:06:26Z",
+  "count": 57,
   "articles": [
+    {
+      "canvas_id": "app-r6-desk-report-australia-indonesia-a-73ea6d",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "R6 Desk Report Australia Indonesia Americas Donroe Doctrine Tariffs LNG Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_r6-desk-report-australia-indonesia-americas-donroe-doctrine-tariffs-lng-minimisa.html",
+      "updated": "2026-12-30T11:06:26Z",
+      "summary": "",
+      "bytes": 6990,
+      "sha256": "f9a4bddf0918e0c8c277a60b0853924b265714c2430f53b33de7028d53ac4fc0"
+    },
     {
       "canvas_id": "app-r5-desk-report-dprk-crink-icbm-units-815696",
       "chat_id": "gemini-202c19d6413b7de6",
