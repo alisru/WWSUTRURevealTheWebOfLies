@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T10:42:47Z",
-  "count": 31,
+  "updated": "2026-12-30T10:42:48Z",
+  "count": 32,
   "articles": [
+    {
+      "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Statistical Darkness, Liuzhi and 5,343 Protests: The Quiet Domestic Bleed Behind Beijing's Calm — Minimisation Plan Analysis",
+      "type": "html",
+      "filename": "2026-12-30_statistical-darkness-liuzhi-and-5-343-protests-the-quiet-domestic-bleed-behind-b.html",
+      "updated": "2026-12-30T10:42:48Z",
+      "summary": "",
+      "bytes": 16345,
+      "sha256": "a26b70640a4ad469979effb3a7e9e19fc5b49afa96bc8b654e4802e26655438d"
+    },
     {
       "canvas_id": "app-the-decapitated-high-command-inside-768bcd",
       "chat_id": "gemini-202c19d6413b7de6",
