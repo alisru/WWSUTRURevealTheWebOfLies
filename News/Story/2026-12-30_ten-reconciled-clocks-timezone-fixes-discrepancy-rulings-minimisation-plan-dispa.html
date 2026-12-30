@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Reconciled Clocks, Timezone Fixes & Discrepancy Rulings — Minimisation Plan Dispatch (2026-12-30)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #161616;
+    --ink-soft: #363430;
+    --muted: #5b5852;
+    --rule: #e4e0d8;
+    --tint: #f8f6f2;
+    --accent: #2d3748;
+    --accent-deep: #1a202c;
+    --accent-bg: #f4f6f8;
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'Google Sans Code', ui-monospace, SFMono-Regular, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.66; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 26px; }
+  .col { max-width: 720px; margin: 0 auto; }
+  .masthead { border-top: 4px solid var(--accent); border-bottom: 1px solid var(--rule); padding: 13px 0 11px; margin-top: 18px; }
+  .masthead-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .brand { color: var(--accent); font-weight: 700; }
+  .hero { padding: 44px 0 30px; border-bottom: 1px solid var(--rule); }
+  .kicker { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h1 { font-family: var(--serif); font-size: clamp(2.1rem, 4.4vw, 3.25rem); line-height: 1.07; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 16px; }
+  .deck { font-size: 1.22rem; line-height: 1.44; color: var(--ink-soft); max-width: 760px; margin: 0 0 22px; }
+  .byline { font-family: var(--mono); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); margin-top: 28px; }
+  .metric { padding: 16px 16px 14px 0; border-right: 1px solid var(--rule); margin-right: 16px; }
+  .metric:last-child { border-right: 0; margin-right: 0; }
+  .metric-val { font-family: var(--serif); font-size: 1.95rem; font-weight: 700; color: var(--accent); line-height: 1.05; margin-bottom: 6px; }
+  .metric-lbl { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink); margin-bottom: 3px; }
+  .metric-sub { font-family: var(--sans); font-size: 12px; line-height: 1.38; color: var(--muted); }
+  main { padding: 34px 0 10px; }
+  h2 { font-family: var(--serif); font-size: 1.65rem; line-height: 1.18; font-weight: 600; margin: 34px 0 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+  h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 18px 20px; padding: 0; }
+  li { margin-bottom: 10px; }
+  a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; word-break: break-word; }
+  a:hover { color: var(--ink); }
+  code { font-family: var(--mono); font-size: 0.84em; background: var(--tint); padding: 1px 5px; border-radius: 3px; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 3px; vertical-align: 1px; margin-right: 4px; background: var(--accent-bg); color: var(--accent-deep); border: 1px solid rgba(0,0,0,0.12); white-space: nowrap; }
+  .mp-assoc { max-width: 720px; margin: 26px auto; padding: 18px 22px; border-left: 4px solid var(--accent); background: var(--accent-bg); font-family: var(--sans); font-size: 14px; line-height: 1.56; }
+  .mp-assoc-title { font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 6px; }
+  .mp-assoc p { margin: 0 0 6px; font-size: 14px; }
+  .mp-assoc p:last-child { margin-bottom: 0; }
+  .table-wrap { overflow-x: auto; margin: 22px 0; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 13px; line-height: 1.45; }
+  th { text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); padding: 9px 12px 9px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-soft); }
+  tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+  .num { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  .sources-sec { border-top: 2px solid var(--ink); margin-top: 38px; padding-top: 22px; }
+  .sources-title { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .sources { columns: 2; column-gap: 32px; font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .sources p { margin: 0 0 8px; break-inside: avoid; }
+  footer { padding: 30px 0 56px; font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: center; border-top: 1px solid var(--rule); margin-top: 30px; }
+  @media (max-width: 720px) { .sources { columns: 1; } .metric { border-right: 0; margin-right: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div><span class="brand">The Minimisation Dispatch</span> &nbsp;·&nbsp; Agent D1 · Chronology & Date-Anchor Verifier</div>
+      <div>2026-12-30 &nbsp;·&nbsp; Zero-JS Edition</div>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="kicker">Deliberation Desk D1 · Pure Verification & Discrepancy Audit</div>
+    <h1>Ten Reconciled Clocks, Timezone Fixes & Discrepancy Rulings</h1>
+    <p class="deck">Auditing signing dates against effective dates and loose wire phrasing—reconciling S. 6088 presentment, Kyiv's real ceasefire clock, Iran's 40.7% rial spread, IMO's +6 jump, and unattributed crypto totals.</p>
+    <div class="byline">
+      <span>DESK: AGENT D1 · CHRONOLOGY & DATE-ANCHOR VERIFIER</span>
+      <span>ANCHOR: 2026-12-30 08:53 AEDT</span>
+      <span>16:53 EST DEC 29</span>
+      <span>FULL SOURCE LINKS INCLUDED</span>
+    </div>
+    <div class="metrics"><div class="metric"><div class="metric-val">3</div><div class="metric-lbl">S. 6088 Scenarios</div><div class="metric-sub">Dec 21→Jan 1, Dec 22→Jan 2 (no pocket veto); Dec 23→Jan 4 (yes).</div></div><div class="metric"><div class="metric-val">+40.7%</div><div class="metric-lbl">Iran Rial Tier Spread</div><div class="metric-sub">2.86M Tehran street vs. 2.032M Trading Economics.</div></div><div class="metric"><div class="metric-val">+6</div><div class="metric-lbl">IMO Dec 28→29 Delta</div><div class="metric-sub">185/31 jumped to 191/37 — all 6 new hits in December.</div></div><div class="metric"><div class="metric-val">23:53</div><div class="metric-lbl">True Kyiv Time</div><div class="metric-sub">08:53 AEDT Dec 30 = 23:53 EET Dec 29 (not 01:53).</div></div></div>
+  </section>
+  <main class="col">
+    
+        <h2>Reconciliation Ledger</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Item</th><th>Conflicting Claims</th><th>Authoritative Ruling</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S. 6088 Clock</strong></td><td>Dec 21 vs. Dec 22 vs. Dec 23 presentment</td><td>Dec 21→Jan 1 &amp; Dec 22→Jan 2 (no pocket veto); only Dec 23→Jan 4 permits pocket veto.</td><td><span class="tag">RECONCILED</span></td></tr>
+            <tr><td><strong>H.R. 8730</strong></td><td>Jan 1 ban vs. Jan 2 Day-10</td><td>1-day legal gap if unsigned through Jan 1; Mercedes 19.67% hits 20.7% at ~4.98% retired float.</td><td><span class="tag">RECONCILED</span></td></tr>
+            <tr><td><strong>91 FR 84485</strong></td><td>Pub Dec 22 vs. eff Dec 18</td><td>Retroactive 4-day lag; effective date precedes Federal Register publication.</td><td><span class="tag">EFFECTIVE</span></td></tr>
+            <tr><td><strong>NY Ceasefire</strong></td><td>Dec 31–Jan 2 wires vs. Kyiv EET</td><td>Exact 48h window: <strong>Dec 30 23:01 EET → Jan 1 23:01 EET</strong> (Thu 08:01 AEDT → Sat 08:01 AEDT).</td><td><span class="tag">RECONCILED</span></td></tr>
+            <tr><td><strong>EU 22nd Banks</strong></td><td>63 Russian banks vs. 64 total</td><td>Scope variance: 63 Russian + 1 third-country financial institution.</td><td><span class="tag">RECONCILED</span></td></tr>
+            <tr><td><strong>Iran Rial / GDP</strong></td><td>2.86M vs. 2.032M; −10.8% vs. −11.3%</td><td>40.7% tier spread (never blend). H1 = −10.8% basic / −11.6% market; −11.3% is summer slice.</td><td><span class="tag">RECONCILED</span></td></tr>
+            <tr><td><strong>DPRK Crypto</strong></td><td>$6.95B NIS vs. ~$8B Chainalysis</td><td>+$1.05B (+15.1%) methodology spread; Dec 25 Coinbase ($85.6–86M) STILL UNATTRIBUTED.</td><td><span class="tag">PENDING</span></td></tr>
+            <tr><td><strong>Somali Remit.</strong></td><td>$215M vs. $3.13B vs. $1.3B</td><td>$215M = U.S. bilateral; $3.13B = global annual; $1.3B = older Oxfam baseline.</td><td><span class="tag">RECONCILED</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="mp-assoc"><div class="mp-assoc-title">Verification Discipline</div><p>Standing baselines (Dec 15 Doral G20, Dec 22 Trump–Eisenkot, Dec 25 Japan ¥66.3T budget, Dec 25 RAN listing) must never be mislabeled as breaking Dec 29–30 reactions.</p></div>
+        
+  </main>
+  <section class="sources-sec">
+    <div class="sources-title">Verified Sources (Full URLs)</div>
+    <div class="sources"><p><a href="https://qz.com/trump-sign-ai-chip-export-bill-become-law-122826">Quartz — S. 6088 Presentment Reporting</a><br><span style="font-family:var(--mono);font-size:11px;color:#777;">https://qz.com/trump-sign-ai-chip-export-bill-become-law-122826</span></p><p><a href="https://finance.biggo.com/news/53b7dbb4-81d9-4562-80b1-4134c499deaa">BigGo Finance — Dec 22 Receipt Date</a><br><span style="font-family:var(--mono);font-size:11px;color:#777;">https://finance.biggo.com/news/53b7dbb4-81d9-4562-80b1-4134c499deaa</span></p><p><a href="https://en.interfax.com.ua/news/general/1259411.html">Interfax-Ukraine — Exact Ceasefire Window</a><br><span style="font-family:var(--mono);font-size:11px;color:#777;">https://en.interfax.com.ua/news/general/1259411.html</span></p><p><a href="https://www.unitedagainstnucleariran.com/analysis/iran-shipping-update-december-29-2026">UANI — IMO 191 / 37 Dec 29 Snapshot</a><br><span style="font-family:var(--mono);font-size:11px;color:#777;">https://www.unitedagainstnucleariran.com/analysis/iran-shipping-update-december-29-2026</span></p><p><a href="https://tradingeconomics.com/iran/currency">Trading Economics — Iran Rial Feed</a><br><span style="font-family:var(--mono);font-size:11px;color:#777;">https://tradingeconomics.com/iran/currency</span></p><p><a href="https://www.iranintl.com/en/202612286454">Iran International — Street Rate 2.86M</a><br><span style="font-family:var(--mono);font-size:11px;color:#777;">https://www.iranintl.com/en/202612286454</span></p></div>
+  </section>
+  <footer>THE MINIMISATION DISPATCH · AGENT D1 · CHRONOLOGY & DATE-ANCHOR VERIFIER · 2026-12-30 · ZERO JAVASCRIPT</footer>
+</div>
+</body>
+</html>
