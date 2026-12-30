@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-30T11:06:39Z",
-  "count": 59,
+  "updated": "2026-12-30T11:06:41Z",
+  "count": 61,
   "articles": [
+    {
+      "canvas_id": "app-d3-daily-briefing-30-60-90-day-forwa-1a3c0b",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "D3 Daily Briefing 30 60 90 Day Forward Watchlist Taxonomy Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_d3-daily-briefing-30-60-90-day-forward-watchlist-taxonomy-minimisation-plan.html",
+      "updated": "2026-12-30T11:06:40Z",
+      "summary": "",
+      "bytes": 6521,
+      "sha256": "4dd99312d9544005d567dea6d1e7cd8ec4b47a912fa7b19be83453fe67d3bacf"
+    },
+    {
+      "canvas_id": "app-d2-daily-briefing-cross-theater-mini-94cf09",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "D2 Daily Briefing Cross Theater Minimisation Plan Analysis Dec 30",
+      "type": "html",
+      "filename": "2026-12-30_d2-daily-briefing-cross-theater-minimisation-plan-analysis-dec-30.html",
+      "updated": "2026-12-30T11:06:40Z",
+      "summary": "",
+      "bytes": 6593,
+      "sha256": "325c593827884a9e4bffb3c84f459c9c4c01e7fab874670ba311e6397da88494"
+    },
     {
       "canvas_id": "app-d1-daily-briefing-prior-event-timeli-90f72d",
       "chat_id": "gemini-202c19d6413b7de6",
