@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T11:05:40Z",
-  "count": 52,
+  "updated": "2026-12-30T11:05:47Z",
+  "count": 53,
   "articles": [
+    {
+      "canvas_id": "app-r2-desk-report-russia-europe-hybrid-f27b94",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "R2 Desk Report Russia Europe Hybrid Starlink Kh101 Truces Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_r2-desk-report-russia-europe-hybrid-starlink-kh101-truces-minimisation-plan.html",
+      "updated": "2026-12-30T11:05:47Z",
+      "summary": "",
+      "bytes": 8171,
+      "sha256": "77497b70582818355c7a3dad79dd28aace583d9baed5cce315a7fff873d2f1e4"
+    },
     {
       "canvas_id": "app-r1-desk-report-china-east-asia-s6088-7be03b",
       "chat_id": "gemini-202c19d6413b7de6",
