@@ -1,7 +1,0 @@
-Both root causes are now fixed properly — no workarounds.
-
-## 1. Unopened Inline-Preview Chip Capture (`content.js`, ckpt `1308a9a`)
-
-I corrected my earlier misread after inspecting the raw saved DOM file (`gemini.google.com_20261229_234350.html`; `read_tab` had stripped `jslog`):
-
-- **Actual bug:** `<div class="inline-preview-container">` **does** carry `BardVeMetadataKey` with the exact canvas I

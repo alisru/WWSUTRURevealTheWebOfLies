@@ -1,201 +1,19 @@
 {
-  "updated": "2026-12-30T11:06:41Z",
-  "count": 61,
+  "updated": "2026-12-30T11:36:57Z",
+  "count": 40,
   "articles": [
     {
-      "canvas_id": "app-d3-daily-briefing-30-60-90-day-forwa-1a3c0b",
+      "canvas_id": "gemini-202c19d6413b7de6-e7a95393",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
       "project_name": "",
-      "title": "D3 Daily Briefing 30 60 90 Day Forward Watchlist Taxonomy Minimisation Plan",
+      "title": "SafeContentFrame",
       "type": "html",
-      "filename": "2026-12-30_d3-daily-briefing-30-60-90-day-forward-watchlist-taxonomy-minimisation-plan.html",
-      "updated": "2026-12-30T11:06:40Z",
+      "filename": "2026-12-30_safecontentframe.html",
+      "updated": "2026-12-30T11:36:57.336985+00:00",
       "summary": "",
-      "bytes": 6521,
-      "sha256": "4dd99312d9544005d567dea6d1e7cd8ec4b47a912fa7b19be83453fe67d3bacf"
-    },
-    {
-      "canvas_id": "app-d2-daily-briefing-cross-theater-mini-94cf09",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "D2 Daily Briefing Cross Theater Minimisation Plan Analysis Dec 30",
-      "type": "html",
-      "filename": "2026-12-30_d2-daily-briefing-cross-theater-minimisation-plan-analysis-dec-30.html",
-      "updated": "2026-12-30T11:06:40Z",
-      "summary": "",
-      "bytes": 6593,
-      "sha256": "325c593827884a9e4bffb3c84f459c9c4c01e7fab874670ba311e6397da88494"
-    },
-    {
-      "canvas_id": "app-d1-daily-briefing-prior-event-timeli-90f72d",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "D1 Daily Briefing Prior Event Timeline Connections Dec 30 Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_d1-daily-briefing-prior-event-timeline-connections-dec-30-minimisation-plan.html",
-      "updated": "2026-12-30T11:06:39Z",
-      "summary": "",
-      "bytes": 6445,
-      "sha256": "94c10fcfe5a44a612f599d972c7821a7ba2753ca8e6078b85d9a15aea559553f"
-    },
-    {
-      "canvas_id": "app-r7-desk-report-drive-investigation-a-e5b595",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "R7 Desk Report Drive Investigation Audit Missing CRINK Coverage Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_r7-desk-report-drive-investigation-audit-missing-crink-coverage-minimisation-pla.html",
-      "updated": "2026-12-30T11:06:33Z",
-      "summary": "",
-      "bytes": 6891,
-      "sha256": "dc73c5e004df21435c6d228b6657fd1ddf68ef56bf6e2b0a5a583f7c6cee0e22"
-    },
-    {
-      "canvas_id": "app-r6-desk-report-australia-indonesia-a-73ea6d",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "R6 Desk Report Australia Indonesia Americas Donroe Doctrine Tariffs LNG Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_r6-desk-report-australia-indonesia-americas-donroe-doctrine-tariffs-lng-minimisa.html",
-      "updated": "2026-12-30T11:06:26Z",
-      "summary": "",
-      "bytes": 6990,
-      "sha256": "f9a4bddf0918e0c8c277a60b0853924b265714c2430f53b33de7028d53ac4fc0"
-    },
-    {
-      "canvas_id": "app-r5-desk-report-dprk-crink-icbm-units-815696",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "R5 Desk Report DPRK CRINK ICBM Units 7B Crypto BRICS Chairship Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_r5-desk-report-dprk-crink-icbm-units-7b-crypto-brics-chairship-minimisation-plan.html",
-      "updated": "2026-12-30T11:06:18Z",
-      "summary": "",
-      "bytes": 6834,
-      "sha256": "6a712cb03991d67851e5c8e8199b74a2fb1ee7e415daab7469b4d627b711254d"
-    },
-    {
-      "canvas_id": "app-r3-desk-report-iran-gulf-energy-dual-f5e83b",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "R3 Desk Report Iran Gulf Energy Dual Chokepoints Embargo Nexus Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_r3-desk-report-iran-gulf-energy-dual-chokepoints-embargo-nexus-minimisation-plan.html",
-      "updated": "2026-12-30T11:05:48Z",
-      "summary": "",
-      "bytes": 7483,
-      "sha256": "138d5158d30b4d718caa6cd8ad75e84c606531cfeba600d09b82bcaed78ad007"
-    },
-    {
-      "canvas_id": "app-r4-desk-report-israel-levant-eisenko-1f684e",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "R4 Desk Report Israel Levant Eisenkot Cincinnati Beirut Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_r4-desk-report-israel-levant-eisenkot-cincinnati-beirut-minimisation-plan.html",
-      "updated": "2026-12-30T11:05:48Z",
-      "summary": "",
-      "bytes": 7711,
-      "sha256": "d2a6d73386fec8dba4fb7225a4148c71c599fdd3e834b11b4237cb79265e4a4e"
-    },
-    {
-      "canvas_id": "app-r2-desk-report-russia-europe-hybrid-f27b94",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "R2 Desk Report Russia Europe Hybrid Starlink Kh101 Truces Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_r2-desk-report-russia-europe-hybrid-starlink-kh101-truces-minimisation-plan.html",
-      "updated": "2026-12-30T11:05:47Z",
-      "summary": "",
-      "bytes": 8171,
-      "sha256": "77497b70582818355c7a3dad79dd28aace583d9baed5cce315a7fff873d2f1e4"
-    },
-    {
-      "canvas_id": "app-r1-desk-report-china-east-asia-s6088-7be03b",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "R1 Desk Report China East Asia S6088 Busan Taiwan LNG Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_r1-desk-report-china-east-asia-s6088-busan-taiwan-lng-minimisation-plan.html",
-      "updated": "2026-12-30T11:05:40Z",
-      "summary": "",
-      "bytes": 9363,
-      "sha256": "5c3b4896d729387ead7aa54905f7139dbcd7aa0b6078e6d502c7247e2f5bd3ef"
-    },
-    {
-      "canvas_id": "app-zero-five-eyes-notice-albanese-rejec-de8d3b",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Zero Five Eyes Notice Albanese Rejects Cuba Strikes Panama Corrects Trump Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_zero-five-eyes-notice-albanese-rejects-cuba-strikes-panama-corrects-trump-minimi.html",
-      "updated": "2026-12-30T11:04:34Z",
-      "summary": "",
-      "bytes": 8432,
-      "sha256": "a73e5cc8d85f9507737632a03ba74e8bf275f201b8de84ab1e18d069ba638888"
-    },
-    {
-      "canvas_id": "app-taiwan-11-day-summer-lng-cliff-marit-1a5585",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Taiwan 11-Day Summer LNG Cliff Maritime Inspection Sweep Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_taiwan-11-day-summer-lng-cliff-maritime-inspection-sweep-minimisation-plan.html",
-      "updated": "2026-12-30T11:04:34Z",
-      "summary": "",
-      "bytes": 8655,
-      "sha256": "ca33db41ccdb8918bd39e42d543f277457a084780262be2d0f38750c5ca9613f"
-    },
-    {
-      "canvas_id": "app-kim-jong-un-jan-2027-mobile-icbm-uni-a25cb5",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Kim Jong Un Jan 2027 Mobile ICBM Units Record 7B Crypto Haul Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_kim-jong-un-jan-2027-mobile-icbm-units-record-7b-crypto-haul-minimisation-plan.html",
-      "updated": "2026-12-30T11:04:34Z",
-      "summary": "",
-      "bytes": 8803,
-      "sha256": "6a2796ee6145a4106c4c6ae52a6371baab0e907b37be31d405703d823680116d"
-    },
-    {
-      "canvas_id": "app-kremlin-warned-musk-over-starlink-sa-bb7a8c",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Kremlin Warned Musk Over Starlink Satellites Nov 10 Cap Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_kremlin-warned-musk-over-starlink-satellites-nov-10-cap-minimisation-plan.html",
-      "updated": "2026-12-30T11:04:26Z",
-      "summary": "",
-      "bytes": 9090,
-      "sha256": "4f3da679b20ad27249cbbfa65027da46ee3cfcfb5c7797bbd0b70ae477a30c30"
-    },
-    {
-      "canvas_id": "app-dual-chokepoint-escalation-hormuz-ja-fbdba1",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Dual Chokepoint Escalation Hormuz Jazan Red Sea Ports Minimisation Plan",
-      "type": "html",
-      "filename": "2026-12-30_dual-chokepoint-escalation-hormuz-jazan-red-sea-ports-minimisation-plan.html",
-      "updated": "2026-12-30T11:04:17Z",
-      "summary": "",
-      "bytes": 12371,
-      "sha256": "c73b4e200cd4b2804090613a05e0f170d7763a1bff7cb40790d17f01189da998"
+      "bytes": 7246,
+      "sha256": "d3fbc675c4e1141f89a3e5cd74b04f69baf2790fae125031a375d12a95364697"
     },
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
@@ -224,19 +42,6 @@
       "sha256": "4642148e33c2885ccc5c4606eafa5d72b6532b47eb2c21665eefe77cf20fb058"
     },
     {
-      "canvas_id": "gemini-202c19d6413b7de6-e7a95393",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "SafeContentFrame",
-      "type": "html",
-      "filename": "2026-12-30_safecontentframe.html",
-      "updated": "2026-12-30T10:46:08.326629+00:00",
-      "summary": "",
-      "bytes": 7246,
-      "sha256": "d3fbc675c4e1141f89a3e5cd74b04f69baf2790fae125031a375d12a95364697"
-    },
-    {
       "canvas_id": "app-the-decapitated-high-command-inside-768bcd",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -263,19 +68,6 @@
       "sha256": "93e51227c5c0a679ed4c5f200393540bf6bc917ef34c7dfb3d09a1f39d581da9"
     },
     {
-      "canvas_id": "gemini-202c19d6413b7de6-5ef77fa1",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Forward Watchlist &amp; Taxonomy Briefing (D3) — Minimisation Plan Daily Briefing",
-      "type": "html",
-      "filename": "2026-12-30_forward-watchlist-amp-taxonomy-briefing-d3-minimisation-plan-daily-briefing.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 11019,
-      "sha256": "c275c1cc6caa15acd6ddec7dbd9156daa26ab5e1485bad3690b59c589360deb0"
-    },
-    {
       "canvas_id": "gemini-202c19d6413b7de6-945e7d02",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -289,19 +81,6 @@
       "sha256": "6395f9122dcad2f16dbc021965a77e1bfff96d5ac388bc59fe34e0784832a92c"
     },
     {
-      "canvas_id": "gemini-202c19d6413b7de6-cfe1bb6b",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Past Timeline &amp; Discrepancy Reconciliation (D1) — Minimisation Plan Daily Briefing",
-      "type": "html",
-      "filename": "2026-12-30_past-timeline-amp-discrepancy-reconciliation-d1-minimisation-plan-daily-briefing.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 9994,
-      "sha256": "938f5e1bdb498d39293bc09aa146c2bfeeef987825740348199b84eeb1fa01ed"
-    },
-    {
       "canvas_id": "gemini-202c19d6413b7de6-281cd494",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -313,19 +92,6 @@
       "summary": "",
       "bytes": 11995,
       "sha256": "6f89cbd685ce25606dbcfa3787f18221e9fa8c66ebc53bc32256fcdfd1751ceb"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-a7ecac6a",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Drive Investigation Audit Desk Report (R7) — Minimisation Plan Broadsheet",
-      "type": "html",
-      "filename": "2026-12-30_drive-investigation-audit-desk-report-r7-minimisation-plan-broadsheet.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 10459,
-      "sha256": "8b07ee6c76074812c6407a4f018339a84012a38f65f0b183ada6ae68544f75f7"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-5fdc944f",
@@ -510,19 +276,6 @@
       "sha256": "4a8514d2de484af28427fb09cfdd9ac0409e7c7643fcf919229a24550303bb13"
     },
     {
-      "canvas_id": "gemini-202c19d6413b7de6-02045eef",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Master 30/60/90-Day Countdown Clocks & Non-Destructive Drive Hygiene Audit — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_master-30-60-90-day-countdown-clocks-non-destructive-drive-hygiene-audit-minimis.html",
-      "updated": "2026-12-30T02:22:23.967707+00:00",
-      "summary": "",
-      "bytes": 13286,
-      "sha256": "3be9268fe6e9c5e16ab27df62730a0e6e66fc635f06b8c61f9ae7f79c6febdda"
-    },
-    {
       "canvas_id": "gemini-202c19d6413b7de6-089f6d4f",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -627,19 +380,6 @@
       "sha256": "a4b85b638dd75a7565b7afd0552c185736ab6990e1efcd9549fee7a0de7eedab"
     },
     {
-      "canvas_id": "gemini-202c19d6413b7de6-c91c310e",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "2026-12-30_r1-china-tech-trade-auto_minimisation-plan.html",
-      "type": "html",
-      "filename": "2026-12-30_2026-12-30-r1-china-tech-trade-auto-minimisation-plan-html.html",
-      "updated": "2026-12-30T00:20:14.452462+00:00",
-      "summary": "",
-      "bytes": 402,
-      "sha256": "e5e0313bd68ef7bff6c9819377af652e5b77f53098b171cbcc42e02c818ed230"
-    },
-    {
       "canvas_id": "gemini-202c19d6413b7de6-07f59f91",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -651,19 +391,6 @@
       "summary": "",
       "bytes": 13348,
       "sha256": "4a8514d2de484af28427fb09cfdd9ac0409e7c7643fcf919229a24550303bb13"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-15d1107c",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Master 30/60/90-Day Countdown Clocks & Non-Destructive Drive Hygiene Audit — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_master-30-60-90-day-countdown-clocks-non-destructive-drive-hygiene-audit-minimis.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 13286,
-      "sha256": "3be9268fe6e9c5e16ab27df62730a0e6e66fc635f06b8c61f9ae7f79c6febdda"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-181954e9",
