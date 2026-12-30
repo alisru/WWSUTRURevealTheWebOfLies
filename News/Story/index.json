@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-30T11:05:48Z",
-  "count": 54,
+  "count": 55,
   "articles": [
     {
       "canvas_id": "app-r3-desk-report-iran-gulf-energy-dual-f5e83b",
@@ -14,6 +14,19 @@
       "summary": "",
       "bytes": 7483,
       "sha256": "138d5158d30b4d718caa6cd8ad75e84c606531cfeba600d09b82bcaed78ad007"
+    },
+    {
+      "canvas_id": "app-r4-desk-report-israel-levant-eisenko-1f684e",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "R4 Desk Report Israel Levant Eisenkot Cincinnati Beirut Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_r4-desk-report-israel-levant-eisenkot-cincinnati-beirut-minimisation-plan.html",
+      "updated": "2026-12-30T11:05:48Z",
+      "summary": "",
+      "bytes": 7711,
+      "sha256": "d2a6d73386fec8dba4fb7225a4148c71c599fdd3e834b11b4237cb79265e4a4e"
     },
     {
       "canvas_id": "app-r2-desk-report-russia-europe-hybrid-f27b94",
