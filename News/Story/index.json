@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T11:05:47Z",
-  "count": 53,
+  "updated": "2026-12-30T11:05:48Z",
+  "count": 54,
   "articles": [
+    {
+      "canvas_id": "app-r3-desk-report-iran-gulf-energy-dual-f5e83b",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "R3 Desk Report Iran Gulf Energy Dual Chokepoints Embargo Nexus Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_r3-desk-report-iran-gulf-energy-dual-chokepoints-embargo-nexus-minimisation-plan.html",
+      "updated": "2026-12-30T11:05:48Z",
+      "summary": "",
+      "bytes": 7483,
+      "sha256": "138d5158d30b4d718caa6cd8ad75e84c606531cfeba600d09b82bcaed78ad007"
+    },
     {
       "canvas_id": "app-r2-desk-report-russia-europe-hybrid-f27b94",
       "chat_id": "gemini-202c19d6413b7de6",
