@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T10:42:48Z",
-  "count": 32,
+  "updated": "2026-12-30T10:42:50Z",
+  "count": 33,
   "articles": [
+    {
+      "canvas_id": "app-the-taiwan-catch-22-narrative-judo-a-7a2710",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "The Taiwan Catch-22, Narrative Judo and the Energy Funnel — Minimisation Plan Essay",
+      "type": "html",
+      "filename": "2026-12-30_the-taiwan-catch-22-narrative-judo-and-the-energy-funnel-minimisation-plan-essay.html",
+      "updated": "2026-12-30T10:42:50Z",
+      "summary": "",
+      "bytes": 17277,
+      "sha256": "e1cb6c491d7b336ad32cef7fe0725c3cb539f8f010050d3270f4663cc835eed7"
+    },
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
       "chat_id": "gemini-202c19d6413b7de6",
