@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T10:42:45Z",
-  "count": 30,
+  "updated": "2026-12-30T10:42:47Z",
+  "count": 31,
   "articles": [
+    {
+      "canvas_id": "app-the-decapitated-high-command-inside-768bcd",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "The Decapitated High Command: Inside Xi's Unprecedented PLA and Politburo Purges (2023-2026) — Minimisation Plan Broadsheet",
+      "type": "html",
+      "filename": "2026-12-30_the-decapitated-high-command-inside-xi-s-unprecedented-pla-and-politburo-purges.html",
+      "updated": "2026-12-30T10:42:47Z",
+      "summary": "",
+      "bytes": 20315,
+      "sha256": "66f7d1704fdacdbbb4d7f7180438ece1e28a8bee7c65848543a9c30515b9900f"
+    },
     {
       "canvas_id": "app-the-china-utopia-meme-vs-the-record-c725fe",
       "chat_id": "gemini-202c19d6413b7de6",
