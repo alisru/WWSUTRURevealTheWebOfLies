@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-30T10:46:09Z",
-  "count": 44,
+  "updated": "2026-12-30T10:48:05Z",
+  "count": 46,
   "articles": [
+    {
+      "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Statistical Darkness, Liuzhi and 5,343 Protests: The Quiet Domestic Bleed Behind Beijing's Calm — Minimisation Plan Analysis",
+      "type": "html",
+      "filename": "2026-12-30_statistical-darkness-liuzhi-and-5-343-protests-the-quiet-domestic-bleed-behind-b.html",
+      "updated": "2026-12-30T10:47:56.038975+00:00",
+      "summary": "",
+      "bytes": 16115,
+      "sha256": "41918439f94405bd202a8f86ff2f5a16aaaacf028bf0a456b9ab97d33b6d5d24"
+    },
+    {
+      "canvas_id": "app-the-taiwan-catch-22-narrative-judo-a-7a2710",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "The Taiwan Catch-22, Narrative Judo and the Energy Funnel — Minimisation Plan Essay",
+      "type": "html",
+      "filename": "2026-12-30_the-taiwan-catch-22-narrative-judo-and-the-energy-funnel-minimisation-plan-essay.html",
+      "updated": "2026-12-30T10:47:54.247846+00:00",
+      "summary": "",
+      "bytes": 17178,
+      "sha256": "4642148e33c2885ccc5c4606eafa5d72b6532b47eb2c21665eefe77cf20fb058"
+    },
     {
       "canvas_id": "gemini-202c19d6413b7de6-e7a95393",
       "chat_id": "gemini-202c19d6413b7de6",
@@ -14,32 +40,6 @@
       "summary": "",
       "bytes": 7246,
       "sha256": "d3fbc675c4e1141f89a3e5cd74b04f69baf2790fae125031a375d12a95364697"
-    },
-    {
-      "canvas_id": "app-the-taiwan-catch-22-narrative-judo-a-7a2710",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "The Taiwan Catch-22, Narrative Judo and the Energy Funnel — Minimisation Plan Essay",
-      "type": "html",
-      "filename": "2026-12-30_the-taiwan-catch-22-narrative-judo-and-the-energy-funnel-minimisation-plan-essay.html",
-      "updated": "2026-12-30T10:42:50Z",
-      "summary": "",
-      "bytes": 17277,
-      "sha256": "e1cb6c491d7b336ad32cef7fe0725c3cb539f8f010050d3270f4663cc835eed7"
-    },
-    {
-      "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Statistical Darkness, Liuzhi and 5,343 Protests: The Quiet Domestic Bleed Behind Beijing's Calm — Minimisation Plan Analysis",
-      "type": "html",
-      "filename": "2026-12-30_statistical-darkness-liuzhi-and-5-343-protests-the-quiet-domestic-bleed-behind-b.html",
-      "updated": "2026-12-30T10:42:48Z",
-      "summary": "",
-      "bytes": 16345,
-      "sha256": "a26b70640a4ad469979effb3a7e9e19fc5b49afa96bc8b654e4802e26655438d"
     },
     {
       "canvas_id": "app-the-decapitated-high-command-inside-768bcd",
@@ -276,6 +276,19 @@
       "sha256": "c5777a72b05798ac272eb485296719021d102af04f5960fe64ebd6d8d7ffef79"
     },
     {
+      "canvas_id": "gemini-202c19d6413b7de6-db7a9f12",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Thirty-Two Bombs on Havana — Minimisation Plan Dispatch (Dec 29, 2026)",
+      "type": "html",
+      "filename": "2026-12-30_thirty-two-bombs-on-havana-minimisation-plan-dispatch-dec-29-2026.html",
+      "updated": "2026-12-30T02:41:56.163186+00:00",
+      "summary": "",
+      "bytes": 68916,
+      "sha256": "3abf15a5ff51defe040b2549ee4b8a916487be2a47cdf9907b5bf68d5c2117ab"
+    },
+    {
       "canvas_id": "gemini-202c19d6413b7de6-0caecf61",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -404,6 +417,19 @@
       "summary": "",
       "bytes": 17305,
       "sha256": "0694a76f7fa423c441e0983da748e2143e35e425b8a2b7456dc2fb50e2232bf9"
+    },
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-21b4b2cb",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Unsigned Chip Bill, Live Robot Gate, and the Mercedes Buyback Trap — Minimisation Plan Dispatch (2026-12-30)",
+      "type": "html",
+      "filename": "2026-12-30_unsigned-chip-bill-live-robot-gate-and-the-mercedes-buyback-trap-minimisation-pl.html",
+      "updated": "2026-12-30T02:22:23.967707+00:00",
+      "summary": "",
+      "bytes": 22760,
+      "sha256": "a4b85b638dd75a7565b7afd0552c185736ab6990e1efcd9549fee7a0de7eedab"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-c91c310e",
