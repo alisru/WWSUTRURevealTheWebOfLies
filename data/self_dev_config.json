@@ -3,8 +3,10 @@
   "allow_mcp_restart": false,
   "auto_git_checkpoint": true,
   "auto_popup_on_edit": false,
+  "quit_to_background": true,
+  "auto_follow_logs": true,
   "writable_folders": [],
-  "last_checkpoint_hash": "254babe",
-  "last_checkpoint_at": "2026-12-20 22:29:03Z",
-  "last_checkpoint_ref": "refs/chat-context/checkpoints/20261220T222903Z_10cb3097"
+  "last_checkpoint_hash": "3190846",
+  "last_checkpoint_at": "2026-12-30 05:33:40Z",
+  "last_checkpoint_ref": "refs/chat-context/checkpoints/20261230T053340Z_3e8c37c5"
 }
