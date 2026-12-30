@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-30T11:06:33Z",
-  "count": 58,
+  "updated": "2026-12-30T11:06:39Z",
+  "count": 59,
   "articles": [
+    {
+      "canvas_id": "app-d1-daily-briefing-prior-event-timeli-90f72d",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "D1 Daily Briefing Prior Event Timeline Connections Dec 30 Minimisation Plan",
+      "type": "html",
+      "filename": "2026-12-30_d1-daily-briefing-prior-event-timeline-connections-dec-30-minimisation-plan.html",
+      "updated": "2026-12-30T11:06:39Z",
+      "summary": "",
+      "bytes": 6445,
+      "sha256": "94c10fcfe5a44a612f599d972c7821a7ba2753ca8e6078b85d9a15aea559553f"
+    },
     {
       "canvas_id": "app-r7-desk-report-drive-investigation-a-e5b595",
       "chat_id": "gemini-202c19d6413b7de6",
