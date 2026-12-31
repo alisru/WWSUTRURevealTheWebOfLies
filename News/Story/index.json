@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31T23:36:09Z",
-  "count": 24,
+  "updated": "2026-12-31T23:36:13Z",
+  "count": 25,
   "articles": [
     {
       "canvas_id": "gemini-202c19d6413b7de6-d0216054",
@@ -66,6 +66,19 @@
       "summary": "",
       "bytes": 12127,
       "sha256": "7eb6201337fcceff77903cc32d9b30d76afa9c7e86bc1245dd3a17c98d4a335a"
+    },
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-79c21d79",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Fourteen Hundred Prisoners Home, Four Hundred Twenty Alleged Violations: Inside Ukraine&rsquo;s Fragile New Year Truce — WWSUTRU",
+      "type": "html",
+      "filename": "2026-12-31_fourteen-hundred-prisoners-home-four-hundred-twenty-alleged-violations-inside-uk.html",
+      "updated": "2026-12-31T23:35:47.988063+00:00",
+      "summary": "",
+      "bytes": 11738,
+      "sha256": "b497b3e87e23e8328da14ebf80d9d01c7a5301af467622c551ee982027678fcb"
     },
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
