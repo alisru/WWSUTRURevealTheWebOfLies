@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-31T13:16:06Z",
-  "count": 19,
+  "updated": "2026-12-31T23:35:54Z",
+  "count": 20,
   "articles": [
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-d0216054",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "The Unsigned Lock-In: How S. 6088 and H.R. 6207 Rewire Global Silicon While Carving Out Australia — WWSUTRU",
+      "type": "html",
+      "filename": "2026-12-31_the-unsigned-lock-in-how-s-6088-and-h-r-6207-rewire-global-silicon-while-carving.html",
+      "updated": "2026-12-31T23:35:47.988063+00:00",
+      "summary": "",
+      "bytes": 14319,
+      "sha256": "2d85cb8a2e051ac4b54142eb8c282bf6f58510b1b105f92f0f7616005218130a"
+    },
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
       "chat_id": "gemini-202c19d6413b7de6",
