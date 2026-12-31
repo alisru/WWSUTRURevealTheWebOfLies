@@ -1,20 +1,7 @@
 {
-  "updated": "2026-12-30T23:17:52Z",
-  "count": 38,
+  "updated": "2026-12-31T13:16:06Z",
+  "count": 28,
   "articles": [
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-e7a95393",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "SafeContentFrame",
-      "type": "html",
-      "filename": "2026-12-30_safecontentframe.html",
-      "updated": "2026-12-30T11:37:47.905252+00:00",
-      "summary": "",
-      "bytes": 7246,
-      "sha256": "d3fbc675c4e1141f89a3e5cd74b04f69baf2790fae125031a375d12a95364697"
-    },
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
       "chat_id": "gemini-202c19d6413b7de6",
@@ -66,97 +53,6 @@
       "summary": "",
       "bytes": 24388,
       "sha256": "93e51227c5c0a679ed4c5f200393540bf6bc917ef34c7dfb3d09a1f39d581da9"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-945e7d02",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Present Cross-Theater Synthesis (D2) — Minimisation Plan Daily Briefing",
-      "type": "html",
-      "filename": "2026-12-30_present-cross-theater-synthesis-d2-minimisation-plan-daily-briefing.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 10711,
-      "sha256": "6395f9122dcad2f16dbc021965a77e1bfff96d5ac388bc59fe34e0784832a92c"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-281cd494",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Australia, Indonesia &amp; Global South Desk Report (R6) — Minimisation Plan Broadsheet",
-      "type": "html",
-      "filename": "2026-12-30_australia-indonesia-amp-global-south-desk-report-r6-minimisation-plan-broadsheet.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 11995,
-      "sha256": "6f89cbd685ce25606dbcfa3787f18221e9fa8c66ebc53bc32256fcdfd1751ceb"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-5fdc944f",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "DPRK &amp; CRINK Cross-Axis Desk Report (R5) — Minimisation Plan Broadsheet",
-      "type": "html",
-      "filename": "2026-12-30_dprk-amp-crink-cross-axis-desk-report-r5-minimisation-plan-broadsheet.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 10757,
-      "sha256": "36e77065058774e017f68fa9aff7dd02a5019fe5f336d0b960bafe8f3d7f6b4f"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-cafa0004",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Israel, Levant &amp; Regional Proxies Desk Report (R4) — Minimisation Plan Broadsheet",
-      "type": "html",
-      "filename": "2026-12-30_israel-levant-amp-regional-proxies-desk-report-r4-minimisation-plan-broadsheet.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 12043,
-      "sha256": "042b34f2c052bd218e776752c6d8525126c40296ea3ba626a8ded361ef29596e"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-879a6e99",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Iran, Gulf &amp; Energy/Maritime Desk Report (R3) — Minimisation Plan Broadsheet",
-      "type": "html",
-      "filename": "2026-12-30_iran-gulf-amp-energy-maritime-desk-report-r3-minimisation-plan-broadsheet.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 11036,
-      "sha256": "b665a96068b5a70e7980404371a6d2c0872476414a771a5a3db698b84fdcee95"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-70a9cc0f",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Russia, Europe &amp; Hybrid/Sanctions Desk Report (R2) — Minimisation Plan Broadsheet",
-      "type": "html",
-      "filename": "2026-12-30_russia-europe-amp-hybrid-sanctions-desk-report-r2-minimisation-plan-broadsheet.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 12792,
-      "sha256": "f9b04801772bb1358e9dcf877026dce842abe7787258f63ad8e8df075e2edd70"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-e967c0ab",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "China &amp; East Asia Desk Report (R1) — Minimisation Plan Broadsheet",
-      "type": "html",
-      "filename": "2026-12-30_china-amp-east-asia-desk-report-r1-minimisation-plan-broadsheet.html",
-      "updated": "2026-12-30T06:18:21.519896+00:00",
-      "summary": "",
-      "bytes": 11962,
-      "sha256": "42b10e1fe120db996d3bab9c050dc68082cb596efeb6bd2c25b5a5abc528d186"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-f236ea8d",
@@ -263,19 +159,6 @@
       "sha256": "0cbdb8283fae4cb134c266e15d4d40aa27d24c5f0da96bfc18669e0d7a72fa49"
     },
     {
-      "canvas_id": "gemini-202c19d6413b7de6-5f664deb",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Cross-Theater Causal Scorecard: Where Stigmergic Convergence Peaks — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_cross-theater-causal-scorecard-where-stigmergic-convergence-peaks-minimisation-p.html",
-      "updated": "2026-12-30T02:22:23.967707+00:00",
-      "summary": "",
-      "bytes": 13348,
-      "sha256": "4a8514d2de484af28427fb09cfdd9ac0409e7c7643fcf919229a24550303bb13"
-    },
-    {
       "canvas_id": "gemini-202c19d6413b7de6-8fa3f6d9",
       "chat_id": "gemini-202c19d6413b7de6",
       "chat_title": "Minimization Plan Review",
@@ -365,19 +248,6 @@
       "summary": "",
       "bytes": 22760,
       "sha256": "a4b85b638dd75a7565b7afd0552c185736ab6990e1efcd9549fee7a0de7eedab"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-07f59f91",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Cross-Theater Causal Scorecard: Where Stigmergic Convergence Peaks — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_cross-theater-causal-scorecard-where-stigmergic-convergence-peaks-minimisation-p.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 13348,
-      "sha256": "4a8514d2de484af28427fb09cfdd9ac0409e7c7643fcf919229a24550303bb13"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-629840eb",
