@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timeline &amp; Ideological Vectors — The Minimisation Dispatch · WWSUTRU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #faf9f6;
+      --ink: #141413;
+      --ink-soft: #363430;
+      --muted: #5c5b57;
+      --rule: #dcd8cf;
+      --accent: #8b1e24;
+      --accent-soft: #f6eaeb;
+      --ok: #1f5c3a;
+      --ok-soft: #ecf5ef;
+      --warn: #7c4d00;
+      --warn-soft: #fcf5e6;
+      --slate: #2b3a4a;
+      --slate-soft: #f1f4f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+
+    .site-header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+    .edition-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .edition-strip a { text-decoration: none; color: var(--accent); font-weight: 600; }
+    .masthead { text-align: center; padding: 22px 0 18px; }
+    .masthead-eyebrow {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .masthead-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .masthead-tagline {
+      margin: 8px auto 0;
+      max-width: 720px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 6px 12px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.active:hover { color: #fff; }
+    .updated-pill {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    .intro-band {
+      background: var(--paper);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 24px 26px;
+      margin-bottom: 34px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 860px) { .intro-band { grid-template-columns: 1fr; } }
+    .intro-band h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+    .intro-band p { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.96rem; }
+    .intro-band p:last-child { margin-bottom: 0; }
+
+    .vector-key {
+      background: #fff;
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+    }
+    .vector-key-title {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+    .key-item strong { display: block; color: var(--ink); font-size: 12px; }
+    .coord-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 0 10px;
+      margin: 38px 0 22px;
+    }
+    .phase-header h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.8rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .phase-tag {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid var(--rule);
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 24px 20px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--accent);
+    }
+    .tl-item.baseline::before { border-color: var(--slate); }
+    .tl-item.upcoming::before { border-color: var(--warn); background: var(--warn-soft); }
+    .tl-date {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .tl-item.baseline .tl-date { color: var(--slate); }
+    .tl-item.upcoming .tl-date { color: var(--warn); }
+    .tl-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 16px 20px;
+    }
+    .tl-item.flashpoint .tl-card {
+      background: #fff;
+      border-left: 3px solid var(--accent);
+    }
+    .tl-card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.28rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+    .tl-card p {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+    .tl-card p:last-child { margin-bottom: 0; }
+    .tl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-family: 'Google Sans Code', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .badge-vec { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(139,30,36,0.22); }
+    .badge-zone { background: var(--slate-soft); color: var(--slate); border: 1px solid rgba(43,58,74,0.2); }
+    .badge-flag { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(124,77,0,0.25); }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(31,92,58,0.22); }
+    .badge-path { background: #f4f1ea; color: var(--ink); border: 1px solid var(--rule); }
+
+    .son-details {
+      margin-top: 10px;
+      border-top: 1px dashed var(--rule);
+      padding-top: 8px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .son-details summary {
+      cursor: pointer;
+      font-family: 'Google Sans Code', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      user-select: none;
+    }
+    .son-details summary:hover { color: var(--accent); }
+    .son-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 6px 12px;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .son-row strong { color: var(--ink); }
+    .son-modal {
+      margin-top: 8px;
+      font-family: 'Google Sans Code', monospace;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      font-family: 'Google Sans Code', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 9px 12px 9px 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    td {
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
+    tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+    .mono { font-family: 'Google Sans Code', monospace; font-size: 12px; white-space: nowrap; }
+
+    .site-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="edition-strip">
+      <a href="../index.html">← WWSUTRU Home</a>
+      <span>LIVING CHRONOLOGY · BATTLE OF IDEOLOGIES</span>
+      <span>GLOBAL &amp; PACIFIC DESK</span>
+    </div>
+    <div class="masthead">
+      <div class="masthead-eyebrow">The Minimisation Dispatch · Living Record</div>
+      <h1 class="masthead-title">Timeline &amp; Ideological Vectors</h1>
+      <p class="masthead-tagline">A continuously updated chronology of the Minimisation Plan, tracking long-running shifts, standing baselines, breaking flashpoints, and upcoming statutory cliffs—scored with Judgement Bot's 18-variable Convergence Test (SON Potential).</p>
+    </div>
+    <nav class="section-nav" aria-label="Primary Views">
+      <div class="nav-links">
+        <a class="nav-btn" href="./index.html">Front Page</a>
+        <a class="nav-btn active" href="./timeline.html">Timeline &amp; Vectors</a>
+        <a class="nav-btn" href="#origins">Origins</a>
+        <a class="nav-btn" href="#baselines">Baselines</a>
+        <a class="nav-btn" href="#flashpoints">Flashpoints</a>
+        <a class="nav-btn" href="#clocks">2027 Clocks</a>
+      </div>
+      <span class="updated-pill">Last updated: 31 Dec 2026</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro-band">
+      <div>
+        <h2>Reading the Long Game</h2>
+        <p>Daily headlines frame each crisis as an isolated surprise. This page maps events on a continuous timeline from the Minimisation Plan's structural origins in <strong>1983 and 1993</strong> through standing 2025–2026 policy baselines, active December 2026 flashpoints, and scheduled legal deadlines ahead in 2027.</p>
+        <p>Major flashpoints carry an <strong>Ideological Vector Assessment</strong> computed with Judgement Bot's <strong>Convergence Test (SON Potential)</strong>—a continuous 18-variable attractor model paired with the 9-node modal state machine, Separated Will protocol, and 7-plane Q1–Q7 checks. Every vector maps stated modal claims against empirically audited actions as of December 31, 2026.</p>
+      </div>
+      <div class="vector-key">
+        <div class="vector-key-title">Convergence Test · SON Potential Key</div>
+        <div class="key-grid">
+          <div class="key-item"><strong>18-Variable Force Field</strong>[S, O, N] in [0.0–2.0] across 6 attractors (GG, GE, LG, LE, GP, BP). Anti-Corner-Collapse requires fractional spread.</div>
+          <div class="key-item"><strong>Morality (u) &amp; Separated Will (&psi;)</strong>u = &Sigma;F<sub>u</sub> / &Sigma;(S+O+N). &psi; normalizes only the dominant sign (F<sub>+</sub> vs F<sub>&minus;</sub>) so spin never cancels harm.</div>
+          <div class="key-item"><strong>9-Node Modal Matrix</strong>Center: <em>is</em> (0,0). +u: <em>can be &rarr; will be</em>; <em>May be &rarr; is like</em>. &minus;u: <em>can't be &rarr; is not</em>; <em>Won't be &rarr; was like</em>.</div>
+          <div class="key-item"><strong>Inversion Barrier &amp; &Delta;H</strong>Any +u claim vs &minus;u action crosses <em>IS</em> = FAIL. &Delta;H &lt;0.3 PASS · 0.3–0.7 CONDITIONAL · &ge;0.7 FAIL.</div>
+        </div>
+        <div class="coord-note">Flags: Fake Maximiser · Helxis (bait &rarr; switch) · Pretext Anchoring · Tabloid Smear &nbsp;|&nbsp; Paths: GG&rarr;LE Fall into Deception · GG&rarr;GE Fall into Destruction · LE&rarr;GG Revelation into Grace · GE&rarr;LG Reckoning into Redemption.</div>
+      </div>
+    </section>
+
+    <section id="origins">
+      <div class="phase-header">
+        <h2>Phase I — Structural Origins</h2>
+        <span class="phase-tag">1983 – 1993 · Foundational Arc</span>
+      </div>
+      <div class="timeline">
+        <article class="tl-item baseline">
+          <div class="tl-date">1983 &amp; 1993</div>
+          <div class="tl-card">
+            <h3>Long-Horizon Minimisation Plan Origins</h3>
+            <p>The Minimisation Plan framework traces its analytical baseline to 1983 and 1993 strategic shifts—superseding older 2001 start-date drafts—focusing on how institutional erosion, alliance fragmentation, and asymmetric energy or economic leverage reshape global power without requiring formal treaties or backroom conspiracy.</p>
+            <div class="tl-meta">
+              <span class="badge badge-zone">Long-Run Baseline</span>
+              <span>Supersedes older 2001 origin notes</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="baselines">
+      <div class="phase-header">
+        <h2>Phase II — Standing Baselines</h2>
+        <span class="phase-tag">Oct 2025 – Dec 17, 2026 · Prior Context</span>
+      </div>
+      <div class="timeline">
+        <article class="tl-item baseline">
+          <div class="tl-date">Oct 30, 2025</div>
+          <div class="tl-card">
+            <h3>Busan Agreement Established</h3>
+            <p>Set the standing baseline framework for U.S.–China trade and export-control truces, later extended on December 23, 2026 through July 10, 2027 (separate from the BIS 50% rule stay expiring January 10, 2027).</p>
+          </div>
+        </article>
+        <article class="tl-item baseline">
+          <div class="tl-date">Jan 3 – Feb 28, 2026</div>
+          <div class="tl-card">
+            <h3>Venezuela Capture &amp; Khamenei Killing</h3>
+            <p>Two early-2026 kinetic shocks anchoring the cascading fuel-embargo sequence across energy-producing states—moving from Iran to Venezuela and later Cuba.</p>
+            <div class="tl-meta">
+              <span class="badge badge-zone">Historical Baseline</span>
+              <span>Pending full 18-variable SON Potential audit</span>
+            </div>
+          </div>
+        </article>
+        <article class="tl-item baseline">
+          <div class="tl-date">Jul 12 – Jul 24, 2026</div>
+          <div class="tl-card">
+            <h3>Gulf of Oman Shutout &amp; Australia 12.5% Tariff</h3>
+            <p>Maritime transit restrictions widened in the Gulf while Washington imposed a 12.5% Section 301 tariff on Australian exports—preceding the 100% anthracite coal tariff scheduled for January 11, 2027.</p>
+          </div>
+        </article>
+        <article class="tl-item baseline">
+          <div class="tl-date">Sep 18 – Oct 16, 2026</div>
+          <div class="tl-card">
+            <h3>Graham Act, OFAC GL 135 &amp; EO 14436 Waiver</h3>
+            <p>Tough statutory headline posture paired with broad operational carve-outs: the Graham Act (Sep 18) followed by OFAC General License 135 (Oct 9, running through Apr 7, 2027) and the EO 14436 waiver (Oct 16).</p>
+            <div class="tl-meta">
+              <span class="badge badge-zone">Statutory Baseline</span>
+              <span class="badge badge-flag">Pending full 18-variable SON Potential audit</span>
+            </div>
+          </div>
+        </article>
+        <article class="tl-item baseline">
+          <div class="tl-date">Nov 3 – Dec 17, 2026</div>
+          <div class="tl-card">
+            <h3>Allied Energy Shifts, Starlink Cap Return &amp; EU 22nd Package</h3>
+            <p>Shell exited its NWS stake ($1.45B, Nov 3); Starlink's 80 mph cap returned (Nov 10); Australia's Gas Reservation Bill moved forward (Nov 27); Gadi Eisenkot was sworn in as Israeli PM (Dec 10, 58–50); the Doral G20 convened (Dec 15); and the EU adopted its 22nd sanctions package (Dec 17) ahead of the Jan 1 Russian LNG ban.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="flashpoints">
+      <div class="phase-header">
+        <h2>Phase III — Active Ideological Flashpoints</h2>
+        <span class="phase-tag">Dec 21 – Dec 30, 2026 · Vector Assessments</span>
+      </div>
+      <div class="timeline">
+        <article class="tl-item flashpoint">
+          <div class="tl-date">Dec 29–30, 2026 · Hormuz &amp; Red Sea</div>
+          <div class="tl-card">
+            <h3>Dual Chokepoint Escalation: Hormuz &amp; Jazan Tankers Struck</h3>
+            <p>An inbound tanker was struck in the Strait of Hormuz (UKMTO alert 279-26), followed by a second strike at Saudi Arabia's 400,000-bpd Jazan refinery. Houthis claimed four strikes and warned seven Saudi Red Sea ports. IMO logged a December war-high of 37 incidents (191 total, 33 deaths); Brent rose to $86.21–$88.95/bbl while Australia held Fuel Security Level 2.</p>
+            <div class="tl-meta">
+              <span class="badge badge-vec">(u, &psi;) = (&minus;0.75, &minus;0.85) · NEG</span>
+              <span class="badge badge-path">Fall into Destruction</span>
+              <span class="badge badge-flag">Modal: May be &rarr; Won't be</span>
+              <a href="./Story/2026-12-30_171-days-of-shutout-a-war-high-month-in-hormuz-and-epic-fury-s-munitions-hole-mi.html">Read full dispatch →</a>
+            </div>
+            <details class="son-details">
+              <summary>Inspect 18-Variable SON Potential Audit</summary>
+              <div class="son-grid">
+                <div class="son-row"><strong>GG:</strong> S=0.2 O=0.8 N=0.0</div>
+                <div class="son-row"><strong>GE:</strong> S=1.6 O=0.0 N=0.1</div>
+                <div class="son-row"><strong>LG:</strong> S=0.0 O=0.4 N=0.3</div>
+                <div class="son-row"><strong>LE:</strong> S=0.9 O=0.0 N=0.2</div>
+                <div class="son-row"><strong>GP:</strong> S=0.1 O=0.5 N=0.0</div>
+                <div class="son-row"><strong>BP:</strong> S=0.8 O=0.0 N=0.1</div>
+              </div>
+              <div class="son-modal">Separated Will: F<sub>+</sub> = 1.40 vs F<sub>&minus;</sub> = 2.80 (mass 6.0) &rarr; Dominant: NEG (&psi; = &minus;0.85) &nbsp;|&nbsp; Claim: "defensive deterrence" (<em>May be</em>) &rarr; Real: <em>Won't be</em> (Central <em>IS</em> crossed: FAIL)</div>
+            </details>
+          </div>
+        </article>
+
+        <article class="tl-item flashpoint">
+          <div class="tl-date">Dec 27–29, 2026 · Cuba, Panama &amp; Five Eyes</div>
+          <div class="tl-card">
+            <h3>Havana Naval Shipyard Strikes, Zero Five Eyes Notice &amp; Mar-a-Lago Rift</h3>
+            <p>Following the Dec 27 diesel seizure off the Dominican Republic (<em>MV Grace</em>), U.S. F-35s struck Havana's naval shipyard with 32 PGMs on Dec 28. Australian PM Anthony Albanese confirmed zero Five Eyes notice and rejected escalation on Dec 29; the same day at Mar-a-Lago, Panama President Mulino publicly corrected Donald Trump on the Canal. Meanwhile, China–Cuba trade fell 24% YoY—a counter-directional constraint on simple bloc claims.</p>
+            <div class="tl-meta">
+              <span class="badge badge-vec">(u, &psi;) = (&minus;0.67, +0.73) · TIE (F<sub>+</sub>=F<sub>&minus;</sub>=1.60)</span>
+              <span class="badge badge-path">Fall into Destruction</span>
+              <span class="badge badge-flag">Helxis · Fake Maximiser</span>
+              <span class="badge badge-flag">Modal: will be &rarr; Won't be / is not</span>
+              <a href="./Story/2026-12-30_thirty-two-bombs-on-havana-minimisation-plan-dispatch-dec-29-2026.html">Read full dispatch →</a>
+            </div>
+            <details class="son-details">
+              <summary>Inspect 18-Variable SON Potential Audit</summary>
+              <div class="son-grid">
+                <div class="son-row"><strong>GG:</strong> S=0.3 O=0.5 N=0.1</div>
+                <div class="son-row"><strong>GE:</strong> S=1.1 O=0.0 N=0.1</div>
+                <div class="son-row"><strong>LG:</strong> S=0.1 O=0.3 N=0.2</div>
+                <div class="son-row"><strong>LE:</strong> S=1.4 O=0.0 N=0.2</div>
+                <div class="son-row"><strong>GP:</strong> S=0.2 O=0.3 N=0.0</div>
+                <div class="son-row"><strong>BP:</strong> S=0.9 O=0.0 N=0.1</div>
+              </div>
+              <div class="son-modal">Separated Will: exact tie F<sub>+</sub> = 1.60 vs F<sub>&minus;</sub> = 1.60 (mass 5.8) &rarr; Rule F<sub>+</sub>&ge;F<sub>&minus;</sub> resolves POS (&psi; = +0.73); opposing destructive pull &psi;<sub>&minus;</sub> = &minus;0.62 &nbsp;|&nbsp; Claim: <em>will be</em> &rarr; Real: <em>Won't be / is not</em> (Central <em>IS</em> crossed: FAIL)</div>
+            </details>
+          </div>
+        </article>
+
+        <article class="tl-item flashpoint">
+          <div class="tl-date">Dec 23–30, 2026 · China, Taiwan &amp; S. 6088</div>
+          <div class="tl-card">
+            <h3>Taiwan's 11-Day Summer LNG Cliff, Inspection Sweeps &amp; Unsigned Chip Bill</h3>
+            <p>S. 6088 (passed 331–0 Dec 21) went unsigned toward automatic enactment on Jan 1 or Jan 2, 2027, while the Busan truce stayed extended to Jul 10, 2027. Beijing's Ministry of Transport ran an east-Taiwan inspection sweep (205 claimed inspections), and DSET warned Taiwan holds just 11 days of LNG at summer peak demand. A Dec 29 Pentagon report detailed $324B–$402B defense spending alongside deep PLA purges.</p>
+            <div class="tl-meta">
+              <span class="badge badge-vec">(u, &psi;) = (&minus;0.43, +0.55) · POS</span>
+              <span class="badge badge-path">Fall into Deception</span>
+              <span class="badge badge-flag">Red Top · Imperial Trap</span>
+              <span class="badge badge-flag">Modal: will be &rarr; can't be</span>
+              <a href="./Story/2026-12-30_the-taiwan-catch-22-narrative-judo-and-the-energy-funnel-minimisation-plan-essay.html">Read essay →</a>
+            </div>
+            <details class="son-details">
+              <summary>Inspect 18-Variable SON Potential Audit</summary>
+              <div class="son-grid">
+                <div class="son-row"><strong>GG:</strong> S=0.4 O=0.3 N=0.2</div>
+                <div class="son-row"><strong>GE:</strong> S=0.8 O=0.0 N=0.2</div>
+                <div class="son-row"><strong>LG:</strong> S=0.2 O=0.2 N=0.4</div>
+                <div class="son-row"><strong>LE:</strong> S=1.2 O=0.0 N=0.2</div>
+                <div class="son-row"><strong>GP:</strong> S=0.3 O=0.2 N=0.0</div>
+                <div class="son-row"><strong>BP:</strong> S=0.7 O=0.0 N=0.1</div>
+              </div>
+              <div class="son-modal">Separated Will: F<sub>+</sub> = 1.70 vs F<sub>&minus;</sub> = 1.20 (mass 5.4) &rarr; Dominant: POS (&psi; = +0.55) &nbsp;|&nbsp; Claim: <em>will be</em> &rarr; Real: <em>can't be</em> (Red Top Imperial Trap; Central <em>IS</em> crossed: FAIL)</div>
+            </details>
+          </div>
+        </article>
+
+        <article class="tl-item flashpoint">
+          <div class="tl-date">Dec 23–30, 2026 · Russia, Starlink &amp; Ukraine</div>
+          <div class="tl-card">
+            <h3>Kremlin–Starlink Pressure &amp; Europe's Diverging Sanctions Clock</h3>
+            <p><em>The Wall Street Journal</em> reported Dec 30 that the Kremlin warned Elon Musk in summer 2026 that Starlink satellites were "legitimate targets" and that the White House did not intervene before the Nov 10 cap return. Ukraine fired its first all-domestic missile strike inside Russia on Dec 27; Finland shot down a Kh-101 on Dec 23; and shadow-fleet tankers loitered over the SHEFA-2 subsea cable Dec 25–27.</p>
+            <div class="tl-meta">
+              <span class="badge badge-vec">(u, &psi;) = (&minus;0.69, &minus;0.75) · NEG</span>
+              <span class="badge badge-path">Fall into Destruction</span>
+              <span class="badge badge-flag">Red Bottom · PR Shield</span>
+              <span class="badge badge-flag">Modal: is like &rarr; Won't be</span>
+              <a href="./Story/2026-12-30_ceasefire-clocks-waived-500-tariffs-and-chinese-amplifiers-in-ukraine-s-skies-mi.html">Read full dispatch →</a>
+            </div>
+            <details class="son-details">
+              <summary>Inspect 18-Variable SON Potential Audit</summary>
+              <div class="son-grid">
+                <div class="son-row"><strong>GG:</strong> S=0.2 O=0.6 N=0.1</div>
+                <div class="son-row"><strong>GE:</strong> S=1.3 O=0.0 N=0.1</div>
+                <div class="son-row"><strong>LG:</strong> S=0.1 O=0.3 N=0.3</div>
+                <div class="son-row"><strong>LE:</strong> S=1.1 O=0.0 N=0.2</div>
+                <div class="son-row"><strong>GP:</strong> S=0.1 O=0.4 N=0.0</div>
+                <div class="son-row"><strong>BP:</strong> S=0.6 O=0.0 N=0.1</div>
+              </div>
+              <div class="son-modal">Separated Will: F<sub>+</sub> = 1.40 vs F<sub>&minus;</sub> = 2.10 (mass 5.5) &rarr; Dominant: NEG (&psi; = &minus;0.75) &nbsp;|&nbsp; Claim: "neutral carrier" (<em>is like</em>) &rarr; Real: <em>Won't be</em> (Red Bottom PR Shield; Central <em>IS</em> crossed: FAIL)</div>
+            </details>
+          </div>
+        </article>
+
+        <article class="tl-item flashpoint">
+          <div class="tl-date">Dec 29–30, 2026 · DPRK &amp; Decentralized Finance</div>
+          <div class="tl-card">
+            <h3>Jan 2027 Mobile ICBM Units &amp; Record $7B DPRK Crypto Haul</h3>
+            <p>Kim Jong Un announced two new mobile ICBM units combat-ready by January 2027 while Seoul's NIS disclosed a record $7B (9.3T won) in 2026 North Korean cryptocurrency theft (86% of global hack losses). Simultaneously, Rajin port calls fell sharply from ~111 (28 mo) to 5 (12 mo)—a −89.5% annualized drop—tempering simple alliance-unity narratives.</p>
+            <div class="tl-meta">
+              <span class="badge badge-vec">(u, &psi;) = (&minus;0.80, &minus;0.90) · NEG</span>
+              <span class="badge badge-path">Fall into Destruction</span>
+              <span class="badge badge-flag">Modal: can be &rarr; is not / Won't be</span>
+              <a href="./Story/2026-12-30_kim-s-urgent-flash-6-95b-in-crypto-theft-zero-rok-asset-visits-brics-2027-minimi.html">Read dispatch →</a>
+            </div>
+            <details class="son-details">
+              <summary>Inspect 18-Variable SON Potential Audit</summary>
+              <div class="son-grid">
+                <div class="son-row"><strong>GG:</strong> S=0.1 O=0.7 N=0.0</div>
+                <div class="son-row"><strong>GE:</strong> S=1.5 O=0.0 N=0.1</div>
+                <div class="son-row"><strong>LG:</strong> S=0.0 O=0.2 N=0.2</div>
+                <div class="son-row"><strong>LE:</strong> S=1.2 O=0.0 N=0.1</div>
+                <div class="son-row"><strong>GP:</strong> S=0.1 O=0.4 N=0.0</div>
+                <div class="son-row"><strong>BP:</strong> S=0.8 O=0.0 N=0.1</div>
+              </div>
+              <div class="son-modal">Separated Will: F<sub>+</sub> = 1.50 vs F<sub>&minus;</sub> = 2.60 (mass 5.5) &rarr; Dominant: NEG (&psi; = &minus;0.90) &nbsp;|&nbsp; Claim: "sovereign defense" (<em>can be</em>) &rarr; Real: <em>is not / Won't be</em> (Central <em>IS</em> crossed: FAIL)</div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="clocks">
+      <div class="phase-header">
+        <h2>Phase IV — Upcoming Statutory &amp; Strategic Clocks</h2>
+        <span class="phase-tag">Jan – Jul 2027 · Forward Tracker</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Event / Deadline</th>
+              <th>Theater / Desk</th>
+              <th>Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">Jan 1, 2027</td>
+              <td><strong>EU Long-Term Russian LNG Ban</strong></td>
+              <td>Russia / Europe</td>
+              <td>Permanent cut-off contrasting with standing U.S. sanctions waivers.</td>
+            </tr>
+            <tr>
+              <td class="mono">Jan 1, 2027</td>
+              <td><strong>China Assumes 2027 BRICS+ Chairship</strong></td>
+              <td>Grand Strategy</td>
+              <td>Institutional leverage point alongside IMF COFER USD share at 56.33% and gold ~27.4%.</td>
+            </tr>
+            <tr>
+              <td class="mono">Jan 1–2, 2027</td>
+              <td><strong>S. 6088 Automatic Enactment Window</strong></td>
+              <td>China / America</td>
+              <td>10-day clock on the unsigned 331–0 bill (depends on Dec 21 vs. Dec 22 presentment).</td>
+            </tr>
+            <tr>
+              <td class="mono">Jan 3, 2027</td>
+              <td><strong>120th U.S. Congress Convenes</strong></td>
+              <td>America</td>
+              <td>Domestic institutional boundary on tariff authorities, waivers, and oversight.</td>
+            </tr>
+            <tr>
+              <td class="mono">Jan 10, 2027</td>
+              <td><strong>BIS 50% Rule Stay Expires</strong></td>
+              <td>Economic Warfare</td>
+              <td>Distinct statutory clock from the July 10 Busan truce extension.</td>
+            </tr>
+            <tr>
+              <td class="mono">Jan 11, 2027</td>
+              <td><strong>100% Australian Anthracite Coal Tariff</strong></td>
+              <td>Australia / America</td>
+              <td>Next tariff escalation on a Five Eyes ally already facing a 12.5% Sec. 301 levy.</td>
+            </tr>
+            <tr>
+              <td class="mono">Jan 2027</td>
+              <td><strong>DPRK Mobile ICBM Readiness Target</strong></td>
+              <td>DPRK / Indo-Pacific</td>
+              <td>Two newly announced mobile ICBM units slated for combat readiness.</td>
+            </tr>
+            <tr>
+              <td class="mono">Apr 7, 2027</td>
+              <td><strong>OFAC General License 135 Expiry</strong></td>
+              <td>Russia / Sanctions</td>
+              <td>Scheduled end of the current Russia-sanctions general license carve-out.</td>
+            </tr>
+            <tr>
+              <td class="mono">Jul 10, 2027</td>
+              <td><strong>Busan Truce Extension Expiry</strong></td>
+              <td>China / Economic Warfare</td>
+              <td>Current ceiling on the Dec 23 U.S.–China trade truce extension.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>The Minimisation Dispatch</strong> · WWSUTRU Public News</span>
+    <span>Living Timeline &amp; Ideological Vectors · Zero JavaScript</span>
+  </footer>
+</body>
+</html>
