@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31T23:35:58Z",
-  "count": 21,
+  "updated": "2026-12-31T23:36:02Z",
+  "count": 22,
   "articles": [
     {
       "canvas_id": "gemini-202c19d6413b7de6-d0216054",
@@ -27,6 +27,19 @@
       "summary": "",
       "bytes": 13363,
       "sha256": "495cade41a39755360c0bd999b369902efb12b1c2d683b996ecf1092490b58c1"
+    },
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-3b0df685",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Twenty-Two Ships and a 3.3-Million-Barrel Cushion: Hormuz&rsquo;s Deadliest Month Pushes Washington to the Brink — WWSUTRU",
+      "type": "html",
+      "filename": "2026-12-31_twenty-two-ships-and-a-3-3-million-barrel-cushion-hormuz-rsquo-s-deadliest-month.html",
+      "updated": "2026-12-31T23:35:47.988063+00:00",
+      "summary": "",
+      "bytes": 12439,
+      "sha256": "981e90cd2cd22ad12ee1d4fbc4a920bc860e31b3a73e364f7e502b08e446d77f"
     },
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
