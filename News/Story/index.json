@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-31T13:16:06Z",
-  "count": 28,
+  "count": 19,
   "articles": [
     {
       "canvas_id": "app-statistical-darkness-liuzhi-and-5-34-ada612",
@@ -248,123 +248,6 @@
       "summary": "",
       "bytes": 22760,
       "sha256": "a4b85b638dd75a7565b7afd0552c185736ab6990e1efcd9549fee7a0de7eedab"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-629840eb",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Seven Hard Constraints Against a Pure U.S.-Collapse or Unified-CRINK Thesis — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_seven-hard-constraints-against-a-pure-u-s-collapse-or-unified-crink-thesis-minim.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 14598,
-      "sha256": "e23e7f94f7b696cdc5ba83957c13f6a5ecee5061027321294f8a122c6ee06d06"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-109b9adb",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Cuba UNSC Isolation, Zero Five Eyes Notice, Japan's ¥66.3T Plan & Somalia's Jan 8 Cliff — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_cuba-unsc-isolation-zero-five-eyes-notice-japan-s-66-3t-plan-somalia-s-jan-8-cli.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 15761,
-      "sha256": "85839cb58598d8cbe1a31d2ffe0d29f98b43de388936690553e9c40fbb949b02"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-789799cd",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Kim's Urgent Flash, $6.95B in Crypto Theft, Zero ROK Asset Visits & BRICS 2027 — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_kim-s-urgent-flash-6-95b-in-crypto-theft-zero-rok-asset-visits-brics-2027-minimi.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 14839,
-      "sha256": "fe276f3e9054e2695731cee2863cae067fd55e3039d3dfe11a3341767ffa0090"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-c434e8a2",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Abbas Ultimatum, UNIFIL's Sunset, Iraq's Second Militia Order & Four Maritime Trackers — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_abbas-ultimatum-unifil-s-sunset-iraq-s-second-militia-order-four-maritime-tracke.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 16835,
-      "sha256": "f7c692b2d33e3d80701eade5d96f765f5b0b7f48b10e37e6b21159c262d44b69"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-4f9896df",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Ceasefire Clocks, Waived 500% Tariffs, and Chinese Amplifiers in Ukraine's Skies — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_ceasefire-clocks-waived-500-tariffs-and-chinese-amplifiers-in-ukraine-s-skies-mi.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 18547,
-      "sha256": "c7ab316ce995f6b1da2df04339d77441053ca515ea28e6c38ce9f584814e5a35"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-1413a557",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "171 Days of Shutout, a War-High Month in Hormuz, and Epic Fury's Munitions Hole — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_171-days-of-shutout-a-war-high-month-in-hormuz-and-epic-fury-s-munitions-hole-mi.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 17305,
-      "sha256": "0694a76f7fa423c441e0983da748e2143e35e425b8a2b7456dc2fb50e2232bf9"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-26bd7f63",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Unsigned Chip Bill, Live Robot Gate, and the Mercedes Buyback Trap — Minimisation Plan Dispatch (2026-12-30)",
-      "type": "html",
-      "filename": "2026-12-30_unsigned-chip-bill-live-robot-gate-and-the-mercedes-buyback-trap-minimisation-pl.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 22760,
-      "sha256": "a4b85b638dd75a7565b7afd0552c185736ab6990e1efcd9549fee7a0de7eedab"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-8dcecf25",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Two Days to the Cliff: Minimisation Plan Dispatch — Dec 30, 2026",
-      "type": "html",
-      "filename": "2026-12-30_two-days-to-the-cliff-minimisation-plan-dispatch-dec-30-2026.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 53048,
-      "sha256": "0cbdb8283fae4cb134c266e15d4d40aa27d24c5f0da96bfc18669e0d7a72fa49"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-138a2a8c",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Thirty-Two Bombs on Havana — Minimisation Plan Dispatch (Dec 29, 2026)",
-      "type": "html",
-      "filename": "2026-12-30_thirty-two-bombs-on-havana-minimisation-plan-dispatch-dec-29-2026.html",
-      "updated": "2026-12-30T00:11:34.330231+00:00",
-      "summary": "",
-      "bytes": 68916,
-      "sha256": "3abf15a5ff51defe040b2549ee4b8a916487be2a47cdf9907b5bf68d5c2117ab"
     }
   ]
 }
