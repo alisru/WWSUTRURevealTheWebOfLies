@@ -6,7 +6,7 @@
   "quit_to_background": true,
   "auto_follow_logs": true,
   "writable_folders": [],
-  "last_checkpoint_hash": "3190846",
-  "last_checkpoint_at": "2026-12-30 05:33:40Z",
-  "last_checkpoint_ref": "refs/chat-context/checkpoints/20261230T053340Z_3e8c37c5"
+  "last_checkpoint_hash": "b75bb08",
+  "last_checkpoint_at": "2026-12-31 13:16:54Z",
+  "last_checkpoint_ref": "refs/chat-context/checkpoints/20261231T131654Z_7e8ee97c"
 }
