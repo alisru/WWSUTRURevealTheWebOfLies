@@ -1,7 +1,20 @@
 {
-  "updated": "2027-01-01T00:05:51Z",
-  "count": 27,
+  "updated": "2027-01-01T01:38:36Z",
+  "count": 28,
   "articles": [
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-28cd3ff2",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "2027-01-01_s6088-hr6207-unsigned-chip-laws-australia-carveout-and-asml.html",
+      "type": "html",
+      "filename": "2027-01-01_2027-01-01-s6088-hr6207-unsigned-chip-laws-australia-carveout-and-asml-html.html",
+      "updated": "2027-01-01T01:38:35.745317+00:00",
+      "summary": "",
+      "bytes": 14319,
+      "sha256": "2d85cb8a2e051ac4b54142eb8c282bf6f58510b1b105f92f0f7616005218130a"
+    },
     {
       "canvas_id": "gemini-202c19d6413b7de6-d0216054",
       "chat_id": "gemini-202c19d6413b7de6",
