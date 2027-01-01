@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T04:09:08Z",
+  "updated": "2027-01-01T04:09:11Z",
   "count": 35,
   "articles": [
     {
@@ -27,6 +27,19 @@
       "summary": "",
       "bytes": 13363,
       "sha256": "495cade41a39755360c0bd999b369902efb12b1c2d683b996ecf1092490b58c1"
+    },
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-3b0df685",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Twenty-Two Ships and a 3.3-Million-Barrel Cushion: Hormuz&rsquo;s Deadliest Month Pushes Washington to the Brink — WWSUTRU",
+      "type": "html",
+      "filename": "2027-01-01_twenty-two-ships-and-a-3-3-million-barrel-cushion-hormuz-rsquo-s-deadliest-month.html",
+      "updated": "2027-01-01T04:09:04.553504+00:00",
+      "summary": "",
+      "bytes": 12439,
+      "sha256": "981e90cd2cd22ad12ee1d4fbc4a920bc860e31b3a73e364f7e502b08e446d77f"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-28cd3ff2",
@@ -131,19 +144,6 @@
       "summary": "",
       "bytes": 21828,
       "sha256": "2720b0bd69797098a8f1718cb7a04928cb0d76f142ea99aa31c7ec7aa88864ab"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-3b0df685",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Twenty-Two Ships and a 3.3-Million-Barrel Cushion: Hormuz&rsquo;s Deadliest Month Pushes Washington to the Brink — WWSUTRU",
-      "type": "html",
-      "filename": "2027-01-01_twenty-two-ships-and-a-3-3-million-barrel-cushion-hormuz-rsquo-s-deadliest-month.html",
-      "updated": "2027-01-01T00:05:25.700489+00:00",
-      "summary": "",
-      "bytes": 12439,
-      "sha256": "981e90cd2cd22ad12ee1d4fbc4a920bc860e31b3a73e364f7e502b08e446d77f"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-4cc0b76a",
