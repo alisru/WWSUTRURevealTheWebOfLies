@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T04:09:05Z",
+  "updated": "2027-01-01T04:09:08Z",
   "count": 35,
   "articles": [
     {
@@ -14,6 +14,19 @@
       "summary": "",
       "bytes": 14319,
       "sha256": "2d85cb8a2e051ac4b54142eb8c282bf6f58510b1b105f92f0f7616005218130a"
+    },
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-4ade4931",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "Europe&rsquo;s Midnight Cutoff: Regulation 2026/261 Shuts Out Russian LNG as Hungary and Slovakia Dig Deeper In — WWSUTRU",
+      "type": "html",
+      "filename": "2027-01-01_europe-rsquo-s-midnight-cutoff-regulation-2026-261-shuts-out-russian-lng-as-hung.html",
+      "updated": "2027-01-01T04:09:04.553504+00:00",
+      "summary": "",
+      "bytes": 13363,
+      "sha256": "495cade41a39755360c0bd999b369902efb12b1c2d683b996ecf1092490b58c1"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-28cd3ff2",
@@ -118,19 +131,6 @@
       "summary": "",
       "bytes": 21828,
       "sha256": "2720b0bd69797098a8f1718cb7a04928cb0d76f142ea99aa31c7ec7aa88864ab"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-4ade4931",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "Europe&rsquo;s Midnight Cutoff: Regulation 2026/261 Shuts Out Russian LNG as Hungary and Slovakia Dig Deeper In — WWSUTRU",
-      "type": "html",
-      "filename": "2027-01-01_europe-rsquo-s-midnight-cutoff-regulation-2026-261-shuts-out-russian-lng-as-hung.html",
-      "updated": "2027-01-01T00:05:25.700489+00:00",
-      "summary": "",
-      "bytes": 13363,
-      "sha256": "495cade41a39755360c0bd999b369902efb12b1c2d683b996ecf1092490b58c1"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-3b0df685",
