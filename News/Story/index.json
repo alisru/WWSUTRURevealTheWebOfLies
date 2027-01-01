@@ -1,7 +1,20 @@
 {
-  "updated": "2027-01-01T04:09:20Z",
-  "count": 36,
+  "updated": "2027-01-01T22:28:50Z",
+  "count": 37,
   "articles": [
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-508b71f4",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "chat_context_best_of_breed_guide.html",
+      "type": "html",
+      "filename": "2027-01-01_chat-context-best-of-breed-guide-html.html",
+      "updated": "2027-01-01T22:28:50.658816+00:00",
+      "summary": "",
+      "bytes": 20310,
+      "sha256": "178c7f3d5d3ea617ca85b4823bf0a99147e18dda25c49edfea85240c4caf7fe1"
+    },
     {
       "canvas_id": "gemini-202c19d6413b7de6-3aca339e",
       "chat_id": "gemini-202c19d6413b7de6",

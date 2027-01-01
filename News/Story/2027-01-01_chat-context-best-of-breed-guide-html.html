@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best-of-Breed Redesign — Complete Guide &amp; Relocation Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f0f0;
+  --surface-high: #e6e6e6;
+  --on-surface: #000000;
+  --on-surface-variant: rgba(0, 0, 0, 0.55);
+  --on-surface-low: rgba(0, 0, 0, 0.08);
+  --stroke: rgba(0, 0, 0, 0.12);
+  --accent: #3186ff;     --accent-bg: #f0f5fa;
+  --positive: #008052;   --positive-bg: #eef6f0;
+  --warning: #7a5200;    --warning-bg: #f8f5ec;
+  --error: #c52824;      --error-bg: #faf1f1;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+} }
+[data-theme="dark"] {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+  container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+  main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 16px; line-height: 22px; font-weight: 540; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; font-size: 14.5px; line-height: 21px; }
+strong, b { font-weight: 540; font-variation-settings: "wght" 540; }
+code { font-family: var(--ff-mono); font-size: 13px; background: var(--surface-dim); padding: 1px 5px; border-radius: 6px; }
+.tnum { font-variant-numeric: tabular-nums; }
+a {
+  color: inherit; text-decoration-line: underline; text-decoration-style: dotted;
+  text-decoration-color: currentColor; text-decoration-thickness: 0.08em;
+  text-decoration-skip-ink: none; text-underline-offset: 0.23em;
+}
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; }
+.fact b { display: block; font-size: 24px; line-height: 30px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+@container lumi (max-width: 420px) { .fact { border-radius: 18px; padding: 12px 14px; } .fact b { font-size: 20px; line-height: 26px; } }
+.lumi-card {
+  width: 100%; margin: 0; background: var(--surface-bright); border-radius: var(--r-card);
+  padding: var(--sp-2xl); display: flex; flex-direction: column; gap: var(--sp-m);
+}
+@container lumi (max-width: 420px) { .lumi-card { border-radius: 28px; padding: 20px 16px; } }
+.callout {
+  width: 100%; margin: 0; background: var(--surface-dim); border-radius: var(--r-well);
+  padding: 14px 16px; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout--warn { background: var(--warning-bg); }
+.callout--warn .callout-title { color: var(--warning); }
+.callout--info { background: var(--accent-bg); }
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; }
+.pan-container {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+  width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 19px; }
+th, td { text-align: left; padding: 9px 10px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+@container lumi (max-width: 460px) {
+  th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.fold-list { width: 100%; border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold { border-bottom: 1px solid var(--on-surface-low); }
+details.lumi-fold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; min-height: 44px; padding: 8px 0; font-size: 15px; font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+details.lumi-fold .chev { color: var(--on-surface-variant); transition: transform 150ms var(--ease); flex-shrink: 0; }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+details.lumi-fold > div { padding: 0 0 12px; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+.tag {
+  display: inline-flex; align-items: center; width: fit-content; white-space: nowrap;
+  font-size: 13px; line-height: 17px; font-weight: 540;
+  padding: 2px 9px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.tag--warn { background: var(--warning-bg); color: var(--warning); }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+  <header>
+    <h1>Best-of-Breed Redesign: Complete Guide &amp; Relocation Map</h1>
+    <p class="intro">Where every control lives, what moved from live <code>ui/index.html</code> (<code>00c8831</code>), and why each decision was made in <code>chat_context_redesign_best_parity.html</code> (190,242 bytes, 2,922 lines).</p>
+  </header>
+
+  <section class="facts" aria-label="Parity Scorecard">
+    <div class="fact"><b>38 / 44</b><span>Exact match</span></div>
+    <div class="fact"><b>6</b><span>Partial (mocked)</span></div>
+    <div class="fact"><b>0</b><span>Missing</span></div>
+    <div class="fact"><b>0</b><span>Wrong / invented</span></div>
+  </section>
+
+  <section class="lumi-card">
+    <h2>Design philosophy and lineage</h2>
+    <ul>
+      <li><strong>Visual system (#2 Atelier Daylight):</strong> Warm limestone paper (<code>#F7F6F2</code>), Studio Ink (<code>#1B1A17</code>), terracotta accent (<code>#C2593F</code>), Paper/Dusk toggle with <code>localStorage</code> wrapped in <code>try/catch</code>, and explicit <code>Inter</code> + <code>JetBrains Mono</code> imports.</li>
+      <li><strong>OG-compact density lock:</strong> Left rail defaults to a slim <code>76px</code> stacked icon+label strip (expandable to <code>200px</code>). Pairing it with the <code>180px</code> Settings sub-rail cuts combined navigation width to <code>256px</code> (~half of ~<code>480px</code> dual wide rails). Chats uses <code>~30px</code> single-line rows with a slim bottom Context Pack bar.</li>
+      <li><strong>Best-of-breed inherited picks:</strong> #4 Obsidian Atelier 8-section searchable two-column Settings split; #6 Atelier Calm PID 29660 <code>24.8× WS</code> anomaly callout and <code>#modal-confirm-remove</code> modal; #10 Studio Paper <code>WARN [ram]</code> console line; #5 Atelier-05 <code>ArrowUp</code>/<code>ArrowDown</code> <code>cmdkIdx</code> <code>⌘K</code> palette; #7 Archival Daylight per-caller override map defaulting to <code>0 = Unlimited (recommended)</code>.</li>
+      <li><strong>Accessibility, safety &amp; responsive guards:</strong> <code>:focus-visible</code> outlines, <code>@media (prefers-reduced-motion: reduce)</code>, <code>&lt;label&gt;</code> discipline, <code>esc()</code> XSS escaping, zero inline <code>onclick</code>, zero native <code>alert()</code>/<code>confirm()</code>/<code>prompt()</code>, narrow-screen Chats master-detail toggle with <code>← Back to chats</code> (<code>&lt; 1024px</code>), horizontal Settings pill strip (<code>&lt; 768px</code>), and overflow guards on <code>#main-content</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where did everything move?</h2>
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr><th>Control / feature</th><th>Old live <code>ui/index.html</code></th><th>New parity prototype</th><th>Why it moved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Header &amp; runtime bar</td><td>Always-expanded multi-group bar (L349–395)</td><td>48px header + foldable <code>#runtime-bar</code> (<code>#rt-fold-btn</code>)</td><td>Reclaims vertical height; persists collapse state in <code>localStorage</code>.</td></tr>
+          <tr><td>Server Start / Restart / Stop</td><td>Top bar Group 1</td><td>Status popover (<code>:8767 · Live</code>) + System → Overview</td><td>Reduces header clutter while keeping 1-click access.</td></tr>
+          <tr><td>Tunnel &amp; Copy MCP URL</td><td>Top bar Group 3</td><td>Status popover + 8-tier <code>#rt-copy-mcp-menu</code> in runtime bar</td><td>Keeps all 8 tiers handy without crowding the 48px header.</td></tr>
+          <tr><td>MCP Safety &amp; Git checkpoints</td><td>Top bar Group 3 dropdown</td><td><code>#rt-safety-btn</code> dropdown in runtime bar</td><td>Direct parity for write/restart/Git toggles and checkpoint/revert.</td></tr>
+          <tr><td>Disk &amp; Media &amp; Size jump</td><td>Top bar Group 2</td><td><code>#rt-disk-pill</code> + <code>#rt-media-btn</code> → Settings → Media &amp; Storage</td><td>Routes straight to the consolidated storage/converter pane.</td></tr>
+          <tr><td>MCP Token Limit</td><td>System → Overview (<code>#sys-mcp-budget-tokens</code>)</td><td>Overview <em>and</em> MCP Safety &amp; Limits (<code>0 = Unlimited</code>)</td><td>Surfaces live <code>mcp_budget_tokens_per_min</code> in both expected spots.</td></tr>
+          <tr><td>Diagnostics &amp; PID 29660</td><td>System → Overview RAM card</td><td>Settings → Diagnostics (<code>24.8× WS</code> callout + <code>WARN [ram]</code>)</td><td>Separates process telemetry from everyday status summary.</td></tr>
+          <tr><td>Image Harvesting &amp; Window Mode</td><td>System → Overview card</td><td>Overview quick controls + Media &amp; Storage / Workspace &amp; Desktop</td><td>Preserves live IDs (<code>#sys-img-*</code>, <code>#sys-ui-window-*</code>).</td></tr>
+          <tr><td>Setup, Skills &amp; Exports</td><td>System sub-tabs (<code>setup</code>, <code>skills</code>, <code>exports</code>)</td><td>Settings → MCP &amp; Clients, Workspace, Skills &amp; Exports</td><td>Maps into the searchable 8-section Settings split.</td></tr>
+          <tr><td>Scribe view</td><td><code>#view-scribe</code> Auto-Scribe reader</td><td>Real Auto-Scribe reader (<code>#sc-shell-*</code>)</td><td>Replaced the wrong invented Markdown scratchpad completely.</td></tr>
+          <tr><td>Analytics sub-tabs</td><td>4 inline sub-tabs</td><td>Seismograph, Anger-Ometer, Doctor &amp; Health, Multi-AI Compare</td><td>Removed mock provider/client charts to match real views.</td></tr>
+          <tr><td>Canvases toolbar &amp; activity</td><td><code>#view-canvases</code> top bar + side log</td><td>Same view, plus inline <code>#cv-shell-create-bar</code> (no fake bulk export)</td><td>Removed invented <code>#cv-export-all</code>; kept live MCP activity feed.</td></tr>
+          <tr><td>Tabs, Projects &amp; Reviews</td><td>Full multi-subtab views</td><td>Tabs (6 sub-tabs + rules), Projects (4 incl. Memories), Reviews (4 mode selects + <code>#rev-staged-edits</code>)</td><td>Full feature parity with cleaner surface hierarchy.</td></tr>
+          <tr><td>Guide &amp; Image Lightbox</td><td><code>#btn-help-guide</code>, <code>#img-lightbox</code></td><td>Accessible modals (<code>#guide-modal</code>, <code>#img-lightbox</code>)</td><td>Esc-key safe, zero native dialogs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where everything is now</h2>
+    <div class="fold-list">
+      <details class="lumi-fold" open>
+        <summary><span>Top header, foldable runtime bar &amp; ⌘K palette</span><span class="chev">▾</span></summary>
+        <div><strong>Header (48px):</strong> Mobile menu, brand + <code>Full Parity · 00c8831</code> badge, breadcrumb, <code>Search ⌘K</code> (<code>#btn-open-cmdk</code> with <code>ArrowUp</code>/<code>ArrowDown</code> <code>cmdkIdx</code> navigation), <code>MCP Limits: Unlimited</code> pill, <code>:8767 · Live</code> popover (Start/Restart/Stop/Tunnel/Copy MCP/Diagnostics), and Paper/Dusk toggle. <strong>Runtime bar (<code>#runtime-bar</code>):</strong> Status, Console, Counts, Disk, Media &amp; Size, Tunnel, 8-tier Copy MCP URL menu, MCP Safety menu, and <code>#rt-fold-btn</code> (<code>▴ Hide</code> / <code>▾ Runtime</code>).</div>
+      </details>
+      <details class="lumi-fold">
+        <summary><span>Left rail &amp; Workspace views (Chats, Timeline, Canvases, Tabs, Projects)</span><span class="chev">▾</span></summary>
+        <div><strong>Left rail:</strong> 10 views grouped into Workspace, Intelligence, and System — <code>76px</code> slim stacked icons by default, expandable to <code>200px</code>, with live numeric badges <code>#rail-tabs-badge</code> and <code>#rail-reviews-badge</code>. <strong>Chats:</strong> <code>~30px</code> rows, checkboxes, provider pills, canvas chips, <code>MM-DD</code> dates, hover trash, bottom Context Pack bar, and <code>← Back to chats</code> on narrow viewports. <strong>Timeline:</strong> Today/Yesterday, date picker, <code>5m</code>/<code>10m</code>/<code>30m</code> bucket select, refresh, and summary pill. <strong>Canvases:</strong> Filter, 4 type tabs (All/HTML/MD/Code), 7 sorts, Auto-Follow/Auto-Popout, inline create bar, Pop Out, refresh, and live MCP activity feed. <strong>Tabs:</strong> 6 sub-tabs (Landscape, Duplicates, Project Groups, Saved Windows, History &amp; Rules, List), toolbar, and <code>#tm-rule-form</code>. <strong>Projects:</strong> Kanban Board, Open Loops Queue, Orphan Canvases, and Memories CRUD editor.</div>
+      </details>
+      <details class="lumi-fold">
+        <summary><span>Intelligence views (Analytics, Scribe, Reviews, Plugins)</span><span class="chev">▾</span></summary>
+        <div><strong>Analytics:</strong> Seismograph (90d), Anger-Ometer (365d), Doctor &amp; Health (<code>#an-doc-refresh</code>, <code>#an-doc-fix</code>), and Multi-AI Compare (<code>#an-council-q</code>, <code>#an-council-run</code>). <strong>Scribe:</strong> Auto-Scribe capture reader with <code>#sc-shell-enabled</code>, <code>#sc-shell-mode</code> (Drafts + Posted / Posted Only), <code>#sc-shell-filter</code>, <code>#sc-shell-refresh</code>, <code>#sc-shell-list</code>, and <code>#sc-shell-reader</code>. <strong>Reviews:</strong> 4 scope write-mode selectors (Memory, Board, File, Canvas), bulk Approve/Reject All, and <code>#rev-staged-edits</code> Apply/Drop. <strong>Plugins:</strong> Local/public plugin grid with visibility toggles.</div>
+      </details>
+      <details class="lumi-fold">
+        <summary><span>All 8 System &amp; Settings sections (180px searchable sub-rail)</span><span class="chev">▾</span></summary>
+        <div><strong>Status:</strong> <code>Overview</code> (KPIs, <code>#sys-mcp-budget-tokens</code>, image harvesting, window mode, memory write mode) &amp; <code>Diagnostics</code> (PID 29660 <code>24.8× WS</code> callout, RAM process table, <code>WARN [ram]</code> log). <strong>Connections:</strong> <code>MCP &amp; Clients</code> (config cards + <code>#modal-confirm-remove</code>) &amp; <code>MCP Safety &amp; Limits</code> (<code>0 = Unlimited</code> default, runaway-loop guard, per-caller overrides). <strong>Preferences:</strong> <code>Media &amp; Storage</code>, <code>Workspace &amp; Desktop</code> (Paper/Dusk, port, autostart), &amp; <code>AI Memory Policy</code>. <strong>Library:</strong> <code>Skills &amp; Exports</code>.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="callout callout--warn">
+    <span class="callout-title">Merge caution: live repo commits after Dec 21 &amp; pinned guardrail</span>
+    <span>Three live <code>ui/index.html</code> capabilities added in late Dec / Jan 1 commits (<code>0a18e32</code>, <code>5c0269d</code>, and <code>2fbcaed</code>) — <strong><code>/agent</code> display-name handling</strong>, <strong>Day/Week/Month/Year pagination, pinning, <code>Agent</code> tab &amp; sorting</strong>, and <strong>collapsible Canvases/Downloads</strong> — already live in the repo and must be preserved when merging this prototype into production. Also preserve the pinned canvas guardrail <code>local-canvases-default-7080c1e7</code>.</span>
+  </div>
+
+  <div class="callout callout--info">
+    <span class="callout-title">Prototype vs. live backend boundary</span>
+    <span>All 44 tracked feature groups are present (<strong>38 exact match</strong>, <strong>6 partial</strong> where live <code>:8767</code> endpoints/iframes like <code>/tabs</code>, <code>/media</code>, <code>/api/seismograph/html</code>, and <code>/api/frustration/html</code> are represented with in-memory sample state, <strong>0 missing</strong>, <strong>0 wrong/invented</strong>).</span>
+  </div>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://drive.google.com/file/d/1WIybNsu5WAQozZhlrH9wTzNBnDzuyXeu/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">chat_context_redesign_best_parity.html</a> (190,242 bytes, 2,922 lines, Drive raw HTML).</li>
+      <li>Live Chat Context repo <code>ui/index.html</code> (commit <code>00c8831</code>, 600,593 bytes, 11,641 lines) and live commits <code>0a18e32</code>, <code>5c0269d</code>, <code>2fbcaed</code>.</li>
+      <li>Pinned canvas guardrail: <code>local-canvases-default-7080c1e7</code>.</li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
