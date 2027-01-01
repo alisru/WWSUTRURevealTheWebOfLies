@@ -1,7 +1,20 @@
 {
-  "updated": "2027-01-01T04:09:14Z",
-  "count": 35,
+  "updated": "2027-01-01T04:09:20Z",
+  "count": 36,
   "articles": [
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-3aca339e",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "ui_redesign_comparison_viewer_v2.html",
+      "type": "html",
+      "filename": "2027-01-01_ui-redesign-comparison-viewer-v2-html.html",
+      "updated": "2027-01-01T04:09:19.174361+00:00",
+      "summary": "",
+      "bytes": 599111,
+      "sha256": "5f361aa911b63185e5aff0d7b1694194f0db951feb445c75c022858c0311fe81"
+    },
     {
       "canvas_id": "gemini-202c19d6413b7de6-d0216054",
       "chat_id": "gemini-202c19d6413b7de6",
