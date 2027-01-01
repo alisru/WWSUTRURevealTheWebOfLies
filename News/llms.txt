@@ -1,0 +1,21 @@
+# The Minimisation Dispatch (WWSUTRU News)
+
+> Zero-JS investigative broadsheet tracking global theaters, statutory cliffs, and long-horizon ideological vectors under the Minimisation Plan framework, with embedded 18-variable `decimal.Decimal` SON Potential convergence audits.
+
+## Machine-Readable Feeds
+
+- [Story Registry JSON](https://wwsutru.vercel.app/News/Story/index.json): Full machine-readable index of all published stories.
+- [RSS 2.0 Feed](https://wwsutru.vercel.app/News/feed.xml): Standard RSS feed of latest dispatches.
+- [News Sitemap XML](https://wwsutru.vercel.app/News/sitemap.xml): Static crawler index of live news pages.
+- [Living Timeline](https://wwsutru.vercel.app/News/timeline.html): Multi-phase chronology (Phases I-IV) with expandable SON Potential audits and statutory clocks.
+
+## Latest Edition — January 1, 2027
+
+- [Four Clocks at Midnight: Daily Cross-Theater Synthesis Roundup](https://wwsutru.vercel.app/News/Story/2027-01-01_four-clocks-at-midnight-europe-s-russian-lng-cutoff-china-s-brics-gavel-unifil-s.html): Synthesis connecting Europe's Russian LNG cutoff, China's BRICS chairship, UNIFIL's drawdown, and Hormuz escalation.
+- [The Unsigned Lock-In: How S. 6088 and H.R. 6207 Rewire Global Silicon While Carving Out Australia](https://wwsutru.vercel.app/News/Story/2027-01-01_the-unsigned-lock-in-how-s-6088-and-h-r-6207-rewire-global-silicon-while-carving.html): SON Potential `(u, psi) = (-0.28, +0.52) POS` | Fall into Deception | Red Top, Policy-vs-Spectacle.
+- [Europe's Midnight Cutoff: Regulation 2026/261 Shuts Out Russian LNG as Hungary and Slovakia Dig Deeper In](https://wwsutru.vercel.app/News/Story/2027-01-01_europe-rsquo-s-midnight-cutoff-regulation-2026-261-shuts-out-russian-lng-as-hung.html): SON Potential `(u, psi) = (-0.21, +0.53) POS` | Fall into Deception | Red Top, Policy-vs-Spectacle.
+- [Twenty-Two Ships and a 3.3-Million-Barrel Cushion: Hormuz's Deadliest Month Pushes Washington to the Brink](https://wwsutru.vercel.app/News/Story/2027-01-01_twenty-two-ships-and-a-3-3-million-barrel-cushion-hormuz-rsquo-s-deadliest-month.html): SON Potential `(u, psi) = (-0.72, -0.81) NEG` | Fall into Destruction | Fake Maximiser, Helxis.
+- [After Forty-Eight Years: UNIFIL's Drawdown Begins as Houthi Warnings Squeeze Saudi Arabia's Red Sea Bypass](https://wwsutru.vercel.app/News/Story/2027-01-01_after-forty-eight-years-unifil-rsquo-s-drawdown-begins-as-houthi-warnings-squeez.html): SON Potential `(u, psi) = (-0.58, -0.61) NEG` | Fall into Destruction | Red Bottom, PR Shield.
+- [China Takes the BRICS Gavel: National-Currency Rails, AI Industrial Ambition, and the Quiet Drag Inside Xi's 2027](https://wwsutru.vercel.app/News/Story/2027-01-01_china-takes-the-brics-gavel-national-currency-rails-ai-industrial-ambition-and-t.html): SON Potential `(u, psi) = (-0.31, +0.50) POS` | Fall into Deception | Red Top, Imperial Trap.
+- [Fourteen Hundred Prisoners Home, Four Hundred Twenty Alleged Violations: Inside Ukraine's Fragile New Year Truce](https://wwsutru.vercel.app/News/Story/2027-01-01_fourteen-hundred-prisoners-home-four-hundred-twenty-alleged-violations-inside-uk.html): SON Potential `(u, psi) = (-0.32, -0.75) NEG` | Fall into Destruction | Fake Maximiser, Asymmetric Escalation.
+- [Mobile Missiles, Frozen Billions, and the "Donroe Doctrine": Pyongyang's New Year Signal Across the CRINK Axis](https://wwsutru.vercel.app/News/Story/2027-01-01_mobile-missiles-frozen-billions-and-the-ldquo-donroe-doctrine-rdquo-pyongyang-rs.html): SON Potential `(u, psi) = (-0.55, -0.86) NEG` | Fall into Destruction | Fake Maximiser, Coercive Axis.

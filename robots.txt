@@ -1,1 +1,58 @@
-Allow all crawlers, including general web crawlers like GooglebotUser-agent: *Disallow:Specifically allow Google's AI crawlers (used for Vertex AI, etc.)This is good practice to be explicit.User-agent: Google-ExtendedDisallow:Specifically allow OpenAI's crawlers (used for ChatGPT, etc.)User-agent: ChatGPT-UserDisallow:
+# WWSUTRU / The Minimisation Dispatch — AI & Web Crawler Policy
+# All public pages, news dispatches, timelines, and machine-readable feeds are open for indexing and AI retrieval.
+# Unreviewed drafts under /News/Drafting/ are excluded.
+
+User-agent: *
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /News/Drafting/
+
+User-agent: CCBot
+Allow: /
+Disallow: /News/Drafting/
+
+Sitemap: https://wwsutru.vercel.app/sitemap.xml
+Sitemap: https://wwsutru.vercel.app/News/sitemap.xml

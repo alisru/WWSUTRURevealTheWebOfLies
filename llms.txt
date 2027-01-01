@@ -1,0 +1,21 @@
+# WWSUTRU — The Web of Lies Revealed & The Minimisation Dispatch
+
+> Public investigative research portal and zero-JS geopolitical broadsheet tracking the Minimisation Plan, statutory cliffs, and ideological battle vectors scored with the Convergence Test (SON Potential).
+
+All published articles under `/News/Story/` and `/News/timeline.html` are static, zero-JavaScript HTML designed for direct human reading and clean AI/LLM ingestion. Unreviewed drafts under `/News/Drafting/` are excluded from indexing.
+
+## Machine-Readable Endpoints
+
+- [News LLMs Directory](https://wwsutru.vercel.app/News/llms.txt): Direct Markdown index of published dispatches and SON Potential audit scores.
+- [News Story Registry (JSON)](https://wwsutru.vercel.app/News/Story/index.json): Complete JSON manifest of live broadsheet HTML files, byte sizes, timestamps, and SHA-256 hashes.
+- [News RSS 2.0 Feed](https://wwsutru.vercel.app/News/feed.xml): Chronological XML feed of published dispatches.
+- [News XML Sitemap](https://wwsutru.vercel.app/News/sitemap.xml): Dedicated crawler sitemap for `/News/`, `/News/timeline.html`, and live stories.
+- [Root XML Sitemap](https://wwsutru.vercel.app/sitemap.xml): Full site sitemap.
+
+## Core Pages
+
+- [The Minimisation Dispatch (News Front Page)](https://wwsutru.vercel.app/News/index.html)
+- [Living Chronology & Ideological Vector Tracker](https://wwsutru.vercel.app/News/timeline.html)
+- [WWSUTRU Main Portal](https://wwsutru.vercel.app/index.html)
+- [Investigative Primer](https://wwsutru.vercel.app/InvestigativePrimer_Combined.html)
+- [Minimisation Briefing](https://wwsutru.vercel.app/MinimisationBriefing.html)
