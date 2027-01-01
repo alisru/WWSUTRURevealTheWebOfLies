@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-01T01:38:50Z",
-  "count": 32,
+  "updated": "2027-01-01T01:38:54Z",
+  "count": 33,
   "articles": [
     {
       "canvas_id": "gemini-202c19d6413b7de6-28cd3ff2",
@@ -66,6 +66,19 @@
       "summary": "",
       "bytes": 12127,
       "sha256": "7eb6201337fcceff77903cc32d9b30d76afa9c7e86bc1245dd3a17c98d4a335a"
+    },
+    {
+      "canvas_id": "gemini-202c19d6413b7de6-a2f27d99",
+      "chat_id": "gemini-202c19d6413b7de6",
+      "chat_title": "Minimization Plan Review",
+      "project_name": "",
+      "title": "2027-01-01_ukraine-700-pow-swap-broken-new-year-truce-and-eu-sanctions-lock.html",
+      "type": "html",
+      "filename": "2027-01-01_2027-01-01-ukraine-700-pow-swap-broken-new-year-truce-and-eu-sanctions-lock-html.html",
+      "updated": "2027-01-01T01:38:35.745317+00:00",
+      "summary": "",
+      "bytes": 11738,
+      "sha256": "b497b3e87e23e8328da14ebf80d9d01c7a5301af467622c551ee982027678fcb"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-d0216054",
