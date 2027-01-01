@@ -1,32 +1,19 @@
 {
-  "updated": "2027-01-01T22:28:50Z",
-  "count": 37,
+  "updated": "2027-01-01T22:30:00Z",
+  "count": 36,
   "articles": [
     {
-      "canvas_id": "gemini-202c19d6413b7de6-508b71f4",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
+      "canvas_id": "gemini-74fa161b33471e26-e0bea8f8",
+      "chat_id": "gemini-74fa161b33471e26",
+      "chat_title": "US-Iran Geopolitical Strategy Dossier",
       "project_name": "",
-      "title": "chat_context_best_of_breed_guide.html",
+      "title": "US–Iran Strategic Dossier: Embargo Inversion, China Dependency & Southeast Asia Fallout — WWSUTRU",
       "type": "html",
-      "filename": "2027-01-01_chat-context-best-of-breed-guide-html.html",
-      "updated": "2027-01-01T22:28:50.658816+00:00",
-      "summary": "",
-      "bytes": 20310,
-      "sha256": "178c7f3d5d3ea617ca85b4823bf0a99147e18dda25c49edfea85240c4caf7fe1"
-    },
-    {
-      "canvas_id": "gemini-202c19d6413b7de6-3aca339e",
-      "chat_id": "gemini-202c19d6413b7de6",
-      "chat_title": "Minimization Plan Review",
-      "project_name": "",
-      "title": "ui_redesign_comparison_viewer_v2.html",
-      "type": "html",
-      "filename": "2027-01-01_ui-redesign-comparison-viewer-v2-html.html",
-      "updated": "2027-01-01T04:09:19.174361+00:00",
-      "summary": "",
-      "bytes": 599111,
-      "sha256": "5f361aa911b63185e5aff0d7b1694194f0db951feb445c75c022858c0311fe81"
+      "filename": "2027-01-02_us-iran-strategic-dossier-embargo-inversion-china-dependency-sea-fallout.html",
+      "updated": "2027-01-01T22:30:00+00:00",
+      "summary": "Traces how US strikes inverted targeted sanctions into a functional global oil embargo, locked Iran into Beijing's orbit, drove Southeast Asia toward China and BRICS, and depleted US Indo-Pacific deterrence.",
+      "bytes": 646817,
+      "sha256": "fb0c80aa1a163850f58c7e1d821f848c1661a818ceebb500290ac4b55ad7e62a"
     },
     {
       "canvas_id": "gemini-202c19d6413b7de6-d0216054",

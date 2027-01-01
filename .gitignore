@@ -58,3 +58,6 @@ tools/
 **/tools/
 scripts/
 **/scripts/
+
+# Unreviewed newsroom HTML drafts (auto-routed by Chat Context funnel)
+News/Drafting/
