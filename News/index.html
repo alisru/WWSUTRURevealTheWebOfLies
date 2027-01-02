@@ -785,7 +785,7 @@
 
     /* ── Story Reader View (2-Column Floating Sticky ToC) ─────────────── */
     .story-shell {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -823,8 +823,8 @@
 
     .story-layout {
       display: grid;
-      grid-template-columns: minmax(0, 68ch) 236px;
-      gap: 56px;
+      grid-template-columns: minmax(0, 760px) 236px;
+      gap: 48px;
       align-items: start;
       justify-content: center;
     }
@@ -2009,17 +2009,10 @@
         .slice(0, 3)
         .map(x => x.a);
 
-      const backCtx = state.lastListContext;
-      const backLabel = backCtx.region
-        ? backCtx.region
-        : (backCtx.desk && backCtx.desk !== 'All' ? backCtx.desk : (backCtx.section === 'archive' ? 'Archive' : 'Front Page'));
-
       pageMain.innerHTML = `
         <div class="story-shell">
           <div class="story-kicker-bar">
             <div class="story-breadcrumbs">
-              <button type="button" class="crumb-btn" id="storyBackBtn">← ${esc(backLabel)}</button>
-              <span>·</span>
               <button type="button" class="crumb-btn" data-desk="${esc(primaryDesk)}">${esc(primaryDesk)}</button>
               <span>·</span>
               <span>${esc(art.dateShort)}</span>
@@ -2079,16 +2072,6 @@
           </nav>
         </div>
       `;
-
-      document.getElementById('storyBackBtn').addEventListener('click', () => {
-        navigate({
-          story: '',
-          section: backCtx.section,
-          desk: backCtx.desk,
-          region: backCtx.region,
-          query: backCtx.query
-        }, { restoreScroll: true });
-      });
 
       const mount = document.getElementById('articleMount');
       const storyLayout = document.getElementById('storyLayout');
@@ -2249,6 +2232,16 @@
             }
             #scaledRoot p, #scaledRoot ul, #scaledRoot ol {
               max-width: 68ch;
+            }
+            #scaledRoot .kpi-strip {
+              grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+              gap: 18px 22px !important;
+            }
+            #scaledRoot .kpi-num {
+              font-size: clamp(1.35rem, 2vw, 1.85rem) !important;
+              line-height: 1.12 !important;
+              overflow-wrap: normal !important;
+              word-break: normal !important;
             }
             #scaledRoot img, #scaledRoot svg, #scaledRoot iframe, #scaledRoot video {
               max-width: 100% !important;
