@@ -330,14 +330,20 @@
       border-bottom-color: var(--accent);
     }
 
+    .taxonomy-triggers {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .region-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: none;
       border: none;
       border-left: 1px solid var(--rule);
-      padding: 10px 0 10px 16px;
+      padding: 10px 14px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--ink);
@@ -346,6 +352,7 @@
       flex-shrink: 0;
       transition: color 0.15s;
     }
+    .region-trigger:last-child { padding-right: 0; }
     .region-trigger:hover { color: var(--accent); }
     .region-trigger.has-active { color: var(--accent); }
     .region-trigger .caret {
@@ -354,6 +361,10 @@
     }
     .region-trigger[aria-expanded="true"] .caret {
       transform: rotate(180deg);
+    }
+
+    .region-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     /* Countries & Regions Broadsheet Panel */
@@ -1202,11 +1213,27 @@
 
   <div class="taxonomy-bar-wrap" id="taxonomyBar">
     <div class="taxonomy-bar">
-      <div class="desk-tabs" id="deskTabs" role="tablist" aria-label="Editorial desks"></div>
-      <button type="button" class="region-trigger" id="regionTrigger" aria-expanded="false" aria-controls="regionPanel">
-        <span id="regionTriggerLabel">Countries &amp; Regions</span>
-        <span class="caret" aria-hidden="true">▾</span>
-      </button>
+      <div class="desk-tabs" id="deskTabs" role="tablist" aria-label="Categories"></div>
+      <div class="taxonomy-triggers">
+        <button type="button" class="region-trigger" id="actorTrigger" aria-expanded="false" aria-controls="actorPanel">
+          <span id="actorTriggerLabel">Actors</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="region-trigger" id="regionTrigger" aria-expanded="false" aria-controls="regionPanel">
+          <span id="regionTriggerLabel">Countries</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="region-panel" id="actorPanel" role="region" aria-label="Audit actors filter">
+      <div class="region-panel-inner">
+        <div class="region-grid cols-3" id="actorGrid"></div>
+        <div class="region-panel-footer">
+          <span>Filter dispatches by tracked leaders, institutions, and proxy networks from the audits.</span>
+          <button type="button" class="region-reset-btn" id="actorResetBtn">All actors</button>
+        </div>
+      </div>
     </div>
 
     <div class="region-panel" id="regionPanel" role="region" aria-label="Countries and regions filter">
@@ -1276,11 +1303,28 @@
 
     const DESKS = [
       'All',
-      'Grand Strategy',
-      'Economic Warfare',
-      'Kinetic Attrition',
-      'InfoWar & PsyOps',
-      'Actors & Networks'
+      'Geopolitics',
+      'Economics',
+      'Politics',
+      'Defense',
+      'Energy',
+      'Tech & Chips',
+      'InfoWar'
+    ];
+
+    const ACTOR_GROUPS = [
+      {
+        title: 'Leaders',
+        items: ['Donald Trump', 'Xi Jinping', 'Vladimir Putin', 'Kim Jong Un', 'Benjamin Netanyahu']
+      },
+      {
+        title: 'States & Alliances',
+        items: ['U.S. Congress & Pentagon', 'Iran & IRGC', 'European Union', 'CRINK Axis', 'Five Eyes & AUKUS']
+      },
+      {
+        title: 'Proxies & Entities',
+        items: ['Houthis', 'UNIFIL & UNSC', 'ASML & Chipmakers', 'Binance & Crypto Networks']
+      }
     ];
 
     const REGION_GROUPS = [
@@ -1336,13 +1380,14 @@
       storyByKey: new Map(),
       section: 'front',
       desk: 'All',
+      actor: '',
       region: '',
       query: '',
       sort: 'newest',
       story: '',
       fontScale: 1,
       savedScrollY: 0,
-      lastListContext: { section: 'front', desk: 'All', region: '', query: '' }
+      lastListContext: { section: 'front', desk: 'All', actor: '', region: '', query: '' }
     };
 
     let activeTocObserver = null;
@@ -1354,6 +1399,11 @@
     const editionDateEl = document.getElementById('editionDate');
     const pageMain = document.getElementById('pageMain');
     const deskTabsEl = document.getElementById('deskTabs');
+    const actorTrigger = document.getElementById('actorTrigger');
+    const actorTriggerLabel = document.getElementById('actorTriggerLabel');
+    const actorPanel = document.getElementById('actorPanel');
+    const actorGrid = document.getElementById('actorGrid');
+    const actorResetBtn = document.getElementById('actorResetBtn');
     const regionTrigger = document.getElementById('regionTrigger');
     const regionTriggerLabel = document.getElementById('regionTriggerLabel');
     const regionPanel = document.getElementById('regionPanel');
@@ -1443,23 +1493,40 @@
     }
 
     function inferDesks(article) {
+      if (Array.isArray(article.categories) && article.categories.length) {
+        const mapped = article.categories.filter(c => DESKS.includes(c));
+        if (mapped.length) return mapped;
+      }
       const text = `${article.headline} ${article.summary || ''} ${article.filename || ''}`.toLowerCase();
       const out = [];
-      if (/embargo|sanction|lng|oil|hormuz|tariff|chip|silicon|trade|currency|crypto|heist|brics|reserve|spr|economic|energy|gas|port|carveout|s\.\s*6088|h\.r\.\s*6207|asml/.test(text)) {
-        out.push('Economic Warfare');
-      }
-      if (/strike|bomb|missile|icbm|f-35|unifil|houthi|militia|ship|vessel|war|truce|pow|prisoner|drone|military|kinetic|navy|shipyard|blockade|munitions|epic fury/.test(text)) {
-        out.push('Kinetic Attrition');
-      }
-      if (/psyop|narrative|judo|propaganda|disinfo|darkness|liuzhi|protest|donroe|censorship|amplifier|media|infowar/.test(text)) {
-        out.push('InfoWar & PsyOps');
-      }
-      if (/xi|kim|trump|netanyahu|putin|crink|network|alliance|five eyes|carveout|actor|militia|proxy|binance|nis/.test(text)) {
-        out.push('Actors & Networks');
-      }
-      if (/strategy|dossier|doctrine|cliff|clock|catch-22|deterrence|abandonment|realignment|minimisation|constraint|gavel|grand/.test(text) || out.length === 0) {
-        out.push('Grand Strategy');
-      }
+      if (/oil|lng|gas|hormuz|spr\b|barrel|energy|fuel|yamal|pipeline|red sea/.test(text)) out.push('Energy');
+      if (/embargo|sanction|tariff|trade|currency|crypto|heist|brics|economic|reserve|market|debt|fiscal/.test(text)) out.push('Economics');
+      if (/chip|silicon|asml|semiconductor|lithography|\bai\b|tech|robot|industrial/.test(text)) out.push('Tech & Chips');
+      if (/strike|bomb|missile|icbm|f-35|unifil|houthi|militia|ship|vessel|war|truce|pow|prisoner|drone|military|kinetic|navy|shipyard|blockade|munitions|epic fury|drawdown/.test(text)) out.push('Defense');
+      if (/congress|senate|bill|law|s\.\s*6088|h\.r\.\s*6207|hr\s*8730|regulation|unsc|resolution|carveout|domestic|protest|donroe|whitlam|politic|election|truce/.test(text)) out.push('Politics');
+      if (/psyop|narrative|judo|propaganda|disinfo|darkness|liuzhi|censorship|amplifier|media|infowar/.test(text)) out.push('InfoWar');
+      if (/strategy|dossier|doctrine|cliff|clock|catch-22|deterrence|abandonment|realignment|minimisation|constraint|gavel|geopolit|alliance/.test(text) || out.length === 0) out.push('Geopolitics');
+      return out;
+    }
+
+    function inferActors(article) {
+      if (Array.isArray(article.actors) && article.actors.length) return article.actors;
+      const text = `${article.headline} ${article.summary || ''} ${article.filename || ''}`.toLowerCase();
+      const out = [];
+      if (/\btrump\b|donroe|white house|u\.?s\.?\s+administration/.test(text)) out.push('Donald Trump');
+      if (/\bxi\s*jinping\b|\bxi['’]?s\b|\bbeijing\b|\bccp\b/.test(text)) out.push('Xi Jinping');
+      if (/\bputin\b|\bkremlin\b|\bmoscow\b/.test(text)) out.push('Vladimir Putin');
+      if (/\bkim\s*jong\s*un\b|\bkim['’]?s\b|\bpyongyang\b/.test(text)) out.push('Kim Jong Un');
+      if (/\bnetanyahu\b|\bisraeli?\s+government\b|\bidf\b/.test(text)) out.push('Benjamin Netanyahu');
+      if (/\bs\.?\s*6088\b|\bh\.?r\.?\s*6207\b|\bhr\s*8730\b|\bcongress\b|\bpentagon\b|\bsenate\b|f-35/.test(text)) out.push('U.S. Congress & Pentagon');
+      if (/\biran\b|\btehran\b|\birgc\b/.test(text)) out.push('Iran & IRGC');
+      if (/\beuropean\s+union\b|\beu\b|\bbrussels\b|regulation\s+2026/.test(text)) out.push('European Union');
+      if (/\bcrink\b/.test(text)) out.push('CRINK Axis');
+      if (/five\s+eyes|\baukus\b/.test(text)) out.push('Five Eyes & AUKUS');
+      if (/\bhouthi/.test(text)) out.push('Houthis');
+      if (/\bunifil\b|\bunsc\b|resolution\s+2844|\bundof\b/.test(text)) out.push('UNIFIL & UNSC');
+      if (/\basml\b|\btsmc\b|\bnvidia\b|chip|silicon/.test(text)) out.push('ASML & Chipmakers');
+      if (/\bbinance\b|crypto\s+heist|crypto\s+freeze|\bnis\b/.test(text)) out.push('Binance & Crypto Networks');
       return out;
     }
 
@@ -1566,7 +1633,8 @@
           aliasFilenames: [...new Set(aliasFilenames)]
         };
         art.desks = inferDesks(art);
-        art.regions = inferRegions(art);
+        art.actors = inferActors(art);
+        art.regions = Array.isArray(primary.regions) && primary.regions.length ? primary.regions : inferRegions(art);
         return art;
       });
 
@@ -1662,6 +1730,7 @@
       } else {
         if (next.section && next.section !== 'front') params.set('section', next.section);
         if (next.desk && next.desk !== 'All') params.set('desk', next.desk);
+        if (next.actor) params.set('actor', next.actor);
         if (next.region) params.set('region', next.region);
         if (next.query) params.set('q', next.query);
       }
@@ -1675,14 +1744,17 @@
         story: p.get('story') || '',
         section: p.get('section') === 'archive' ? 'archive' : 'front',
         desk: p.get('desk') || 'All',
+        actor: p.get('actor') || '',
         region: p.get('region') || '',
         query: p.get('q') || ''
       };
     }
 
-    function closeRegionPanel() {
+    function closeDropdowns() {
       regionPanel.classList.remove('open');
       regionTrigger.setAttribute('aria-expanded', 'false');
+      actorPanel.classList.remove('open');
+      actorTrigger.setAttribute('aria-expanded', 'false');
     }
 
     function closeMobileToc() {
@@ -1715,13 +1787,14 @@
         state.lastListContext = {
           section: state.section,
           desk: state.desk,
+          actor: state.actor,
           region: state.region,
           query: state.query
         };
       }
 
       Object.assign(state, patch);
-      closeRegionPanel();
+      closeDropdowns();
       closeMobileToc();
 
       if (state.story) {
@@ -1753,13 +1826,16 @@
       if (state.desk && state.desk !== 'All') {
         list = list.filter(a => a.desks.includes(state.desk));
       }
+      if (state.actor) {
+        list = list.filter(a => a.actors.includes(state.actor));
+      }
       if (state.region) {
         list = list.filter(a => a.regions.includes(state.region));
       }
       if (state.query) {
         const tokens = state.query.toLowerCase().split(/\s+/).filter(Boolean);
         list = list.filter(a => {
-          const hay = `${a.headline} ${a.summary || ''} ${a.desks.join(' ')} ${a.regions.join(' ')} ${a.dateShort}`.toLowerCase();
+          const hay = `${a.headline} ${a.summary || ''} ${a.desks.join(' ')} ${a.actors.join(' ')} ${a.regions.join(' ')} ${a.dateShort}`.toLowerCase();
           return tokens.every(t => hay.includes(t));
         });
       }
@@ -1785,11 +1861,32 @@
         return `<button type="button" class="desk-tab${active ? ' active' : ''}" role="tab" aria-selected="${active}" data-desk="${esc(d)}">${esc(d)}</button>`;
       }).join('');
 
+      if (state.actor) {
+        actorTriggerLabel.textContent = state.actor;
+        actorTrigger.classList.add('has-active');
+      } else {
+        actorTriggerLabel.textContent = 'Actors';
+        actorTrigger.classList.remove('has-active');
+      }
+
+      actorGrid.innerHTML = ACTOR_GROUPS.map(g => `
+        <div>
+          <div class="region-col-title">${esc(g.title)}</div>
+          <ul class="region-list">
+            ${g.items.map(name => `
+              <li>
+                <button type="button" class="region-btn${state.actor === name ? ' active' : ''}" data-actor="${esc(name)}">${esc(name)}</button>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+
       if (state.region) {
         regionTriggerLabel.textContent = state.region;
         regionTrigger.classList.add('has-active');
       } else {
-        regionTriggerLabel.textContent = 'Countries & Regions';
+        regionTriggerLabel.textContent = 'Countries';
         regionTrigger.classList.remove('has-active');
       }
 
@@ -1811,12 +1908,17 @@
         ${BLOCS.map(b => `<button type="button" class="bloc-btn${state.region === b ? ' active' : ''}" data-region="${esc(b)}">${esc(b)}</button>`).join('')}
       `;
 
-      const hasFilter = !state.story && (state.desk !== 'All' || Boolean(state.region) || Boolean(state.query));
-      if (hasFilter) {
+      // Only show active-filter strip when combining 2+ filters or searching (avoid redundant 3rd bar on single tab click)
+      const activeCount = (state.desk !== 'All' ? 1 : 0) + (state.actor ? 1 : 0) + (state.region ? 1 : 0) + (state.query ? 1 : 0);
+      const showFilterBar = !state.story && (activeCount >= 2 || Boolean(state.query));
+      if (showFilterBar) {
         const count = filteredArticles().length;
-        const chips = [`<span>Showing ${count} ${count === 1 ? 'dispatch' : 'dispatches'}</span>`];
+        const chips = [`<span>${count} ${count === 1 ? 'dispatch' : 'dispatches'}</span>`];
         if (state.desk !== 'All') {
           chips.push(`<button type="button" class="filter-chip" data-clear-desk="1">${esc(state.desk)} <span class="x">×</span></button>`);
+        }
+        if (state.actor) {
+          chips.push(`<button type="button" class="filter-chip" data-clear-actor="1">${esc(state.actor)} <span class="x">×</span></button>`);
         }
         if (state.region) {
           chips.push(`<button type="button" class="filter-chip" data-clear-region="1">${esc(state.region)} <span class="x">×</span></button>`);
@@ -1926,14 +2028,14 @@
       }
 
       let heading = 'Archive';
+      const parts = [];
+      if (state.desk !== 'All') parts.push(state.desk);
+      if (state.actor) parts.push(state.actor);
+      if (state.region) parts.push(state.region);
       if (state.query) {
         heading = `Search: “${state.query}”`;
-      } else if (state.region && state.desk !== 'All') {
-        heading = `${state.region} · ${state.desk}`;
-      } else if (state.region) {
-        heading = state.region;
-      } else if (state.desk !== 'All') {
-        heading = state.desk;
+      } else if (parts.length) {
+        heading = parts.join(' · ');
       }
 
       // Group by edition date
@@ -2398,7 +2500,7 @@
       document.title = 'The Minimisation Dispatch — WWSUTRU News';
 
       const list = filteredArticles();
-      const useFrontLayout = state.section === 'front' && state.desk === 'All' && !state.region && !state.query && list.length > 0;
+      const useFrontLayout = state.section === 'front' && state.desk === 'All' && !state.actor && !state.region && !state.query && list.length > 0;
       if (useFrontLayout) {
         renderFrontPage(list);
       } else {
@@ -2412,7 +2514,7 @@
       if (home) {
         e.preventDefault();
         searchInput.value = '';
-        navigate({ section: 'front', desk: 'All', region: '', query: '', story: '' });
+        navigate({ section: 'front', desk: 'All', actor: '', region: '', query: '', story: '' });
         closeSearchBar();
         return;
       }
@@ -2437,6 +2539,13 @@
         return;
       }
 
+      const actorBtn = e.target.closest('[data-actor]');
+      if (actorBtn) {
+        const picked = actorBtn.getAttribute('data-actor');
+        navigate({ actor: state.actor === picked ? '' : picked, story: '' });
+        return;
+      }
+
       const regionBtn = e.target.closest('[data-region]');
       if (regionBtn) {
         const picked = regionBtn.getAttribute('data-region');
@@ -2446,6 +2555,10 @@
 
       if (e.target.closest('[data-clear-desk]')) {
         navigate({ desk: 'All', story: '' });
+        return;
+      }
+      if (e.target.closest('[data-clear-actor]')) {
+        navigate({ actor: '', story: '' });
         return;
       }
       if (e.target.closest('[data-clear-region]')) {
@@ -2466,14 +2579,28 @@
         return;
       }
 
-      // Close region dropdown on outside click
-      if (regionPanel.classList.contains('open') && !e.target.closest('#regionPanel') && !e.target.closest('#regionTrigger')) {
-        closeRegionPanel();
+      // Close dropdowns on outside click
+      if ((regionPanel.classList.contains('open') || actorPanel.classList.contains('open')) &&
+          !e.target.closest('#regionPanel') && !e.target.closest('#regionTrigger') &&
+          !e.target.closest('#actorPanel') && !e.target.closest('#actorTrigger')) {
+        closeDropdowns();
       }
+    });
+
+    actorTrigger.addEventListener('click', () => {
+      const open = !actorPanel.classList.contains('open');
+      closeDropdowns();
+      actorPanel.classList.toggle('open', open);
+      actorTrigger.setAttribute('aria-expanded', String(open));
+    });
+
+    actorResetBtn.addEventListener('click', () => {
+      navigate({ actor: '', story: '' });
     });
 
     regionTrigger.addEventListener('click', () => {
       const open = !regionPanel.classList.contains('open');
+      closeDropdowns();
       regionPanel.classList.toggle('open', open);
       regionTrigger.setAttribute('aria-expanded', String(open));
     });
@@ -2484,7 +2611,7 @@
 
     clearAllBtn.addEventListener('click', () => {
       searchInput.value = '';
-      navigate({ desk: 'All', region: '', query: '', story: '' });
+      navigate({ desk: 'All', actor: '', region: '', query: '', story: '' });
       closeSearchBar();
     });
 
@@ -2566,8 +2693,8 @@
       } else if (e.key === 'Escape') {
         if (mobileTocDrawer.classList.contains('open')) {
           closeMobileToc();
-        } else if (regionPanel.classList.contains('open')) {
-          closeRegionPanel();
+        } else if (regionPanel.classList.contains('open') || actorPanel.classList.contains('open')) {
+          closeDropdowns();
         } else if (document.activeElement === searchInput) {
           searchInput.blur();
           closeSearchBar();
